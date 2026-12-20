@@ -935,10 +935,12 @@ demo renders muted.
   2026-11-23, no demo): Wrote a **REQUIREMENTS.md**, a **PLAN.md**, a brief or a saved prompt
   for a fresh session? Before you close the session that wrote it, run
   **/ensure-self-contained-doc** (mono) on it. A sub-agent with a clean context plans the work
-  from the document alone, without the ticket or notes it was written from, and reports what it
-  had to ask or guess. Your session still knows the answers, so it fills in only what the next
-  session needs and asks you the rest, one question at a time. It never checks whether the
-  document is right: that's **/harden-artifact** (mono), in a fresh session.
+  from the document and your project, as the next session would. It can't open the ticket or
+  notes the document was written from, unless the document links to them, and it reports what
+  it had to ask or guess. Your session still knows the answers, so it fills in only what the
+  next session needs and asks you the rest, one question at a time. It never checks whether the
+  document is right: that takes a session that didn't write it, like **/harden-artifact** (mono)
+  for a **REQUIREMENTS.md** or **PLAN.md**.
 - **plans-directory** (rule, added 2026-10-10, no demo), the last block on the page, after
   ensure-self-contained-doc and before the page-level article link: Opt-in rule for where planning
   documents go: one folder per task in the project's planning directory, with file names that
