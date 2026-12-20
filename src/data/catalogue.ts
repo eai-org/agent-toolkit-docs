@@ -70,6 +70,10 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     line: 'a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses',
     desc: '5fe31738',
   },
+  'generate-lessons': {
+    line: 'teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned',
+    desc: 'd5d04a67',
+  },
   'grill-me': {
     line: 'interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled',
     desc: '12b460c9',

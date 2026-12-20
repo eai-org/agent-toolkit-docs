@@ -1010,6 +1010,7 @@ Skill lines:
 | fetch-pr-review | collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on |
 | fetch-ticket | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links |
 | fresh-eyes-review | a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses |
+| generate-lessons | teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned |
 | grill-me | interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled |
 | handover | packages a finished change as a paste-ready PR description: what it does and why, the decisions worth knowing, where to look |
 | harden-artifact | checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide each finding that survives |
