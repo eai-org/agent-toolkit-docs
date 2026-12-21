@@ -23,15 +23,20 @@ replicates that: short texts, icons, animated terminal demos. Never long prose.
 
 ## Site structure
 
-Scope update (2026-07-31, final shape after the 2026-08-02 merge): a homepage overview (hero,
-problem, six-card group grid, principles, philosophy, rules, feedback) routes into six group
-pages — `/task-workflow`, `/pr-review-assistants`, `/fresh-eyes-review`, `/context-hygiene`,
-`/skills-docs-authoring`, `/talking-to-humans` — which carry the per-skill blocks and
-demos (template in `website.DESIGN.md`, copy in `website.COPY.md` §14) and end with a
-"Keep going" footer linking the next two groups, the homepage grid and the `/skills/` catalogue.
+Scope update (2026-07-31; one page per skill since 2026-12-21): a homepage overview (hero,
+problem, seven-card group grid, principles, philosophy, rules, feedback) routes into seven
+category pages — `/task-workflow`, `/pr-review-assistants`, `/fresh-eyes-review`,
+`/context-hygiene`, `/skills-docs-authoring`, `/talking-to-humans`, `/productivity` — and every
+toolkit skill has its own page at `/skills/<name>/`. A category page introduces its skills,
+links each to its page and keeps its rule blocks; a skill page holds the skill's text, demo and
+links, plus what the build reads from the toolkit: what it needs, what uses it, its install
+command (layouts in `website.DESIGN.md`, copy in `website.COPY.md` §14). A category page ends
+with a "Keep going" footer linking the next two groups, the homepage grid and the `/skills/`
+catalogue. The site's visible copy says "groups"; "category" in these docs means the same thing.
 `/pr-review-assistants`
 covers the three §6 skills plus maintainer-review (added 2026-10-09; decided the same
-day, it stays there for good). The ticket-review skills went to
+day, it stays there for good) and extract-pr-review-rules (2026-12-21). The ticket-review skills
+went to
 `/task-workflow` instead: review-ticket (2026-08-05) and
 check-ticket-implementation (2026-08-07), under "Extra workflow skills", both closer to a developer's own task than to
 reviewing a PR. The catalogue shipped at `/skills/` (2026-10-10); `/rules` and `/core-concepts` stay deferred, kept here as the plan
@@ -50,45 +55,93 @@ publication, Discord server and LinkedIn page, and closes on the MIT free-softwa
 2026-10-10: on /talking-to-humans the voice subsection comes first, as the page's flagship and the hero demo's skill. A default; swapping the two subsections is a block move with no copy change.
 
 2026-10-09: the toolkit README groups skills by what they are, the site groups them by the
-situation the visitor is in. Every skill and rule has at most one block, on one page (a SkillBlock
-or rule bullet rendering a GitHub `Read the SKILL.md →` or `Read the rule →` link; a
-`github={false}` cross-link is not one). Those without a block are listed in the table's "no group
-page" row. Any other page may mention a skill or rule in plain text or link it, either to its
-SKILL.md or rule file on GitHub or to its block on its own group page (`/task-workflow/#harden-artifact`
-form), never with a second block. Membership is kept in the `skills` and `rules` arrays of
-`src/data/groups.ts`.
+situation the visitor is in. Membership is kept in the `skills` and `rules` arrays of
+`src/data/groups.ts`: a skill or rule sits in one category at most.
 
-Pages as planned for the expansion:
+2026-12-21, skill pages:
 
-| Page | Content | Skill blocks | Rule blocks |
+- Every toolkit skill has one page, `/skills/<name>/`, in a category or not. The URL holds no
+  category (the request asked for `/<category>/<name>`), so a skill keeps its URL when it changes
+  category. `/skills/` stays the catalogue.
+- A category page links each of its skills with a row whose link carries `id="<skill>"`, so old
+  `/<category>/#<skill>` links still land. `/task-workflow/#grill-me` and
+  `/task-workflow/#prepare-prompt` land at the top of the page: both skills moved to Productivity.
+- No rule gets a page. Each of the 8 placed rules keeps its block or bullet, text and `id` on its
+  category page (a rule block or bullet renders a GitHub `Read the rule →` link); the others are
+  listed in the table's "no category" row.
+- Wherever a text names a skill, the name links its page. Not linked: the name on its own page,
+  titles and headings, a demo, text meant to be copied (inside `<code>`), `<meta>` content, and a
+  category's slug inside a link to that category ("Open /fresh-eyes-review"). No link of the
+  form `/<category>/#<skill>` remains.
+- "Needs" (every skill reachable through `requires`, at any depth), "Used by" (direct users,
+  skills then rules) and the install command come from the toolkit's `openpack.json` at build
+  time; an empty list is left out with its heading. The relations `openpack.json` does not hold
+  (what to run before or after) are worded in the skill texts.
+- Text storage: one hand-written Astro component per skill, `src/components/skills/<name>.astro`,
+  picked up with `import.meta.glob`; demo and extra links in `src/data/skill-pages.ts`. No MDX,
+  no new dependency.
+- Leading skill, whose demo plays on the category page and on its own page: task-workflow
+  refine-ticket (where RPAC's idea shows), pr-review-assistants refine-pr-review (its recording
+  covers the whole incoming review, fetch included), fresh-eyes-review fresh-eyes-review (the
+  category is named after it), context-hygiene context-checkup (it measures what loads and
+  points to the other two), skills-docs-authoring self-improve (the other skills hand their
+  lessons to it). None for talking-to-humans (two skills of equal weight) and productivity
+  (three unrelated tools).
+- Productivity (`/productivity`, last in `GROUPS`, orange: blue and purple would sit next to a
+  card of the same colour, and orange's other card, PR reviews, is the farthest away) holds
+  grill-me, prepare-prompt and generate-lessons, the skills tied to no task.
+- Task workflow: the phase sections and their ids (`ticket`, `refine`, `plan`, `act`,
+  `consolidate`, `extra`) stay, each a short text plus the rows of its skills. split-plan-tasks
+  moved from Plan to Act, to match the strip.
+- The main path of the workflow lives in `src/data/workflow.ts`: Ticket fetch-ticket; Refine
+  refine-ticket; Plan create-implementation-plan, harden-artifact; Act split-plan-tasks,
+  execute-plan-tasks; Consolidate self-review, handover. Their pages show the flow strip with
+  the phase marked, below the text and demo so a phone does not open on five stacked boxes, and
+  all but handover end on "Next step": the next skill on the path. harden-artifact's next step is
+  split-plan-tasks, like create-implementation-plan's.
+- Removed, with the reason: the skill blocks on the group pages (each text moved to its skill
+  page; the page keeps a row per skill); the jump list on `/task-workflow/` (the strip and the
+  short phase sections do its job); the fresh-eyes-review cross-link block there (now the first
+  sentence of Consolidate, which links self-review and the Fresh eyes review page). "More than a
+  code reviewer" moved from `/fresh-eyes-review` to the fresh-eyes-review skill page.
+- A skill the toolkit renames gets a redirect from its old page (rule in `AGENTS.md`); none was
+  needed yet. A renamed skill the site's data names nowhere changes URL with no redirect.
+
+Pages:
+
+| Page | Content | Skills | Rule blocks |
 |---|---|---|---|
 | `/core-concepts` | The five pillars, marketing style: icons + short texts. NOT a render of `docs/core-philosophy.md` (that doc is agent-facing source material informing the copy; llms.txt opens with it, followed by a generated skills, rules, install and pages index). The deck shows only four principles — it predates pillar 5 (generic beats specific); core-philosophy.md is the authority: five pillars | none | none |
-| `/task-workflow` | RPAC flagship, blocks grouped under phase headings with a jump list (2026-10-13). Includes the Refine/Plan/Act flow diagram from the deck. | Ticket: fetch-ticket, attach-to-ticket; Refine: refine-ticket; Plan: create-implementation-plan, harden-artifact (2026-10-07), split-plan-tasks (2026-10-07); Act: execute-plan-tasks (2026-10-07: with split-plan-tasks, the step-by-step Act option; the plain "Execute the plan" prompt stays the default Act path); Consolidate: handover; Extra workflow skills: create-manual-test-instructions, review-ticket (2026-08-05), verify-understanding (2026-10-09), check-ticket-implementation (2026-08-07), grill-me, prepare-prompt, ensure-self-contained-doc (2026-11-23, no demo). Not blocks: "Execute the plan", the cross-link to /fresh-eyes-review | plans-directory (2026-10-09), last under Extra workflow skills |
-| `/pr-review-assistants` | Incoming PR, reviewing others' code, deciding the merge | fetch-pr-review, refine-pr-review, review-code-assistant, maintainer-review (2026-10-09) | none |
-| `/fresh-eyes-review` | Separate concept: validating your own work with a clean context | fresh-eyes-review, self-review (2026-10-09) | none |
-| `/talking-to-humans` (redirect from `/conversational-language`, 2026-10-09) | Proven crowd favorite | use-conversational-language, explain-in-simple-language | write-realistic-texts, no-nonsense-comments, write-simple-explanations |
-| `/context-hygiene` | Keep the context lean | context-checkup, memory-doctor, agentify-project | none |
-| `/skills-docs-authoring` | Teach your agent | compact-docs-writer, compact-skill-creator, self-improve | compact-governing-docs, read-other-repos-governing-docs (2026-10-10), self-contained-docs, self-improve-on-correction |
+| `/task-workflow` | RPAC flagship: intro, flow strip, a section per phase with the rows of its skills, the refine-ticket demo, the "Execute the plan" block with its demo, the rule block | Ticket: fetch-ticket, attach-to-ticket; Refine: refine-ticket; Plan: create-implementation-plan, harden-artifact (2026-10-07); Act: split-plan-tasks, execute-plan-tasks (2026-10-07: the step-by-step Act option; the plain "Execute the plan" prompt stays the default Act path); Consolidate: handover; Extra workflow skills: create-manual-test-instructions, review-ticket (2026-08-05), verify-understanding (2026-10-09), check-ticket-implementation (2026-08-07), ensure-self-contained-doc (2026-11-23). In `GROUPS` order: fetch-ticket, attach-to-ticket, refine-ticket, create-implementation-plan, harden-artifact, split-plan-tasks, execute-plan-tasks, handover, then the five extra ones | plans-directory (2026-10-09), after the last phase |
+| `/pr-review-assistants` | Incoming PR, reviewing others' code, deciding the merge: intro, the refine-pr-review demo, rows | fetch-pr-review, refine-pr-review, extract-pr-review-rules (2026-12-21), review-code-assistant, maintainer-review (2026-10-09) | none |
+| `/fresh-eyes-review` | Separate concept: validating your own work with a clean context. Intro with the flow diagram, the fresh-eyes-review demo, rows | fresh-eyes-review, self-review (2026-10-09) | none |
+| `/talking-to-humans` (redirect from `/conversational-language`, 2026-10-09) | Proven crowd favorite: two subsections, each with its intro and its skill row, then the rule blocks under one heading. No demo | use-conversational-language, explain-in-simple-language | write-realistic-texts, no-nonsense-comments, write-simple-explanations |
+| `/context-hygiene` | Keep the context lean: intro, the context-checkup demo, rows | context-checkup, memory-doctor, agentify-project | none |
+| `/skills-docs-authoring` | Teach your agent: intro, the self-improve demo, rows, rule bullets | compact-docs-writer, compact-skill-creator, self-improve | compact-governing-docs, read-other-repos-governing-docs (2026-10-10), self-contained-docs, self-improve-on-correction |
+| `/productivity` (2026-12-21) | Tools for any moment of a session: intro, rows. No demo | grill-me, prepare-prompt, generate-lessons | none |
+| `/skills/<name>/` (2026-12-21) | One page per toolkit skill, generated: category, name, catalogue line, text, demo, links, flow strip (workflow skills), "Needs", "Used by", install command, the category's other skills, "Next step" | the skill itself | none |
 | `/rules` | The full rules list lives at `/skills/#rules`; a `/rules` page with a rule demo stays a possible later page. Opt-in rules, clearly framed as opt-in. Adapted pattern: links go to rule files (rules have no SKILL.md); the demo shows a rule steering behavior, e.g. git-read-only-by-default declining an unrequested push and asking for explicit confirmation | none | none |
-| `/skills/` (catalogue) | Every skill and rule on one page. Names, links and placement come from the toolkit files and the `GROUPS` arrays at every build; lines are hand-written in `src/data/catalogue.ts`, with the sanitized frontmatter description as fallback | none | none |
-| no group page | Not on any group page | run-nx-checks: catalogue row in "Also in the toolkit", tagged "Nx workspaces only", off the group pages since 2026-07-28, catalogue home decided 2026-10-09 | git-read-only-by-default, no-ai-attribution: homepage Rules examples and the `/skills/#rules` list (2026-10-10); use-my-mothertongue snippet (`docs/use-my-mothertongue-rule.md`, not a rule file): homepage Rules line and the `/skills/#rules` snippet row |
+| `/skills/` (catalogue) | Every skill and rule on one page, each skill linking its page. Names, links and placement come from the toolkit files and the `GROUPS` arrays at every build; lines are hand-written in `src/data/catalogue.ts`, with the sanitized frontmatter description as fallback | none | none |
+| no category | In no category | run-nx-checks: its own page, and a catalogue row in "Also in the toolkit", tagged "Nx workspaces only"; off the group pages since 2026-07-28, catalogue home decided 2026-10-09 | git-read-only-by-default, no-ai-attribution: homepage Rules examples and the `/skills/#rules` list (2026-10-10); use-my-mothertongue snippet (`docs/use-my-mothertongue-rule.md`, not a rule file): homepage Rules line and the `/skills/#rules` snippet row |
 
 Dates mark when a placement was decided. Members are listed in page order. "Rule blocks" covers rule bullets with a `Read the rule` link.
 
-run-nx-checks is the one stack-specific skill (Nx workspaces). Decision 2026-10-10: it appears
-only as a row tagged "Nx workspaces only" in the catalogue's "Also in the toolkit" section, and in
-llms.txt like every skill; no block, demo or page, and the site's project-agnostic claims stay as
-they are.
+run-nx-checks is the one stack-specific skill (Nx workspaces). Decision 2026-12-21, replacing
+the one of 2026-10-10: it has a page with its own text like every skill, tagged "Nx workspaces
+only" there and on its row in the catalogue's "Also in the toolkit" section; it stays in no
+category, and the site's project-agnostic claims stay as they are.
 verify-understanding was parked as catalog only, no marketing section, on 2026-08-07 (a
 teach-back conversation, no file, thought not to sell in the demo format); decision 2026-10-09: it
 is shown on /task-workflow with a teach-back demo (lineup 21).
 
-Expanded, the group pages all follow the same pattern as the homepage sections, one level
-deeper: icon + short marketing text per skill, at least one terminal demo, links to each skill's
-SKILL.md on GitHub (`/rules`: rule files instead — see table) and to the install section. Same
-visual language everywhere; never long prose.
+Category and skill pages follow the same pattern as the homepage sections, one level deeper:
+short marketing text, a terminal demo where there is one, links to the SKILL.md on GitHub
+(`/rules`: rule files instead — see table) and to the install section. Same visual language
+everywhere; never long prose.
 
-2026-10-10: the /task-workflow flow strip is the page's map: each box links to the first block of its phase, and the Plan and Act boxes name the optional commands whose blocks sit in that phase (/harden-artifact, /split-plan-tasks, /execute-plan-tasks), written as typed.
+2026-10-10, reworked 2026-12-21: the /task-workflow flow strip is the page's map. A box is no
+longer one big link: its phase title links the phase section on `/task-workflow/`, and the skill
+commands in it (written as typed) link their skill pages.
 
 ## Demos
 
@@ -107,9 +160,11 @@ visual language everywhere; never long prose.
 - Hero demo: use-conversational-language (before/after of an AI-sounding vs human PR reply) —
   graspable in seconds with zero context. /task-workflow carries the refine-ticket
   grilling demo (one question at a time, each with a recommendation).
-- Demos: the hero plays on the homepage and every other demo on its group page (lineup and count
-  in `website.DESIGN.md`, scripts in `website.COPY.md`). Any further group page gets at least one demo of
-  its flagship skill.
+- Demos: the hero plays on the homepage, a skill's demo on that skill's page, and a category
+  page plays the demo of its leading skill, if it has one. `10-execute-plan` shows no skill and
+  plays on `/task-workflow`. `03-pr-review` plays on the refine-pr-review page and
+  `07-explain-refactor` on the use-conversational-language page (lineup in `website.DESIGN.md`,
+  scripts in `website.COPY.md`).
 
 ## Tech
 
@@ -151,8 +206,19 @@ visual language everywhere; never long prose.
 - Toolkit drift policy (2026-10-09): a skill or rule name the site uses that the toolkit no
   longer has fails the tests, and with them the nightly deploy and PR previews. A toolkit skill or
   rule placed on no page, or a changed toolkit description, only warns. Name checks live in
-  `tests/groups.test.ts` (group arrays by kind, duplicates, every toolkit `blob/main` href in the
-  built pages); the description check lives in `tests/catalogue.test.ts`: a changed description only warns, a stale `CATALOGUE_LINES` key or a missing snippet doc fails.
+  `tests/groups.test.ts` (group arrays by kind, duplicates, the workflow data, the page texts and
+  page data, every toolkit `blob/main` href in the built pages); the description check lives in
+  `tests/catalogue.test.ts`: a changed description only warns, a stale `CATALOGUE_LINES` key or a
+  missing snippet doc fails. A toolkit skill with no page text only warns, and so does its name
+  standing unlinked in the copy until the site's data holds it (2026-12-21). No test hardcodes
+  what the toolkit can change on its own: the tests derive it from the checkout.
+- Sitemap (2026-12-21): `src/pages/sitemap.xml.ts`, a hand-written endpoint in place of
+  `@astrojs/sitemap`, lists exactly the content pages (homepage, category pages, catalogue, skill
+  pages, About), never the 404 page or a redirect stub, and adds no dependency. Every page links
+  it with `<link rel="sitemap">`.
+- 404 (2026-12-21): `src/pages/404.astro`, in the layout, `noindex`, linking the homepage and the
+  catalogue. GitHub Pages serves the `404.html` at the root of the published artifact for the
+  whole project site.
 - Redirects (2026-10-10): GitHub Pages has no server-side redirects, so a renamed page keeps its old URL through Astro redirects in astro.config.mjs, a stub with a 0-second meta refresh, noindex and a canonical. Astro 5 leaves the base off redirect targets, so the target is built from the SITE_BASE base, never hardcoded. In use: /conversational-language → /talking-to-humans/.
 
 ## Design direction
@@ -173,10 +239,9 @@ Settled in the 2026-07-26 design session:
   settled in `website.DESIGN.md` (same directory): the deck's single-column minimalism with
   agent-TUI demo players in the flow. Approved 2026-07-27; copy approved the same day in
   `website.COPY.md`.
-- Fresh-eyes hue (2026-10-10): pink, on its card, on both skill blocks of /fresh-eyes-review and on
-  the fresh-eyes-review cross-link of /task-workflow, so the card never sits right under the orange PR
-  reviews card in one color on phones. The orange and pink boxes of the fresh-eyes flow diagram
-  are session roles, not the group hue.
+- Fresh-eyes hue (2026-10-10): pink, on its card and on the category name of its two skill pages,
+  so the card never sits right under the orange PR reviews card in one color on phones. The
+  orange and pink boxes of the fresh-eyes flow diagram are session roles, not the group hue.
 
 ## Copy
 
@@ -184,8 +249,9 @@ Short, human, non-salesy. No dashes as punctuation of any kind (literal names ke
 hyphens); straight apostrophes. Narrative follows the conference deck / core-philosophy pillars.
 Concrete over abstract: name what the reader would type or see (`/create-implementation-plan`),
 never a stand-in for it ("the task workflow"), and show the same command in that skill's demo.
-Skill blocks stop at what the reader needs to pick the skill; the mechanics stay behind the
-SKILL.md link.
+Skill texts stop at what the reader needs to pick the skill; the mechanics stay behind the
+SKILL.md link. Every text reads correctly on the page it is on, with no reference to a neighbour
+("the skill above", "on this page").
 The hero install block covers the four channels: the `install.sh` one-liner, a muted line
 disclosing the daily Claude Code update hook and its `--no-auto-update` opt-out, and one link line
 to agentwheel, skills.sh and the Claude Code plugin marketplace (plus the README install section).
@@ -211,7 +277,7 @@ Custom domain; blog on the site (Medium stays the writing home); talk recording 
   site-serving workflows land in it (only the Pages URL in its README/header, the README's
   gif link to the deployed site, and later an optional dispatch hook).
 - The site repo commits no binaries or build output.
-- Catalogue page: a new toolkit skill appears automatically within a day via the nightly rebuild (fallback line, under "Also in the toolkit" until placed); a changed description keeps its line and raises a test warning; a name the site uses that the toolkit no longer has fails the tests (cron kept
+- Catalogue page: a new toolkit skill appears automatically within a day via the nightly rebuild (fallback line, under "Also in the toolkit" until placed), with its own page and its sitemap entry; a changed description keeps its line and raises a test warning; a name the site uses that the toolkit no longer has fails the tests (cron kept
   alive by the keepalive step). The nightly rebuild itself ships with v1 (llms.txt already
   generates from the toolkit checkout).
 - A demo is (re)generated from its spec file by the build; changing a demo means editing a spec.

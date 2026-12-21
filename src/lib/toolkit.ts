@@ -41,3 +41,33 @@ export function readToolkit(): { skills: ToolkitItem[]; rules: ToolkitItem[] } {
 
   return { skills, rules };
 }
+
+export interface Requires {
+  skills: Record<string, string[]>;
+  rules: Record<string, string[]>;
+}
+
+/** direct needs only, as openpack.json lists them; two empty maps when the toolkit has no openpack.json */
+export function readRequires(): Requires {
+  const out: Requires = { skills: {}, rules: {} };
+  const path = join(toolkitDir, 'openpack.json');
+  if (!existsSync(path)) return out;
+  const pack = JSON.parse(readFileSync(path, 'utf8')) as {
+    provides?: { type?: string; items?: Record<string, { requires?: string[] }> }[];
+  };
+  for (const provided of pack.provides ?? []) {
+    if (provided.type !== 'skills' && provided.type !== 'rules') continue;
+    for (const [key, item] of Object.entries(provided.items ?? {})) {
+      out[provided.type][key.replace(/\.md$/, '')] = (item.requires ?? [])
+        .filter((r) => r.startsWith('skills/'))
+        .map((r) => r.slice('skills/'.length));
+    }
+  }
+  return out;
+}
+
+let names: string[] | undefined;
+
+export function skillNames(): string[] {
+  return (names ??= readToolkit().skills.map((s) => s.name));
+}

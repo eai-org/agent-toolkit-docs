@@ -1,0 +1,13 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Every task starts with a ticket. This skill downloads it from Jira, GitHub, Azure DevOps or
+  similar into a self-contained <b class="sk">TICKET.md</b>, attachments and linked tickets
+  included. No tracker? Write the file by hand and the workflow stays the same. An attachment
+  it can't download gets flagged, so you can add it with <SkillLink name="attach-to-ticket" />.
+</p>
+<p class="text-muted">
+  When the file is saved, it prints the <SkillLink name="refine-ticket" /> command that starts
+  the next phase in a fresh session.
+</p>

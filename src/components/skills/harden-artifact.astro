@@ -1,0 +1,24 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  An optional check between a document and the phase that builds on it. Run it on a
+  <b class="sk">REQUIREMENTS.md</b> or a <b class="sk">PLAN.md</b> in a fresh session, not
+  the one that wrote it: a sub-agent with a clean context checks it against the ticket, the
+  code and the related tickets, and your session tries to disprove each finding. You decide
+  the ones that survive, one at a time, each with a recommendation: fix, dismiss or defer.
+</p>
+<p class="text-muted">
+  When the document is ready, you get the commands that start the next phase:
+  <SkillLink name="create-implementation-plan" /> or
+  <SkillLink name="create-manual-test-instructions" /> after requirements, and after a plan
+  <SkillLink name="split-plan-tasks" />, or <SkillLink name="execute-plan-tasks" /> when the plan
+  is already split into tasks. <SkillLink name="refine-ticket" />,
+  <SkillLink name="create-implementation-plan" /> and <SkillLink name="refine-pr-review" /> all
+  offer it when they finish.
+</p>
+<p class="text-muted">
+  It checks that what the document says is true. Whether a fresh session can work from the
+  document without asking is a separate check, and that one is
+  <SkillLink name="ensure-self-contained-doc" />.
+</p>

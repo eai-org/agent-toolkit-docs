@@ -1,0 +1,14 @@
+---
+import SkillLink from '../SkillLink.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<p class="text-muted">
+  <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" />,
+  <SkillLink name="harden-artifact" /> and other skills on the
+  <a class="sk-link" href={`${base}/task-workflow/`}>task workflow</a> page each end with a ready
+  command for the next session. For anything else there's this skill: when a fresh
+  session should continue the work, check it, or pick up what was left open, it writes the
+  prompt to paste there. It keeps only what the next session can't find on its own, points at
+  files instead of pasting them, and checks every path and command it prints. Asking a new
+  session to check the work? It leaves out its own conclusions, so they can't steer the check.
+</p>

@@ -20,7 +20,8 @@ const hue = {
 };
 const skillUrl = (name: string) => `${GITHUB_BLOB}/skills/${name}/SKILL.md`;
 const ruleUrl = (name: string) => `${GITHUB_BLOB}/rules/${name}.md`;
-const pageUrl = (name: string) => {
+const skillPage = (name: string) => `${base}/skills/${name}/`;
+const rulePage = (name: string) => {
   const slug = pageOf.get(name);
   return slug ? `${base}/${slug}/#${name}` : undefined;
 };
@@ -42,7 +43,7 @@ const pageUrl = (name: string) => {
         </h2>
         <ul class="bullets my-4">
           {group.skills.filter((n) => skillByName.has(n)).map((n) => (
-            <CatalogueRow name={n} line={catalogueLine(n, skillByName.get(n)!.description)} github={skillUrl(n)} page={pageUrl(n)} />
+            <CatalogueRow name={n} line={catalogueLine(n, skillByName.get(n)!.description)} github={skillUrl(n)} page={skillPage(n)} />
           ))}
         </ul>
         <p><a class="more-link" href={`${base}/${group.slug}/`}>Open /{group.slug} &rarr;</a></p>
@@ -53,10 +54,10 @@ const pageUrl = (name: string) => {
     <section class="px-6">
       <div class="max-w-page mx-auto border-t border-border py-10">
         <div class="kicker text-text">Also in the toolkit</div>
-        <p class="text-muted">The SKILL.md says what each one does.</p>
+        <p class="text-muted">These have a page of their own, but sit in no group.</p>
         <ul class="bullets my-4">
           {unplaced.map((s) => (
-            <CatalogueRow name={s.name} line={catalogueLine(s.name, s.description)} github={skillUrl(s.name)} />
+            <CatalogueRow name={s.name} line={catalogueLine(s.name, s.description)} github={skillUrl(s.name)} page={skillPage(s.name)} />
           ))}
         </ul>
       </div>
@@ -72,7 +73,7 @@ const pageUrl = (name: string) => {
       </p>
       <ul class="bullets my-4">
         {rules.map((r) => (
-          <CatalogueRow rule name={r.name} line={catalogueLine(r.name, r.description)} github={ruleUrl(r.name)} page={pageUrl(r.name)} />
+          <CatalogueRow rule name={r.name} line={catalogueLine(r.name, r.description)} github={ruleUrl(r.name)} page={rulePage(r.name)} />
         ))}
         <CatalogueRow name={SNIPPET.name} line={SNIPPET.line} github={`${GITHUB_BLOB}/${SNIPPET.path}`} />
       </ul>

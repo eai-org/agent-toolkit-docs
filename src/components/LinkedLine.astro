@@ -1,0 +1,8 @@
+---
+import SkillLink from './SkillLink.astro';
+import { linkSkillNames } from '../lib/link-names';
+import { skillNames } from '../lib/toolkit';
+interface Props { text: string }
+const parts = linkSkillNames(Astro.props.text, skillNames());
+---
+{parts.map((part) => (typeof part === 'string' ? part : <SkillLink name={part.name} bare={!part.slash} />))}

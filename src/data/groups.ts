@@ -10,7 +10,7 @@ export interface Group {
   short?: string;
   /** one-line card description */
   line: string;
-  /** names of the page's blocks that link their SKILL.md on GitHub, in page order */
+  /** the category's skills, in page order; each has its own page at /skills/<name>/ */
   skills: string[];
   /** names of the page's blocks or bullets that link their rule file on GitHub, in page order */
   rules: string[];
@@ -43,8 +43,6 @@ const ENTRIES: Omit<Group, 'count'>[] = [
       'review-ticket',
       'verify-understanding',
       'check-ticket-implementation',
-      'grill-me',
-      'prepare-prompt',
       'ensure-self-contained-doc',
     ],
     rules: ['plans-directory'],
@@ -55,7 +53,7 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     hue: 'orange',
     title: 'Both sides of the review',
     line: "Triage the feedback your PR gets, review someone else's code, and decide whether it merges.",
-    skills: ['fetch-pr-review', 'refine-pr-review', 'review-code-assistant', 'maintainer-review'],
+    skills: ['fetch-pr-review', 'refine-pr-review', 'extract-pr-review-rules', 'review-code-assistant', 'maintainer-review'],
     rules: [],
   },
   {
@@ -99,6 +97,15 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     line: 'Texts that sound like you typed them, and explanations people understand on the first read, even in a second language.',
     skills: ['use-conversational-language', 'explain-in-simple-language'],
     rules: ['write-realistic-texts', 'no-nonsense-comments', 'write-simple-explanations'],
+  },
+  {
+    slug: 'productivity',
+    kicker: 'Productivity',
+    hue: 'orange',
+    title: 'Tools for any moment',
+    line: 'Get grilled on a plan or an idea, hand your work to a fresh session, and learn a new topic over many sessions.',
+    skills: ['grill-me', 'prepare-prompt', 'generate-lessons'],
+    rules: [],
   },
 ];
 

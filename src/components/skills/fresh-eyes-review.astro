@@ -1,0 +1,45 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Run it from your main session and tell it what to review: it can be a branch, a commit,
+  a git diff, a couple of files, even a document (for example a PLAN.md). Or just invoke
+  it without arguments and it will figure out what to review on its own and ask you to
+  confirm the prompt for the reviewing session. Approve it, or tweak it first, and the
+  review will start in a clean context.
+</p>
+<p class="text-muted">
+  The reviewing session sees the changes and their goal, and is free to check the whole
+  codebase. It also looks for what the change forgot: when a file format, a payload or a
+  config changes, it checks the samples, fixtures and docs that should have changed with it.
+  What it never sees is the <strong>reasoning</strong> of the authoring session (no plan,
+  notes, chat history, etc.). This part matters: hand it the reasoning that produced a bug,
+  and chances are that it will overlook the bug for the same reason the authoring session
+  did. It doesn't leave anything behind in your project: the tests it runs keep their reports
+  out of it, and if it still creates a file, that file is removed before the findings come
+  back (any file it changed is pointed out to you).
+</p>
+<p class="text-muted">
+  Findings come back to the main session: each one points at a file and describes how it
+  actually breaks. No minor style nitpicks, no vague concerns, and "nothing found" is a
+  valid answer by design. The reviewing session can't always distinguish a bug from an
+  intentional choice, so the judgment is left to the main authoring session, which knows
+  more about the task and will help you judge each finding. Then you decide what needs to
+  be addressed.
+</p>
+<p class="text-muted">
+  <strong>More than a code reviewer.</strong> Reviewing code is the classic case, but not the
+  only one! You can easily point it at a document: type <b class="sk">/fresh-eyes-review the PLAN.md against the
+  REQUIREMENTS.md</b> even before any code is written. The same works for a
+  requirements doc against its original ticket, and so on.
+</p>
+<p class="text-muted">
+  Other skills use <SkillLink name="fresh-eyes-review" /> as a building block.
+  <SkillLink name="self-review" /> runs it on your branch before you open a PR,
+  <SkillLink name="harden-artifact" /> runs it on a REQUIREMENTS.md or PLAN.md against its
+  ticket, and <SkillLink name="maintainer-review" /> uses it to double check its own findings on
+  someone else's PR, even when it found nothing. They pass in the changes, the goal and the
+  review instructions themselves, so the review starts without asking you to confirm the prompt.
+  Works with any agent that can spawn sub-agents. If yours can't, the review runs in the same
+  session and the result is flagged as weaker.
+</p>

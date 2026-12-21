@@ -1,0 +1,22 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+---
+<Base
+  title="Page not found · agent-toolkit"
+  description="This page does not exist. Go back to the homepage, or look a skill up by name in the list of every skill and rule."
+  back
+  noindex
+>
+  <PageHeader title="Page not found" heading="There is nothing at this address">
+    <p class="text-muted">
+      The page may have moved, or the link was mistyped. These two pages lead to everything on
+      the site:
+    </p>
+    <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+      <a class="more-link" href={`${base}/`}>Go to the homepage &rarr;</a>
+      <a class="more-link" href={`${base}/skills/`}>Every skill and rule &rarr;</a>
+    </p>
+  </PageHeader>
+</Base>

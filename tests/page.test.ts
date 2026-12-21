@@ -1,41 +1,18 @@
-import { existsSync, readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { CATALOGUE_DESCRIPTION, SNIPPET, catalogueLine } from '../src/data/catalogue';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, SNIPPET, catalogueLine } from '../src/data/catalogue';
 import { GROUPS, siblingsOf } from '../src/data/groups';
+import { SKILL_PAGES } from '../src/data/skill-pages';
+import { namePattern } from '../src/lib/link-names';
+import { contentPaths } from '../src/lib/pages';
 import { GITHUB_BLOB, readToolkit } from '../src/lib/toolkit';
+import { baseFrom, casts, escape, escapeRegExp, layoutPages, read } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
-const read = (p: string) => readFileSync(p, 'utf8');
-
-// The site base is '/agent-toolkit-docs' on Pages and '' on SITE_BASE=/ preview builds, and
-// the preview workflow sets SITE_BASE on its build step only. So read the base back out of the
-// build itself, off the favicon link that Base.astro emits on every page.
-const baseFrom = () => read('dist/index.html').match(/href="([^"]*)\/favicon\.svg"/)![1];
-
-const casts = (doc: string) => [...doc.matchAll(/\d{2}-[a-z-]+\.cast/g)].map((m) => m[0]);
 
 const WORKFLOW_ARTICLE =
   'https://medium.com/engineering-in-the-age-of-ai/how-i-use-ai-agents-to-solve-programming-tasks-daily-2a68a5828b8e';
-const AUTHORING_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd';
-const CONTEXT_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-context-window-sharp-7255d83a8949';
-const MEMORY_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-memory-clean-and-organized-with-memory-doctor-a79f7174f257';
-const PR_REVIEW_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/let-ai-speed-up-both-sides-of-your-code-reviews-while-you-stay-in-full-control-3b059506ef39';
-const RPA_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427';
-const FRESH_EYES_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/more-powerful-ai-reviews-with-fresh-eyes-bfad221748c0';
-const HANDOVER_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/the-missing-step-in-agentic-coding-the-handover-d1963c3d2c1d';
-const GRILL_ME_SOURCE = 'https://github.com/mattpocock/skills';
-const VOICE_ARTICLE =
-  'https://medium.com/engineering-in-the-age-of-ai/how-to-use-ai-to-generate-texts-that-sound-like-a-human-would-actually-write-them-c7eef78e0b42';
-const MOTHERTONGUE_DOC =
-  'https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md';
 const AGENTWHEEL_DOC =
   'https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md';
 const SKILLSSH_DOC =
@@ -43,237 +20,6 @@ const SKILLSSH_DOC =
 const PLUGIN_DOC =
   'https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace';
 const README_INSTALL = 'https://github.com/eai-org/agent-toolkit#how-to-install-the-skills';
-
-// titles carry the entity encoding of the built HTML
-const groupPages = [
-  {
-    slug: 'task-workflow',
-    title: 'Task workflow · agent-toolkit',
-    description:
-      'Refine, plan, act, consolidate: turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step.',
-    pageTitle: 'Task workflow skills',
-    heading: 'Refine, Plan, Act, Consolidate',
-    casts: [
-      '08-fetch-ticket.cast',
-      '02-refine-ticket.cast',
-      '09-create-plan.cast',
-      '24-harden-artifact.cast',
-      '22-split-plan-tasks.cast',
-      '10-execute-plan.cast',
-      '23-execute-plan-tasks.cast',
-      '11-handover.cast',
-      '12-manual-test.cast',
-      '13-review-ticket.cast',
-      '21-verify-understanding.cast',
-      '18-check-ticket.cast',
-    ],
-    emDashes: 0,
-    articles: [WORKFLOW_ARTICLE, RPA_ARTICLE, HANDOVER_ARTICLE, GRILL_ME_SOURCE],
-    internalLinkLabels: ['See the fresh eyes review', 'How the fresh eyes review works'],
-    noSkillLinks: ['fresh-eyes-review'],
-  },
-  {
-    slug: 'pr-review-assistants',
-    title: 'PR review assistants · agent-toolkit',
-    description:
-      "Code review is the new bottleneck. These skills assist both sides of it: triage the feedback your PR gets, and prepare your review of someone else's code. The agent suggests, you decide.",
-    pageTitle: 'PR review assistants',
-    heading: 'Help on both sides of the code review',
-    casts: ['03-pr-review.cast', '17-review-code-assistant.cast', '20-maintainer-review.cast'],
-    emDashes: 0,
-    articles: [PR_REVIEW_ARTICLE],
-    internalLinkLabels: [],
-  },
-  {
-    slug: 'fresh-eyes-review',
-    title: 'Fresh eyes review · agent-toolkit',
-    description:
-      "An AI agent reviewing its own code will tell you everything looks fine, while a fresh session finds the real problems. One command spawns a reviewing session with a clean context: it sees the changes but never the author's reasoning, and catches what the author can't.",
-    pageTitle: 'Fresh eyes review',
-    heading: 'Let a sub-agent review the code',
-    casts: ['04-fresh-eyes.cast', '25-self-review.cast'],
-    emDashes: 0,
-    articles: [FRESH_EYES_ARTICLE],
-    internalLinkLabels: [],
-    noSkillLinks: ['harden-artifact', 'maintainer-review'],
-  },
-  {
-    slug: 'context-hygiene',
-    title: 'Context hygiene · agent-toolkit',
-    description:
-      'Give your project a lean agent setup, see what auto-loads before you even type, and trim it.',
-    pageTitle: 'Context hygiene skills',
-    heading: 'Your context is often cluttered before you even type',
-    casts: ['05-context-checkup.cast', '16-memory-doctor.cast', '19-agentify-project.cast'],
-    emDashes: 0,
-    articles: [CONTEXT_ARTICLE, MEMORY_ARTICLE],
-    internalLinkLabels: [],
-  },
-  {
-    slug: 'skills-docs-authoring',
-    title: 'Skills &amp; docs authoring · agent-toolkit',
-    description:
-      'Write skills and docs your agents actually follow, and turn every correction into a lasting lesson.',
-    pageTitle: 'Skills &amp; docs authoring',
-    heading: 'Create and continuously improve the skills and docs your agents rely on',
-    casts: ['14-compact-doc.cast', '15-create-skill.cast', '06-self-improve.cast'],
-    emDashes: 0,
-    articles: [AUTHORING_ARTICLE],
-    internalLinkLabels: ['Read more about this approach'],
-  },
-  {
-    slug: 'talking-to-humans',
-    title: 'Talking to humans · agent-toolkit',
-    description:
-      'Texts that sound like you typed them, and explanations people understand on the first read, even in a second language.',
-    pageTitle: 'Talking to humans',
-    heading: 'Texts that sound like you, explanations you understand',
-    casts: ['07-explain-refactor.cast', '26-explain-simple.cast'],
-    emDashes: 2,
-    articles: [VOICE_ARTICLE, MOTHERTONGUE_DOC],
-    internalLinkLabels: [],
-  },
-];
-
-d.each(groupPages)('$slug page', ({ slug, title, description, pageTitle, heading, casts: pageCasts, emDashes, articles, internalLinkLabels = [], noSkillLinks = [] }) => {
-  const doc = () => read(`dist/${slug}/index.html`);
-  const url = () => `https://eai-org.github.io${baseFrom()}/${slug}/`;
-  const group = () => {
-    const found = GROUPS.find((g) => g.slug === slug);
-    if (!found) throw new Error(`unknown group: ${slug}`);
-    return found;
-  };
-
-  test('carries its title and meta description', () => {
-    expect(doc()).toContain(`<title>${title}</title>`);
-    expect(doc()).toContain(`<meta name="description" content="${description}">`);
-  });
-
-  test('canonical and og:url point at the page', () => {
-    expect(doc()).toContain(`<link rel="canonical" href="${url()}">`);
-    expect(doc()).toContain(`<meta property="og:url" content="${url()}">`);
-  });
-
-  test('the page title is the only h1', () => {
-    const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
-    expect(headings).toEqual([pageTitle]);
-  });
-
-  test('the old header heading survives as an h2, with no kicker label', () => {
-    const at = doc().indexOf(`>${heading}</h2>`);
-    expect(at).toBeGreaterThan(-1);
-    // the footer cards carry kickers, so only the part up to the heading has to be free of them
-    expect(doc().slice(0, at)).not.toMatch(/class="kicker/);
-  });
-
-  test('the separator lines span the content column, not the viewport', () => {
-    expect(doc()).not.toMatch(/<section[^>]*border-t/);
-    expect(doc()).toMatch(/max-w-page[^"]*border-t/);
-  });
-
-  test('plays its own demos, once each', () => {
-    expect(casts(doc())).toEqual(pageCasts);
-  });
-
-  test('the install button reaches the homepage anchor', () => {
-    expect(doc()).toContain(`href="${baseFrom()}/#install"`);
-  });
-
-  test('has a block per skill, each linking its SKILL.md on GitHub', () => {
-    for (const skill of group().skills) {
-      expect(doc(), skill).toContain(
-        `href="https://github.com/eai-org/agent-toolkit/blob/main/skills/${skill}/SKILL.md"`,
-      );
-    }
-    for (const rule of group().rules) {
-      expect(doc(), rule).toContain(
-        `href="https://github.com/eai-org/agent-toolkit/blob/main/rules/${rule}.md"`,
-      );
-    }
-    for (const label of internalLinkLabels) {
-      expect(doc(), label).toContain(label);
-    }
-    for (const skill of noSkillLinks) {
-      expect(doc(), skill).not.toContain(
-        `https://github.com/eai-org/agent-toolkit/blob/main/skills/${skill}/SKILL.md`,
-      );
-    }
-  });
-
-  test('Keep going links the full catalogue', () => {
-    const html = doc();
-    const keep = html.slice(html.indexOf('Keep going</div>'));
-    const section = keep.slice(0, keep.indexOf('</section>'));
-    expect(section).toContain('Every skill and rule');
-    expect(section).toContain(`href="${baseFrom()}/skills/"`);
-  });
-
-  test('has exactly as many Read links as its group lists', () => {
-    expect((doc().match(/Read the SKILL\.md/g) ?? []).length).toBe(group().skills.length);
-    expect((doc().match(/Read the rule/g) ?? []).length).toBe(group().rules.length);
-  });
-
-  test('links to its articles only where there are any', () => {
-    if (articles.length === 0) expect(doc()).not.toContain('medium.com');
-    for (const article of articles) expect(doc()).toContain(`href="${article}"`);
-    for (const label of internalLinkLabels) expect(doc()).toContain(label);
-  });
-
-  test('keeps the copy guards', () => {
-    expect((doc().match(/—/g) ?? []).length).toBe(emDashes);
-    expect(doc()).not.toMatch(/[‘’]/);
-  });
-});
-
-d('cross-page block links', () => {
-  test('fresh-eyes-review links harden-artifact to its block on task-workflow', () => {
-    expect(read('dist/fresh-eyes-review/index.html')).toContain(
-      `href="${baseFrom()}/task-workflow/#harden-artifact"`,
-    );
-    expect(read('dist/task-workflow/index.html')).toContain('id="harden-artifact"');
-  });
-
-  test('self-review, maintainer-review and handover cross-links reach their blocks', () => {
-    const b = baseFrom();
-    const fe = read('dist/fresh-eyes-review/index.html');
-    expect(fe).toContain('href="#self-review"');
-    expect(fe).toContain(`href="${b}/pr-review-assistants/#maintainer-review"`);
-    expect(fe).toContain(`href="${b}/task-workflow/#handover"`);
-  });
-});
-
-d('task-workflow phases', () => {
-  const doc = () => read('dist/task-workflow/index.html');
-  // the phase headings and the blocks under them, in page order; every id is a jump-list target
-  const ORDER = [
-    'ticket', 'fetch-ticket', 'attach-to-ticket',
-    'refine', 'refine-ticket',
-    'plan', 'create-implementation-plan', 'harden-artifact', 'split-plan-tasks',
-    'act', 'execute-the-plan', 'execute-plan-tasks',
-    'consolidate', 'fresh-eyes-review', 'handover',
-    'extra', 'create-manual-test-instructions', 'review-ticket', 'verify-understanding',
-    'check-ticket-implementation', 'grill-me', 'prepare-prompt', 'ensure-self-contained-doc', 'plans-directory',
-  ];
-
-  test('every phase and block has an anchor, in flow order', () => {
-    let pos = -1;
-    for (const id of ORDER) {
-      const next = doc().indexOf(`<section id="${id}"`);
-      expect(next, id).toBeGreaterThan(pos);
-      pos = next;
-    }
-  });
-
-  test('the jump list reaches every anchor', () => {
-    for (const id of ORDER) expect(doc(), id).toContain(`href="#${id}"`);
-  });
-
-  test('skill names nest under the phase headings as h3', () => {
-    expect(doc()).toMatch(/<h2[^>]*>Decide how to build it<\/h2>/);
-    expect(doc()).toMatch(/<h3[^>]*>split-plan-tasks<\/h3>/);
-    expect(doc()).not.toMatch(/<h2[^>]*>[a-z-]+<\/h2>/);
-  });
-});
 
 d('homepage', () => {
   const ORDER = [
@@ -407,31 +153,29 @@ d('about page', () => {
 });
 
 d('site-wide', () => {
-  const PAGES = [
+  const EXPECTED = [
     'dist/index.html',
     'dist/about/index.html',
     'dist/skills/index.html',
+    'dist/404.html',
     ...GROUPS.map((g) => `dist/${g.slug}/index.html`),
   ];
 
   test('every page was built', () => {
-    for (const p of PAGES) expect(existsSync(p), p).toBe(true);
+    const pages = layoutPages();
+    for (const p of EXPECTED) expect(pages, p).toContain(p);
   });
 
-  test('all casts play, each on exactly one page', () => {
-    const seen = new Map<string, string[]>();
-    for (const p of PAGES) {
-      for (const m of new Set(casts(read(p)))) {
-        seen.set(m, [...(seen.get(m) ?? []), p]);
-      }
-    }
+  test("every spec's cast plays on at least one page", () => {
+    const played = new Set(layoutPages().flatMap((p) => casts(read(p))));
     const specs = readdirSync('demos/specs').filter((f) => f.endsWith('.yaml'));
-    expect(seen.size).toBe(specs.length);
-    for (const [cast, pages] of seen) expect(pages, cast).toHaveLength(1);
+    expect(specs.length).toBeGreaterThan(0);
+    for (const spec of specs) expect(played, spec).toContain(spec.replace(/\.yaml$/, '.cast'));
+    expect(played.size).toBe(specs.length);
   });
 
   test('every page can switch theme, without a flash of the wrong one', () => {
-    for (const p of PAGES) {
+    for (const p of layoutPages()) {
       expect(read(p), p).toContain('class="theme-toggle');
       // the pre-paint read has to stay inline in <head>, a bundled script runs too late
       expect(read(p), p).toMatch(/<script>[^<]*localStorage\.getItem\('theme'\)/);
@@ -439,86 +183,172 @@ d('site-wide', () => {
   });
 
   test('every page has its own canonical URL', () => {
-    const canonicals = PAGES.map((p) => read(p).match(/rel="canonical" href="([^"]+)"/)?.[1]);
-    expect(new Set(canonicals).size).toBe(PAGES.length);
+    const pages = layoutPages();
+    const canonicals = pages.map((p) => read(p).match(/rel="canonical" href="([^"]+)"/)?.[1]);
+    expect(new Set(canonicals).size).toBe(pages.length);
     for (const c of canonicals) expect(c).toBeTruthy();
   });
 
   test('every page has its own title', () => {
-    const titles = PAGES.map((p) => read(p).match(/<title>([^<]*)<\/title>/)?.[1]);
+    const pages = layoutPages();
+    const titles = pages.map((p) => read(p).match(/<title>([^<]*)<\/title>/)?.[1]);
     for (const t of titles) expect(t).toBeTruthy();
-    expect(new Set(titles).size).toBe(PAGES.length);
+    expect(new Set(titles).size).toBe(pages.length);
   });
 
   test('no curly apostrophes anywhere', () => {
-    for (const p of PAGES) expect(read(p), p).not.toMatch(/[‘’]/);
+    for (const p of layoutPages()) expect(read(p), p).not.toMatch(/[‘’]/);
   });
 
-  test('em dashes only on the talking-to-humans page', () => {
-    for (const p of PAGES) {
+  test('em dashes only in the use-conversational-language text', () => {
+    for (const p of layoutPages()) {
       const count = (read(p).match(/—/g) ?? []).length;
-      expect(count, p).toBe(p === 'dist/talking-to-humans/index.html' ? 2 : 0);
+      expect(count, p).toBe(p === 'dist/skills/use-conversational-language/index.html' ? 2 : 0);
     }
   });
 
   test('install works from every page', () => {
-    for (const p of PAGES) expect(read(p), p).toContain(`href="${baseFrom()}/#install"`);
+    for (const p of layoutPages()) expect(read(p), p).toContain(`href="${baseFrom()}/#install"`);
   });
 
   test('the nav reaches the About page from every page', () => {
-    for (const p of PAGES) expect(read(p), p).toContain(`href="${baseFrom()}/about/"`);
+    for (const p of layoutPages()) expect(read(p), p).toContain(`href="${baseFrom()}/about/"`);
   });
 
   test('the nav reaches the catalogue from every page', () => {
-    for (const p of PAGES) expect(read(p), p).toContain(`href="${baseFrom()}/skills/"`);
+    for (const p of layoutPages()) expect(read(p), p).toContain(`href="${baseFrom()}/skills/"`);
   });
 
-  test('every group page keeps going to its two siblings and the full grid', () => {
+  test('every page links the sitemap', () => {
+    const link = `<link rel="sitemap" type="application/xml" href="${baseFrom()}/sitemap.xml">`;
+    for (const p of layoutPages()) expect(read(p), p).toContain(link);
+  });
+
+  test('every group page keeps going to its two siblings', () => {
     for (const group of GROUPS) {
       const html = read(`dist/${group.slug}/index.html`);
-      const siblings = siblingsOf(group.slug).map((g) => g.slug);
-      // the page links to its own URL from the canonical tag, so only the other five are telling
-      for (const other of GROUPS.filter((g) => g.slug !== group.slug)) {
-        const linked = html.includes(`href="${baseFrom()}/${other.slug}/"`);
-        expect(linked, `${group.slug} -> ${other.slug}`).toBe(siblings.includes(other.slug));
+      const keep = html.slice(html.indexOf('Keep going</div>'));
+      const section = keep.slice(0, keep.indexOf('</section>'));
+      for (const sibling of siblingsOf(group.slug)) {
+        expect(section, `${group.slug} -> ${sibling.slug}`).toContain(`href="${baseFrom()}/${sibling.slug}/"`);
       }
-      expect(html, group.slug).toContain(`${baseFrom()}/#whats-inside"`);
     }
   });
 
-  test('every fragment link lands on an id, and no page repeats an id', () => {
+  test('every internal link lands on a built page or file and an id, and no page repeats an id', () => {
     const ids = (html: string) => [...html.matchAll(/\sid="([^"]+)"/g)].map((m) => m[1]);
-    const esc = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-    const pageOf = (path: string) =>
-      path ? `dist/${path.replace(/\/$/, '')}/index.html` : 'dist/index.html';
-    for (const p of PAGES) {
+    const internal = new RegExp(`href="${escapeRegExp(baseFrom())}/([^"#]*)(?:#([^"]+))?"`, 'g');
+    // a path either names a page (dist/<path>/index.html) or a file such as favicon.svg
+    const targetOf = (path: string) => {
+      const page = path ? `dist/${path.replace(/\/$/, '')}/index.html` : 'dist/index.html';
+      return existsSync(page) ? page : `dist/${path}`;
+    };
+    let checked = 0;
+    for (const p of layoutPages()) {
       const html = read(p);
       const all = ids(html);
       const dupes = all.filter((id, i) => all.indexOf(id) !== i);
       expect(dupes, p).toEqual([]);
       for (const m of html.matchAll(/href="#([^"]+)"/g)) expect(all, `${p} #${m[1]}`).toContain(m[1]);
-      const internal = new RegExp(`href="${esc(baseFrom())}/([^"#]*)#([^"]+)"`, 'g');
       for (const m of html.matchAll(internal)) {
-        const target = pageOf(m[1]);
-        expect(existsSync(target), `${p} -> ${target}`).toBe(true);
-        expect(ids(read(target)), `${p} -> ${m[1]}#${m[2]}`).toContain(m[2]);
+        const target = targetOf(m[1]);
+        expect(existsSync(target), `${p} -> ${m[1]}`).toBe(true);
+        if (m[2]) expect(ids(read(target)), `${p} -> ${m[1]}#${m[2]}`).toContain(m[2]);
+        checked++;
       }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  test('no link points at a skill anchor on a group page', () => {
+    const slugs = GROUPS.map((g) => g.slug).join('|');
+    const skills = new Set(readToolkit().skills.map((s) => s.name));
+    const old = new RegExp(`href="[^"]*/(?:${slugs})/#([a-z0-9-]+)"`, 'g');
+    for (const p of layoutPages()) {
+      const hits = [...read(p).matchAll(old)].filter((m) => skills.has(m[1])).map((m) => m[0]);
+      expect(hits, p).toEqual([]);
     }
   });
 
   test('no separator line spans the full viewport width', () => {
-    for (const p of PAGES) expect(read(p), p).not.toMatch(/<section[^>]*border-t/);
+    for (const p of layoutPages()) expect(read(p), p).not.toMatch(/<section[^>]*border-t/);
+  });
+
+  test('a skill name in body text is a link to its page', () => {
+    const base = escapeRegExp(baseFrom());
+    const skills = readToolkit().skills.map((s) => s.name);
+    const slugs = GROUPS.map((g) => g.slug).join('|');
+    const pattern = namePattern(skills)!;
+    // names the site already writes about have to be linked, a brand new toolkit skill only warns
+    const held = new Set([
+      ...GROUPS.flatMap((g) => g.skills),
+      ...Object.keys(CATALOGUE_LINES),
+      ...Object.keys(SKILL_PAGES),
+      ...readdirSync('src/components/skills').map((f) => f.replace(/\.astro$/, '')),
+    ]);
+    const strip = [
+      /<script\b[\s\S]*?<\/script>/g,
+      /<style\b[\s\S]*?<\/style>/g,
+      /<code\b[\s\S]*?<\/code>/g,
+      /<pre\b[\s\S]*?<\/pre>/g,
+      /<h([1-6])\b[\s\S]*?<\/h\1>/g,
+      /<details class="demo-text"[\s\S]*?<\/details>/g,
+      new RegExp(`<a\\b[^>]*href="${base}/(?:skills/[a-z0-9-]+|${slugs})/"[^>]*>[\\s\\S]*?</a>`, 'g'),
+      /<[^>]+>/g,
+    ];
+    const failures: string[] = [];
+    const warnings: string[] = [];
+    for (const p of layoutPages()) {
+      const html = read(p);
+      let text = html.slice(html.indexOf('<body'));
+      for (const re of strip) text = text.replace(re, ' ');
+      const own = p.match(/^dist\/skills\/([^/]+)\/index\.html$/)?.[1];
+      for (const m of text.matchAll(pattern)) {
+        if (m[2] === own) continue;
+        const context = text.slice(Math.max(0, m.index - 40), m.index + m[0].length + 20).replace(/\s+/g, ' ');
+        (held.has(m[2]) ? failures : warnings).push(`${p}: ${m[2]} in "${context}"`);
+      }
+    }
+    if (warnings.length) console.warn(`toolkit skill names in the copy that are not links:\n${warnings.join('\n')}`);
+    expect(failures).toEqual([]);
   });
 });
 
-d('task-workflow structure', () => {
-  const html = () => read('dist/task-workflow/index.html');
+d('sitemap', () => {
+  const locs = () => [...read('dist/sitemap.xml').matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => m[1]);
 
-  test('the strip boxes link to their phase, in order', () => {
-    const hrefs = [...html().matchAll(/<a\b[^>]*\bclass="stage\b[^>]*>/g)].map(
-      (m) => m[0].match(/href="([^"]*)"/)?.[1],
-    );
-    expect(hrefs).toEqual(['#ticket', '#refine', '#plan', '#act', '#consolidate']);
+  test('lists exactly the content pages', () => {
+    const paths = contentPaths(readToolkit().skills.map((s) => s.name));
+    expect(locs()).toEqual(paths.map((path) => `https://eai-org.github.io${baseFrom()}/${path}`));
+  });
+
+  test('every listed page was built, and neither the 404 page nor a redirect is listed', () => {
+    const root = `https://eai-org.github.io${baseFrom()}/`;
+    for (const loc of locs()) {
+      expect(loc.startsWith(root), loc).toBe(true);
+      expect(existsSync(`dist/${loc.slice(root.length)}index.html`), loc).toBe(true);
+      const segments = loc.slice(root.length).split('/');
+      expect(segments).not.toContain('404');
+      expect(segments).not.toContain('conversational-language');
+    }
+  });
+});
+
+d('404 page', () => {
+  const doc = () => read('dist/404.html');
+
+  test('links the homepage and the catalogue, and stays out of search engines', () => {
+    expect(doc()).toContain('<title>Page not found · agent-toolkit</title>');
+    const main = doc().slice(doc().indexOf('<main'));
+    expect(main).toContain(`href="${baseFrom()}/"`);
+    expect(main).toContain(`href="${baseFrom()}/skills/"`);
+    expect(doc()).toContain('<meta name="robots" content="noindex">');
+  });
+
+  test('no other page is kept out of search engines', () => {
+    for (const p of layoutPages().filter((x) => x !== 'dist/404.html')) {
+      expect(read(p), p).not.toContain('name="robots"');
+    }
   });
 });
 
@@ -532,12 +362,14 @@ d('old /conversational-language URL', () => {
 
 d('catalogue page', () => {
   const doc = () => read('dist/skills/index.html');
-  const escape = (x: string) =>
-    x.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/'/g, '&#39;').replace(/"/g, '&quot;');
   const names = () => {
     const { skills, rules } = readToolkit();
     return { skills, rules };
   };
+  // the name that heads a row, never a skill name linked inside another row's line
+  const rowNames = (html: string, n: string) => [
+    ...html.matchAll(new RegExp(`(?<!class="sk-link" href="[^"]*">)<b class="sk">${n}</b>`, 'g')),
+  ];
 
   test('carries its title and meta description', () => {
     expect(doc()).toContain('<title>Skills and rules · agent-toolkit</title>');
@@ -560,12 +392,17 @@ d('catalogue page', () => {
     expect(doc()).toContain('id="rules"');
   });
 
-  test('links every group and every placed name to its block', () => {
+  test('links every group, every skill to its page and every placed rule to its block', () => {
     const { skills, rules } = names();
-    const known = new Set([...skills, ...rules].map((i) => i.name));
+    const known = new Set(rules.map((r) => r.name));
+    for (const s of skills) {
+      expect(doc(), s.name).toContain(
+        `href="${baseFrom()}/skills/${s.name}/"><b class="sk">${s.name}</b>`,
+      );
+    }
     for (const g of GROUPS) {
       expect(doc(), g.slug).toContain(`href="${baseFrom()}/${g.slug}/"`);
-      for (const n of [...g.skills, ...g.rules].filter((x) => known.has(x))) {
+      for (const n of g.rules.filter((x) => known.has(x))) {
         expect(doc(), n).toContain(`href="${baseFrom()}/${g.slug}/#${n}"`);
         expect(read(`dist/${g.slug}/index.html`), n).toContain(`id="${n}"`);
       }
@@ -576,14 +413,13 @@ d('catalogue page', () => {
     const { skills, rules } = names();
     const html = doc();
     const rulesAt = html.indexOf('id="rules"');
-    const count = (n: string) => [...html.matchAll(new RegExp(`<b class="sk">${n}</b>`, 'g'))];
     for (const s of skills) {
-      const found = count(s.name);
+      const found = rowNames(html, s.name);
       expect(found, s.name).toHaveLength(1);
       expect(found[0].index!, s.name).toBeLessThan(rulesAt);
     }
     for (const n of [...rules.map((r) => r.name), SNIPPET.name]) {
-      const found = count(n);
+      const found = rowNames(html, n);
       expect(found, n).toHaveLength(1);
       expect(found[0].index!, n).toBeGreaterThan(rulesAt);
     }
@@ -599,7 +435,7 @@ d('catalogue page', () => {
     const to = html.indexOf('id="rules"');
     expect(from).toBeGreaterThan(-1);
     for (const s of unplaced) {
-      const at = html.indexOf(`<b class="sk">${s.name}</b>`);
+      const at = rowNames(html, s.name)[0]?.index ?? -1;
       expect(at, s.name).toBeGreaterThan(from);
       expect(at, s.name).toBeLessThan(to);
     }
@@ -612,9 +448,11 @@ d('catalogue page', () => {
 
   test('every row shows its line', () => {
     const { skills, rules } = names();
+    // a line that names a skill holds a link, so compare the text without the tags
+    const text = doc().replace(/<[^>]+>/g, '');
     for (const i of [...skills, ...rules]) {
-      expect(doc(), i.name).toContain(escape(catalogueLine(i.name, i.description)));
+      expect(text, i.name).toContain(escape(catalogueLine(i.name, i.description)));
     }
-    expect(doc()).toContain(escape(SNIPPET.line));
+    expect(text).toContain(escape(SNIPPET.line));
   });
 });

@@ -1,0 +1,20 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Goes through the <b class="sk">PR-REVIEW.md</b> that <SkillLink name="fetch-pr-review" />
+  saved, with you, comment by comment. For each one the agent reads the code the comment is
+  about, then says what it would do: address it, address part of it, or push back, with its
+  reasoning and a reply you can post. The debatable ones come one at a time, the obvious ones
+  in a single batch, so you spend your time where it matters.
+</p>
+<p class="text-muted">
+  You end up with two files: an <b class="sk">ANSWERS.md</b> with a reply per comment, to paste
+  once your fixes are in, and a <b class="sk">REQUIREMENTS.md</b> with the changes you accepted,
+  ready to apply right away when the fixes are small, or to hand to
+  <SkillLink name="create-implementation-plan" /> when they need a plan. For a big set of
+  changes it suggests a <SkillLink name="harden-artifact" /> check on the requirements first.
+  Comments that point at a habit, not a one off slip, end up as lessons at the bottom of
+  <b class="sk">ANSWERS.md</b>, ready for <SkillLink name="self-improve" /> so your agent doesn't
+  repeat them on the next task. Your PR is never touched.
+</p>

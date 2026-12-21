@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export const CATALOGUE_TITLE = 'Skills and rules';
 
 export const CATALOGUE_DESCRIPTION =
-  'Every skill and rule in agent-toolkit on one page, grouped the way the site groups them, each linking to its source on GitHub.';
+  'Every skill and rule in agent-toolkit on one page, grouped the way the site groups them. Each skill links to its own page and to its source on GitHub.';
 
 export interface CatalogueLine {
   /** the row text: a lowercase fragment with no trailing period */
@@ -61,6 +61,10 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'explain-in-simple-language': {
     line: 'rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read',
     desc: 'd390e33d',
+  },
+  'extract-pr-review-rules': {
+    line: "collects the conventions your reviewers enforce from the review comments of a repo's PRs, goes through them with you and saves the ones you keep in your project's docs with /self-improve",
+    desc: '87b58149',
   },
   'fetch-pr-review': {
     line: 'collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on',
@@ -207,3 +211,11 @@ export function sanitizeDescription(d: string): string {
 
 export const catalogueLine = (name: string, description: string) =>
   CATALOGUE_LINES[name]?.line ?? sanitizeDescription(description);
+
+/** a skill page's meta description: its catalogue line as a sentence, or the toolkit description */
+export function skillDescription(name: string, description: string): string {
+  const entry = CATALOGUE_LINES[name];
+  if (!entry) return sanitizeDescription(description);
+  const line = entry.code ? `${entry.line} ${entry.code}` : entry.line;
+  return `${line[0].toUpperCase()}${line.slice(1)}.`;
+}

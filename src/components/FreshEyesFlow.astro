@@ -1,3 +1,6 @@
+---
+import SkillLink from './SkillLink.astro';
+---
 <div class="my-4">
   <div class="relative aspect-[900/210] lg:aspect-[900/175] max-md:hidden">
     <svg class="absolute inset-0 h-full w-full text-muted" viewBox="0 0 900 175" preserveAspectRatio="none" fill="none" aria-hidden="true">
@@ -11,7 +14,7 @@
     </svg>
     <div class="stage border-orange absolute inset-y-0 left-0 w-[40%]">
       <b class="text-orange">Authoring session</b>
-      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <b class="file">/fresh-eyes-review</b>.</span>
+      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
       <div class="mt-auto pt-1 text-muted text-[12px] leading-snug">Receives the findings from the reviewing session and judges them, recommending which ones to address.</div>
     </div>
     <div class="stage border-pink absolute right-0 top-1/2 w-[38%] -translate-y-1/2">
@@ -24,7 +27,7 @@
   <div class="grid gap-1.5 md:hidden">
     <div class="stage border-orange">
       <b class="text-orange">Authoring session</b>
-      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <b class="file">/fresh-eyes-review</b>.</span>
+      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
     </div>
     <span class="text-center text-[12px] text-muted">&darr; the changes and their goal</span>
     <div class="stage border-pink">

@@ -1,0 +1,9 @@
+---
+interface Props { name: string; bare?: boolean; variant?: 'sk' | 'file' }
+const { name, bare = false, variant = 'sk' } = Astro.props;
+const href = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/skills/${name}/`;
+// a skill's name is never a link on its own page
+const own = Astro.url.pathname.replace(/\/$/, '') === href.replace(/\/$/, '');
+const label = bare ? name : `/${name}`;
+---
+{own ? <b class={variant}>{label}</b> : <a class="sk-link" href={href}><b class={variant}>{label}</b></a>}

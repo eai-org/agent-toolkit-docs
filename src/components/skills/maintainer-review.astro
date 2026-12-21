@@ -1,0 +1,20 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  For when the merge is your call. Give it a link to someone else's PR and it reads everything
+  first: the description, every linked issue and PR, and every comment, bot comments
+  included. For each comment it checks two things: was it answered, and does it still apply
+  to the latest code. A claim like "fixed in the latest push" is something to verify, never a
+  fact, whoever wrote it.
+</p>
+<p class="text-muted">
+  Then it reviews the diff the same way <SkillLink name="review-code-assistant" /> does, and lets
+  a sub-agent with fresh eyes double check its own findings before you see them. You get one
+  verdict: does anything block the merge? Nothing gets posted, approved or pushed until you
+  say so, and you see the wording first. If you ask, it can push a fix to the contributor's
+  branch, without ever rewriting their history.
+</p>
+<p class="text-muted">
+  Your own PR? That is what <SkillLink name="self-review" /> is for.
+</p>

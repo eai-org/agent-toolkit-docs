@@ -1,5 +1,6 @@
 ---
 import DemoPlayer from '../DemoPlayer.astro';
+import CopyButton from '../CopyButton.astro';
 const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh';
 ---
 <section class="text-center px-6 pt-14 pb-16">
@@ -22,7 +23,7 @@ const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agen
   <div id="install" class="bg-panel border border-border rounded-card max-w-[600px] mx-auto px-4 py-2.5 text-left font-mono text-[13px]">
     <div class="flex justify-between items-center">
       <span class="text-muted"># install with one command</span>
-      <button class="copy-btn text-muted border border-border rounded px-1.5 text-[11px]" data-copy={clone}>copy</button>
+      <CopyButton text={clone} />
     </div>
     <div class="text-green overflow-x-auto whitespace-nowrap">{clone}</div>
   </div>
@@ -45,13 +46,3 @@ const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agen
     to support us.
   </p>
 </section>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(btn.dataset.copy!);
-      btn.textContent = 'copied';
-      setTimeout(() => (btn.textContent = 'copy'), 1500);
-    }),
-  );
-</script>

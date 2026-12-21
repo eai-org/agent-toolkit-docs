@@ -1,8 +1,8 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-interface Props { title: string; description: string; back?: boolean }
-const { title, description, back = false } = Astro.props;
+interface Props { title: string; description: string; back?: boolean; noindex?: boolean }
+const { title, description, back = false, noindex = false } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <html lang="en">
@@ -12,7 +12,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
+    {noindex && <meta name="robots" content="noindex" />}
     <link rel="canonical" href={new URL(Astro.url.pathname, Astro.site)} />
+    <link rel="sitemap" type="application/xml" href={`${base}/sitemap.xml`} />
     <meta property="og:type" content="website" />
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />

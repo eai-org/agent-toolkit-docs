@@ -1,0 +1,18 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  A triage glance before anyone picks a ticket up: compares it against the codebase and
+  reports whether it's ready, plus the questions worth asking whoever owns the requirements.
+  Each question survived an adversarial hunt for its answer across code, tracker, designs and
+  docs, so you're never asked what the sources could have answered. A gap that is another
+  team's or another repo's to fix comes back as a handoff, with a message ready to send to its
+  owner. Verdict and briefing land in a <b class="sk">TICKET-REVIEW.md</b> next to the ticket,
+  and <SkillLink name="refine-ticket" /> picks it up later, starting from whether those questions
+  got an answer.
+</p>
+<p class="text-muted">
+  Want to be sure you understood the feature before you build it? Run
+  <SkillLink name="verify-understanding" /> on the review. And when the code already seems to do
+  what the ticket asks, it points you to <SkillLink name="check-ticket-implementation" />.
+</p>

@@ -1,0 +1,254 @@
+import { existsSync } from 'node:fs';
+import { describe, expect, test } from 'vitest';
+import { GROUPS, siblingsOf } from '../src/data/groups';
+import { RPAC } from '../src/data/workflow';
+import { baseFrom, casts, read } from './helpers';
+
+// per AGENTS.md the page checks only run when a build is present
+const d = existsSync('dist/index.html') ? describe : describe.skip;
+
+const MEDIUM = 'https://medium.com/engineering-in-the-age-of-ai';
+const MOTHERTONGUE_DOC = 'https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md';
+
+// titles carry the entity encoding of the built HTML
+const categoryPages = [
+  {
+    slug: 'task-workflow',
+    title: 'Task workflow · agent-toolkit',
+    description:
+      'Refine, plan, act, consolidate: turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step.',
+    pageTitle: 'Task workflow skills',
+    heading: 'Refine, Plan, Act, Consolidate',
+    casts: ['02-refine-ticket.cast', '10-execute-plan.cast'],
+    links: [
+      `${MEDIUM}/how-i-use-ai-agents-to-solve-programming-tasks-daily-2a68a5828b8e`,
+      `${MEDIUM}/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427`,
+    ],
+  },
+  {
+    slug: 'pr-review-assistants',
+    title: 'PR review assistants · agent-toolkit',
+    description:
+      "Code review is the new bottleneck. These skills assist both sides of it: triage the feedback your PR gets, and prepare your review of someone else's code. The agent suggests, you decide.",
+    pageTitle: 'PR review assistants',
+    heading: 'Help on both sides of the code review',
+    casts: ['03-pr-review.cast'],
+    links: [`${MEDIUM}/let-ai-speed-up-both-sides-of-your-code-reviews-while-you-stay-in-full-control-3b059506ef39`],
+  },
+  {
+    slug: 'fresh-eyes-review',
+    title: 'Fresh eyes review · agent-toolkit',
+    description:
+      "An AI agent reviewing its own code will tell you everything looks fine, while a fresh session finds the real problems. One command spawns a reviewing session with a clean context: it sees the changes but never the author's reasoning, and catches what the author can't.",
+    pageTitle: 'Fresh eyes review',
+    heading: 'Let a sub-agent review the code',
+    casts: ['04-fresh-eyes.cast'],
+    links: [`${MEDIUM}/more-powerful-ai-reviews-with-fresh-eyes-bfad221748c0`],
+  },
+  {
+    slug: 'context-hygiene',
+    title: 'Context hygiene · agent-toolkit',
+    description:
+      'Give your project a lean agent setup, see what auto-loads before you even type, and trim it.',
+    pageTitle: 'Context hygiene skills',
+    heading: 'Your context is often cluttered before you even type',
+    casts: ['05-context-checkup.cast'],
+    links: [],
+  },
+  {
+    slug: 'skills-docs-authoring',
+    title: 'Skills &amp; docs authoring · agent-toolkit',
+    description:
+      'Write skills and docs your agents actually follow, and turn every correction into a lasting lesson.',
+    pageTitle: 'Skills &amp; docs authoring',
+    heading: 'Create and continuously improve the skills and docs your agents rely on',
+    casts: ['06-self-improve.cast'],
+    links: [`${MEDIUM}/my-approach-to-agentic-skills-e08dc6c0d1cd`],
+  },
+  {
+    slug: 'talking-to-humans',
+    title: 'Talking to humans · agent-toolkit',
+    description:
+      'Texts that sound like you typed them, and explanations people understand on the first read, even in a second language.',
+    pageTitle: 'Talking to humans',
+    heading: 'Texts that sound like you, explanations you understand',
+    casts: [],
+    links: [MOTHERTONGUE_DOC],
+  },
+  {
+    slug: 'productivity',
+    title: 'Productivity · agent-toolkit',
+    description:
+      'Skills for any moment of a session, not tied to one task: get interviewed about a plan or an idea, write the prompt that hands your work to a fresh session, and learn a new topic over many sessions.',
+    pageTitle: 'Productivity skills',
+    heading: 'Tools for any moment of a session',
+    casts: [],
+    links: [],
+  },
+];
+
+d('category pages', () => {
+  test('every group has a row here', () => {
+    expect(categoryPages.map((p) => p.slug)).toEqual(GROUPS.map((g) => g.slug));
+  });
+});
+
+// vitest runs a skipped describe's body while collecting, so every read stays inside a test
+d.each(categoryPages)('$slug page', ({ slug, title, description, pageTitle, heading, casts: pageCasts, links }) => {
+  const doc = () => read(`dist/${slug}/index.html`);
+  const url = () => `https://eai-org.github.io${baseFrom()}/${slug}/`;
+  const group = () => {
+    const found = GROUPS.find((g) => g.slug === slug);
+    if (!found) throw new Error(`unknown group: ${slug}`);
+    return found;
+  };
+
+  test('carries its title and meta description', () => {
+    expect(doc()).toContain(`<title>${title}</title>`);
+    expect(doc()).toContain(`<meta name="description" content="${description}">`);
+  });
+
+  test('canonical and og:url point at the page', () => {
+    expect(doc()).toContain(`<link rel="canonical" href="${url()}">`);
+    expect(doc()).toContain(`<meta property="og:url" content="${url()}">`);
+  });
+
+  test('the page title is the only h1', () => {
+    const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
+    expect(headings).toEqual([pageTitle]);
+  });
+
+  test('the header heading is an h2, with no kicker label before it', () => {
+    const at = doc().indexOf(`>${heading}</h2>`);
+    expect(at).toBeGreaterThan(-1);
+    expect(doc().slice(0, at)).not.toMatch(/class="kicker/);
+  });
+
+  test('plays only the demo of its leading skill', () => {
+    expect(casts(doc())).toEqual(pageCasts);
+  });
+
+  test('links every skill of the group to its page, on an element that carries the old anchor', () => {
+    const tags = [...doc().matchAll(/<a\b[^>]*>/g)].map((m) => m[0]);
+    for (const skill of group().skills) {
+      const href = `href="${baseFrom()}/skills/${skill}/"`;
+      expect(tags.some((tag) => tag.includes(`id="${skill}"`) && tag.includes(href)), skill).toBe(true);
+    }
+  });
+
+  test('keeps a block or bullet per rule, each with its anchor and its file on GitHub', () => {
+    expect((doc().match(/Read the rule/g) ?? []).length).toBe(group().rules.length);
+    for (const rule of group().rules) {
+      expect(doc(), rule).toContain(`id="${rule}"`);
+      expect(doc(), rule).toContain(
+        `href="https://github.com/eai-org/agent-toolkit/blob/main/rules/${rule}.md"`,
+      );
+    }
+  });
+
+  test('holds its outside links', () => {
+    for (const link of links) expect(doc(), link).toContain(`href="${link}"`);
+  });
+
+  test('Keep going holds both siblings and the full catalogue', () => {
+    const html = doc();
+    const keep = html.slice(html.indexOf('Keep going</div>'));
+    const section = keep.slice(0, keep.indexOf('</section>'));
+    for (const sibling of siblingsOf(slug)) {
+      expect(section, sibling.slug).toContain(`href="${baseFrom()}/${sibling.slug}/"`);
+    }
+    expect(section).toContain('Every skill and rule');
+    expect(section).toContain(`href="${baseFrom()}/skills/"`);
+    expect(section).toContain(`href="${baseFrom()}/#whats-inside"`);
+  });
+
+  test('has no curly apostrophe', () => {
+    expect(doc()).not.toMatch(/[‘’]/);
+  });
+});
+
+d('task-workflow page', () => {
+  const doc = () => read('dist/task-workflow/index.html');
+
+  test('the strip boxes, in order, each link their phase section and the pages of its skills', () => {
+    const html = doc();
+    const strip = html.slice(html.indexOf('<div class="stage '), html.indexOf('Each phase runs in a fresh'));
+    const boxes = strip.split('<div class="stage ').slice(1);
+    expect(boxes).toHaveLength(RPAC.length);
+    RPAC.forEach(({ phase, skills }, i) => {
+      expect(boxes[i], phase).toContain(`href="${baseFrom()}/task-workflow/#${phase}"`);
+      const linked = [...boxes[i].matchAll(/href="[^"]*\/skills\/([a-z0-9-]+)\/"/g)].map((m) => m[1]);
+      expect(linked, phase).toEqual(skills);
+    });
+    expect(html).not.toContain('aria-current="step"');
+  });
+
+  test('the phase sections come in order, with Execute the plan inside Act', () => {
+    const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'plans-directory'];
+    let pos = -1;
+    for (const id of ORDER) {
+      const next = doc().indexOf(`<section id="${id}"`);
+      expect(next, id).toBeGreaterThan(pos);
+      pos = next;
+    }
+  });
+
+  test('every phase lists its skills between its heading and the next one', () => {
+    const PHASE_SKILLS: [string, string[]][] = [
+      ['ticket', ['fetch-ticket', 'attach-to-ticket']],
+      ['refine', ['refine-ticket']],
+      ['plan', ['create-implementation-plan', 'harden-artifact']],
+      ['act', ['split-plan-tasks', 'execute-plan-tasks']],
+      ['consolidate', ['handover']],
+      ['extra', [
+        'create-manual-test-instructions', 'review-ticket', 'verify-understanding',
+        'check-ticket-implementation', 'ensure-self-contained-doc',
+      ]],
+    ];
+    const html = doc();
+    const at = (id: string) => html.indexOf(`<section id="${id}"`);
+    PHASE_SKILLS.forEach(([id, skills], i) => {
+      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('plans-directory');
+      const rows = [...html.slice(at(id), end).matchAll(/<a id="([a-z0-9-]+)"/g)].map((m) => m[1]);
+      expect(rows, id).toEqual(skills);
+    });
+  });
+
+  test('the phase headings are h2 and the blocks under them h3', () => {
+    expect(doc()).toMatch(/<h2[^>]*>Decide how to build it<\/h2>/);
+    expect(doc()).toMatch(/<h3[^>]*>Execute the plan<\/h3>/);
+    expect(doc()).not.toMatch(/<h2[^>]*>[a-z-]+<\/h2>/);
+  });
+
+  test('Consolidate points at self-review and the fresh eyes review page', () => {
+    const html = doc();
+    const from = html.indexOf('<section id="consolidate"');
+    const section = html.slice(from, html.indexOf('<section id="extra"'));
+    expect(section).toContain(`href="${baseFrom()}/skills/self-review/"`);
+    expect(section).toContain(`href="${baseFrom()}/fresh-eyes-review/"`);
+    expect(section).toContain('See the fresh eyes review');
+  });
+});
+
+d('talking-to-humans page', () => {
+  test('each subsection holds its skill, and the rule blocks follow under one heading', () => {
+    const html = read('dist/talking-to-humans/index.html');
+    const ORDER = [
+      '>Texts that go out under your name</h2>',
+      'id="use-conversational-language"',
+      '>Explanations written to be understood</h2>',
+      'use-my-mothertongue-rule.md',
+      'id="explain-in-simple-language"',
+      '>Rules that apply them for you</h2>',
+      '<section id="write-realistic-texts"',
+      '<section id="no-nonsense-comments"',
+      '<section id="write-simple-explanations"',
+    ];
+    let pos = -1;
+    for (const s of ORDER) {
+      const next = html.indexOf(s);
+      expect(next, s).toBeGreaterThan(pos);
+      pos = next;
+    }
+  });
+});

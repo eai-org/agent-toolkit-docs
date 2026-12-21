@@ -38,6 +38,7 @@ body { @apply bg-bg text-text font-sans; }
 .bullets { @apply list-disc pl-5 space-y-1.5; }
 .sk { @apply font-mono text-[0.92em] font-bold; }
 .more-link { @apply font-mono text-[13px] text-blue no-underline hover:underline; }
+.sk-link { @apply text-blue no-underline hover:underline; }
 
 .chip { @apply bg-panel2 border border-border rounded-md px-2.5 py-0.5; }
 .cursor { @apply inline-block w-[10px] h-[1em] bg-green align-middle ml-1.5 animate-blink; }
@@ -51,8 +52,8 @@ body { @apply bg-bg text-text font-sans; }
 .stage { @apply flex flex-col bg-panel border-[1.5px] rounded-card px-3 py-2 text-[13px]; }
 .stage > span { @apply text-muted text-[12px] leading-snug mt-1; }
 .stage .file { @apply font-mono text-[11px]; }
-/* unlayered like .stage, a hover: utility would lose to it */
-a.stage:hover { @apply bg-panel2; }
+/* unlayered like .stage, a bg utility on the box would lose to it */
+.stage[aria-current="step"] { @apply bg-panel2; }
 .arrow { @apply text-muted self-center text-sm max-lg:hidden; }
 
 /* double class beats the player's own .ap-player default, whatever the load order */

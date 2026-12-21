@@ -23,7 +23,7 @@ dense skeleton ("too chaotic — humans are lazy, we need simple, quick, effecti
   bullet list with `b` + muted detail span, chip, panel, quote-in-panel, terminal window with
   traffic-light dots, RPA flow strip.
 - Hue per group, reusing the deck's five accents: workflow green, reviews orange, fresh-eyes
-  pink, talking to humans blue, hygiene blue, authoring purple, rules pink. Green doubles as the
+  pink, talking to humans blue, hygiene blue, authoring purple, productivity orange, rules pink. Green doubles as the
   general accent (CTAs, links-as-commands, cursor).
 - Icons: one Lucide icon per section header, inlined SVG, picked at build (per DECISIONS).
 - Dark and light theme (2026-08-02): every color token is a `light-dark()` pair — dark side = the
@@ -60,7 +60,7 @@ Demos depict a Claude Code-like agent app, never a bash shell (no `$` prompts):
   generous vertical padding. No sidebars, no split panes. Separators sit on the inner
   `max-w-page` div, spanning the content column, never the full viewport (site-wide since the
   2026-08-02 merge); only the site footer keeps a full-width border.
-- Section pattern (homepage and group pages alike): kicker → heading → ≤3 short lines →
+- Section pattern (homepage, category and skill pages alike): kicker → heading → ≤3 short lines →
   optional panel/quote → optional demo → mono `more →` link. Never long prose.
 - Only grids: principles panes (2-col), comparison (2-col), group cards (2-col on the homepage,
   3-col compact in the group-page footer). All stack on mobile like the deck's `.cols`.
@@ -76,8 +76,8 @@ Demos depict a Claude Code-like agent app, never a bash shell (no `$` prompts):
 
 ## Homepage (approved skeleton; final copy in `website.COPY.md`)
 
-The homepage is a compact overview (slimmed in the 2026-08-02 merge); the group blocks and
-their demos live on the group pages. Block order:
+The homepage is a compact overview (slimmed in the 2026-08-02 merge); the skill texts and their
+demos live on the skill pages. Block order:
 
 1. Hero, centered: two-exchange voice TUI demo → h1 mono `agent-toolkit` + blinking cursor →
    tagline → chips → one-line install terminal with copy button → muted sans
@@ -85,8 +85,8 @@ their demos live on the group pages. Block order:
    code chip → mono line "Other ways to install:" with agentwheel, skills.sh, Claude Code plugin
    and README links → star line (orange ★, link to the repo).
 2. The problem (pink): "Different projects, same repetitive tasks", 3 bullets, quote panel.
-3. What's inside (blue, anchor `#whats-inside`): "Several groups of skills", six group cards in
-   a 2-col grid, each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
+3. What's inside (blue, anchor `#whats-inside`): "Several groups of skills", seven group cards
+   in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
 4. Principles (green): six panes in a 2-col grid, three inline Medium links, no footer link.
 5. Philosophy (green): "A toolkit, not a framework", comparison panels, no quote.
 6. Opinionated rules (pink, short: no heading, no demo, a muted use-my-mothertongue line with
@@ -97,45 +97,49 @@ their demos live on the group pages. Block order:
 
 Demo players below the hero lazy-load (Lighthouse 95+ budget).
 
-## Group pages
+## Category pages (2026-12-21)
 
-Each of the six shipped pages (`/task-workflow`, `/pr-review-assistants`, `/fresh-eyes-review`,
-`/context-hygiene`, `/skills-docs-authoring`, `/talking-to-humans`) is built in the
-standard shell as (expansion built 2026-08-01, block copy draft in `website.COPY.md` §14):
+The seven group pages (`/task-workflow`, `/pr-review-assistants`, `/fresh-eyes-review`,
+`/context-hygiene`, `/skills-docs-authoring`, `/talking-to-humans`, `/productivity`) introduce
+their skills and link each to its page. In the standard shell (copy in `website.COPY.md` §14):
 
 1. Nav (same bar, wordmark prefixed with a ← back arrow).
 2. Page title: big centered mono h1, hero-style, no kicker (`PageHeader.astro`; titles in COPY
    §14).
-3. Intro section, borderless: the block heading demoted to h2, intro line(s); /task-workflow
-   keeps the flow strip, whose boxes link to their phase (see its deviations).
-4. One hairline-separated block per skill (`SkillBlock.astro`, py-10 vs the sections' py-14):
-   mono skill name as h2 in the group hue (h3 on /task-workflow, under its phase h2s), 1-3
-   muted lines, the demo inside the block of the
-   skill it shows, mono `Read the SKILL.md →` link to GitHub (rules: `Read the rule →`), plus the
-   per-block article links COPY §14 defines. No icons yet (open item). Each block's `<section>`
-   carries its slugged `name` as anchor id (`lib/slug.ts`).
-5. Page-level article link where the copy defines one, as a slim closing block.
-6. "Keep going" footer (`KeepGoing.astro`): the next two groups in order, wrapping, as compact
+3. Intro section, borderless: the heading as h2, intro line(s) naming the main skills as links
+   (`SkillLink.astro`: blue, mono bold name with its slash, underline on hover);
+   /task-workflow keeps the flow strip.
+4. Lead demo (`LeadDemo.astro`), only where the category has a leading skill: a hairline
+   section with a muted line linking that skill, then its demo, the one that also plays on the
+   skill's page.
+5. Skill rows: one hairline section with a muted `The skills in this group` label and a bullet
+   list, a row per skill in `GROUPS` order (`CatalogueRow.astro`): blue mono name linking the
+   skill page, the link carrying `id="<skill>"`, then the muted catalogue line, whose skill
+   names are links too (`LinkedLine.astro`). No `Read the SKILL.md →` link here.
+6. Rule blocks (`SkillBlock.astro`, py-10 vs the sections' py-14): mono rule name in the group
+   hue, muted text, mono `Read the rule →` link to GitHub; the `<section>` carries the rule name
+   as anchor id. No icons yet (open item).
+7. Page-level article link where the copy defines one, as a slim closing block.
+8. "Keep going" footer (`KeepGoing.astro`): the next two groups in order, wrapping, as compact
    2-col cards (kicker + one-line title, long titles swapped for their short stand-in), plus an
    `All groups →` link to the homepage grid and an `Every skill and rule →` link to `/skills/`.
 
-/task-workflow deviations (RPAC revamp 2026-08-02, phases 2026-10-13): a five-stage flow strip
-(Consolidate added, purple), the page's map (added 2026-10-10): each box is a same-page link
-(`<a class="stage">`, existing look, `panel2` background on hover through an unlayered
-`a.stage:hover` rule, the global focus outline, no smooth scroll) to its phase heading, `#ticket`,
-`#refine`, `#plan`, `#act`, `#consolidate`; commands and file names in a box are mono
-`<b class="file">`; horizontal with arrows from `lg` (1024px), stacked full width without arrows
-below `lg` (phones and tablets); under it a jump list (muted `On this page` lead, a row per phase:
-mono uppercase phase link in the stage hue, then `bg-panel2` bordered mono chips linking each
-block's anchor); the blocks grouped under phase headings (`PhaseHeading.astro`: kicker in the
-stage hue + sans h2, border-t py-10 like a block, `id` per phase; skill names demoted to h3,
-every `SkillBlock` carrying `id` = its slugged name, so `#fetch-ticket` works on every group
-page); a non-skill block "Execute the plan" (neutral-foreground mono title, no GitHub link); an
-internal cross-link block for fresh-eyes-review (pink title, `BASE_URL`-based link to
-`/fresh-eyes-review/`, no demo); "Extra workflow skills" is the last phase heading (kicker `Any
-time`, muted), the plans-directory rule block its last block; the harden-artifact block (added
-2026-10-10, under Plan) is the first block with both its GitHub link and an internal link
-(`How the fresh eyes review works →` to `/fresh-eyes-review/`, same tab).
+/task-workflow deviations (RPAC revamp 2026-08-02, phases 2026-10-13, rows 2026-12-21): the
+skill rows sit in the phase sections, not in one list. A five-stage flow strip
+(`RpaFlow.astro`, Consolidate purple) is the page's map: each box is a `<div class="stage">`
+whose phase title links its phase section (`/task-workflow/#ticket`, `#refine`, `#plan`, `#act`,
+`#consolidate`, no smooth scroll) and whose skill commands link their skill pages (mono
+`<b class="file">` inside the link, file names the same without a link); horizontal with arrows
+from `lg` (1024px), stacked full width without arrows below `lg` (phones and tablets). Then the
+phase sections (`PhaseHeading.astro`: kicker in the stage hue + sans h2, border-t py-10, `id`
+per phase), each holding its muted line, if any, and the rows of its skills: Ticket; Refine,
+followed by the lead demo; Plan; Act, followed by the non-skill block "Execute the plan"
+(neutral-foreground mono h3, demo 10, no GitHub link, id `execute-the-plan`) and a section with
+the muted label `Or one task at a time` over the split-plan-tasks and execute-plan-tasks rows;
+Consolidate, opening on one muted sentence that links self-review, with an inline
+`See the fresh eyes review →` more-link to `/fresh-eyes-review/` (same tab); "Extra workflow
+skills" (kicker `Any time`, muted). The plans-directory rule block (mono h3) follows the last
+phase, then the article link.
 
 /skills-docs-authoring deviations (2026-08-02; each rule bullet carries `id="<rule-name>"`): the page-level article link renders in the intro
 as a more-link line instead of a closing block, and a compact rules subsection sits before the
@@ -155,10 +159,49 @@ gap between the tall box's two texts at roughly 3-4 line breaks, per user 2026-0
 taller 900/210 in the md range, where the wrapped texts need the room (the SVG viewBox stays
 900x175 and stretches, which shifts the arrow angles a couple of degrees there); below md
 it swaps for three stacked boxes (the judging text as its own Authoring session box) with
-centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows below lg, on phones and tablets); a second skill block, self-review (pink, demo 25), right after the fresh-eyes-review block; a non-skill closing subsection "More than a code reviewer" (sans-serif h2 + muted
-paragraphs, whose building-block paragraph links /self-review to the self-review block (`#self-review`), /harden-artifact to its block on /task-workflow and /maintainer-review to its block on /pr-review-assistants, all same tab) between the self-review block and the page-level article link.
+centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows below lg, on phones and tablets). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as the closing part of its text: no heading, its first paragraph opens with the bold lead-in "More than a code reviewer."
 
-/talking-to-humans deviations (2026-10-10): two subsections in the /task-workflow section shape (hairline, sans-serif h2, muted intro). First "Texts that go out under your name" (use-conversational-language, write-realistic-texts, no-nonsense-comments), then "Explanations written to be understood" (explain-in-simple-language, write-simple-explanations), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. No page-level closing link: the voice article link sits in the use-conversational-language block (article prop), as on /context-hygiene.
+/talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations written to be understood" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply them for you" and a muted line, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
+
+/productivity (2026-12-21): the plain shape, with no lead demo, no rules and no article link.
+
+## Skill pages (2026-12-21)
+
+`/skills/<name>/`, one per toolkit skill (`src/pages/skills/[name].astro`), in the standard
+shell with the back-arrow wordmark. In order, a part left out when it has nothing to show:
+
+1. Header, centered: the category's kicker in its hue, linking the category page (none for a
+   skill in no category); the skill name as the only h1, mono, `text-2xl` on phones up to
+   `text-4xl` from `md`, breaking anywhere so the longest name fits a phone; the muted catalogue
+   line, with its chip before and its inline-code command after when it has them.
+2. Text: the skill's hand-written component in a `.skill-text` wrapper, muted paragraphs.
+3. Demo, when the skill has one.
+4. Link row: mono `Read the SKILL.md →` (GitHub, new tab), then the skill's article or source
+   links (new tab; an internal one same tab).
+5. `Where it fits in the task workflow` (h2), for the 8 skills on the main path only: the flow
+   strip with the box of the skill's phase marked `aria-current="step"` and filled
+   (`bg-panel2`). It sits below the text and demo, so a phone does not open on five stacked
+   boxes.
+6. `Needs` (h2): a row per skill it needs, direct or not (name linking its page, catalogue line).
+7. `Used by` (h2): the skills, then the rules that need it directly, as rows. A rule links its
+   block on its category page, or its file on GitHub when no category lists it.
+8. `Install` (h2): the hero's install box look (muted comment line, copy button,
+   `CopyButton.astro`, the command in green inside `<code>`, scrolling sideways when long),
+   left-aligned, then an `Install the whole toolkit →` more-link to the homepage `#install`.
+9. `More in <category kicker>` (h2): the category's other skills as chips (`bg-panel2`, bordered,
+   mono 12px) linking their pages.
+10. `Next step:` and a link to the next skill of the workflow, as a slim closing block.
+
+No "Keep going" footer. The h2s are `text-xl`, one size below the category pages'. On its own
+page a skill's name is never a link: `SkillLink.astro` renders it as plain mono bold there, in
+the text, the catalogue line and the flow strip alike. With JS off everything shows but demo
+playback and the copy button's action.
+
+## 404 page and sitemap (2026-12-21)
+
+`404.html`: standard shell, PageHeader (h1 + h2 + one muted line), two more-links to the
+homepage and `/skills/`; `noindex`. `sitemap.xml` lists the content pages and every page links
+it from `<head>`.
 
 /rules (still deferred) would frame everything as opt-in; its demo shows a rule steering behavior
 (git-read-only-by-default declining an unrequested push and asking for confirmation).
@@ -174,77 +217,79 @@ Keep-going footer. Copy in COPY §15.
 
 ## Catalogue page (2026-10-10)
 
-`/skills/`, a Group-pages variant: back-arrow shell, PageHeader (h1 + h2 + muted intro), no KeepGoing, no demo. One `py-10` hairline section per group (hue kicker, h2 linking the group page, bullet rows, `Open /<slug> →`), an "Also in the toolkit" section only when a skill sits on no page, then `#rules`: pink kicker, no h2, intro with the install command as a `whitespace-nowrap` code chip, one row per rule, the mothertongue snippet row last. Row: blue mono name link (to the block on the group page, else to GitHub), muted line, `Read the SKILL.md →` / `Read the rule →` only for placed names. A row may also carry an optional `.chip` beside the name (mono, 12px, bold like the Hero chips, no hue) and an optional inline-code command at the end of its line (the `Rules.astro` code style, `whitespace-nowrap`); both render only when set in `src/data/catalogue.ts`. The run-nx-checks row uses both (chip `Nx workspaces only`, command `./install.sh --exclude run-nx-checks`).
+`/skills/`, a category-page variant: back-arrow shell, PageHeader (h1 + h2 + muted intro), no KeepGoing, no demo. One `py-10` hairline section per group (hue kicker, h2 linking the group page, bullet rows, `Open /<slug> →`), an "Also in the toolkit" section only when a skill sits in no category, then `#rules`: pink kicker, no h2, intro with the install command as a `whitespace-nowrap` code chip, one row per rule, the mothertongue snippet row last. Row: blue mono name link (a skill to its page; a rule to its block on its category page, else to GitHub), muted line with its skill names linked, then `Read the SKILL.md →` for every skill and `Read the rule →` for a placed rule. A row may also carry an optional `.chip` beside the name (mono, 12px, bold like the Hero chips, no hue) and an optional inline-code command at the end of its line (the `Rules.astro` code style, `whitespace-nowrap`); both render only when set in `src/data/catalogue.ts`. The run-nx-checks row uses both (chip `Nx workspaces only`, command `./install.sh --exclude run-nx-checks`).
 
 ## Demo lineup (v1, one spec file each)
 
-The hero demo lives on the homepage, the other twenty-five on their group pages; scripts are written
-out in `website.COPY.md`.
+The hero demo lives on the homepage, demo 10 (no skill) on /task-workflow, every other one on
+the page of the skill it shows (`SKILL_PAGES` in `src/data/skill-pages.ts`); the demos of the
+five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts are written out in
+`website.COPY.md`.
 
 1. use-conversational-language two-exchange "draft an answer" — hero.
 2. refine-ticket grilling (one question, recommendation, then the save and the next-step
-   hand-off) — /task-workflow.
+   hand-off) — /skills/refine-ticket and /task-workflow.
 3. fetch-pr-review → /clear → refine-pr-review triage (the comment quoted by its opening words,
    a muted reasoning line, address / partial (recommended) / push back, the typed 2, then the
    batch confirmation, extended 2026-10-09; extended 2026-08-06 through the verdict pick to the
    ANSWERS and REQUIREMENTS saves and the /create-implementation-plan hand-off) —
-   /pr-review-assistants.
+   /skills/refine-pr-review and /pr-review-assistants.
 4. fresh-eyes-review invoked with an explicit target (the 4521-archive branch, per user
    2026-08-15 so the demo shows the input mode the copy leads with), prompt approval, then 3
    findings judged against the task, one dismissed as intentional (extended 2026-08-14 from
-   the single findings line) — /fresh-eyes-review.
+   the single findings line) — /skills/fresh-eyes-review and /fresh-eyes-review.
 5. context-checkup audit with a proposed trim, accepted, ending on the savings line —
-   /context-hygiene.
+   /skills/context-checkup and /context-hygiene.
 6. self-improve turning a correction into a doc diff, ending on the "Not applied yet" word-delta
-   line with no options menu (2026-10-09) — /skills-docs-authoring.
-7. use-conversational-language two-exchange "write a message on why we needed this refactor" — /talking-to-humans, first subsection.
+   line with no options menu (2026-10-09) — /skills/self-improve and /skills-docs-authoring.
+7. use-conversational-language two-exchange "write a message on why we needed this refactor" — /skills/use-conversational-language.
 8. fetch-ticket saving a ticket into a self-contained file, then the next-step hand-off —
-   /task-workflow.
+   /skills/fetch-ticket.
 9. create-implementation-plan asking where the serializer should live, then the save and the
-   next-step hand-off, execute or split (2026-10-13) — /task-workflow.
-10. plain-prompt plan execution running the checks (no skill invoked) — /task-workflow.
-11. handover saving a paste-ready PR description — /task-workflow.
-12. create-manual-test-instructions saving a manual test file — /task-workflow, under Extra workflow skills.
+   next-step hand-off, execute or split (2026-10-13) — /skills/create-implementation-plan.
+10. plain-prompt plan execution running the checks (no skill invoked) — /task-workflow, in the
+    "Execute the plan" block.
+11. handover saving a paste-ready PR description — /skills/handover.
+12. create-manual-test-instructions saving a manual test file — /skills/create-manual-test-instructions.
 13. review-ticket delivering its triage verdict, closing on the muted `/verify-understanding`
-    hand-off — /task-workflow, under Extra workflow skills.
+    hand-off — /skills/review-ticket.
 14. compact-docs-writer minimal rewrite diff with a measured word delta (spec `14-compact-doc`) —
-    /skills-docs-authoring.
+    /skills/compact-docs-writer.
 15. compact-skill-creator trigger-type intake, then the drafted skill (spec `15-create-skill`) —
-    /skills-docs-authoring.
+    /skills/compact-skill-creator.
 16. memory-doctor relocating one block into its doc, four options ending in "Something else"
-    (spec `16-memory-doctor`) — /context-hygiene, second demo on that page.
+    (spec `16-memory-doctor`) — /skills/memory-doctor.
 17. review-code-assistant surfacing one grounded finding as three outputs: the heading line, the
     expected-vs-actual explanation and the green paste-ready suggested comment (spec
-    `17-review-code-assistant`, added 2026-08-06) — /pr-review-assistants, second
-    demo on that page.
+    `17-review-code-assistant`, added 2026-08-06) — /skills/review-code-assistant.
 18. check-ticket-implementation reporting the tally, the requirements needing attention and one
     partial block with its evidence ref (spec `18-check-ticket`, added 2026-08-07) —
-    /task-workflow, under Extra workflow skills. Only demo carrying status emoji.
+    /skills/check-ticket-implementation. Only demo carrying status emoji.
 19. agentify-project audit, the multi-select menu rendered single-select with All
     recommended, each of the three steps proposed and approved, the run confirmed, then the
     memory-doctor and context-checkup hand-off (spec `19-agentify-project`, added 2026-10-09) —
-    /context-hygiene, last demo on that page.
+    /skills/agentify-project.
 20. maintainer-review verdict, one blocking finding, one walked comment answered but still
     applying, then the recommended next action (spec `20-maintainer-review`, added 2026-10-09) —
-    /pr-review-assistants, third demo on that page.
+    /skills/maintainer-review.
 21. verify-understanding teach-back: the developer explains the 1234-users export, is
     corrected from the review, and gets the open question to raise with the PO, then the
-    refine-ticket hand-off (spec `21-verify-understanding`, added 2026-10-09) — /task-workflow,
-    under Extra workflow skills.
+    refine-ticket hand-off (spec `21-verify-understanding`, added 2026-10-09) —
+    /skills/verify-understanding.
 22. split-plan-tasks settling one task boundary, then appending the task list and the
-    execute-plan-tasks hand-off (spec `22-split-plan-tasks`, added 2026-10-13) — /task-workflow,
-    under Plan.
+    execute-plan-tasks hand-off (spec `22-split-plan-tasks`, added 2026-10-13) —
+    /skills/split-plan-tasks.
 23. execute-plan-tasks picking the first task, implementing and verifying it, ticking it off,
     then the commit subject and the next-task hand-off (spec `23-execute-plan-tasks`, added
-    2026-10-13) — /task-workflow, under Act.
+    2026-10-13) — /skills/execute-plan-tasks.
 24. harden-artifact on the 1234-users plan: one proven finding fixed, a clean second round, then
     the two launch commands for the next phase (spec `24-harden-artifact`, added 2026-10-10) —
-    /task-workflow, under Plan.
+    /skills/harden-artifact.
 25. self-review with no argument on the 1234-users branch: the goal it judges against, two
     findings walked one at a time, a leftover fixed and a redundancy dismissed with a reason, a
     round 2 on the fix, the saved report and the commit, stamp, checks and paste reminders (spec
-    `25-self-review`, added 2026-10-10) — /fresh-eyes-review, second demo on that page.
-26. explain-in-simple-language before/after: the same question "Why do we pass the index here?" answered with a stand-in (pink), then reworded through the skill (green), the SKILL.md's own example pair (spec `26-explain-simple`, added 2026-10-10) — /talking-to-humans, under Explanations written to be understood.
+    `25-self-review`, added 2026-10-10) — /skills/self-review.
+26. explain-in-simple-language before/after: the same question "Why do we pass the index here?" answered with a stand-in (pink), then reworded through the skill (green), the SKILL.md's own example pair (spec `26-explain-simple`, added 2026-10-10) — /skills/explain-in-simple-language.
 
 The flow demos (2, 3, 8, 9, 22, 23) close with the skill's real hand-off suggestion, rendered muted:
 `Next: /clear, then <command for the next phase or task>`. Demos 13, 19, 20 and 21 also close on a
@@ -267,4 +312,4 @@ Lighthouse performance and accessibility 95+, OpenGraph/social meta on every pag
 
 ## Open items
 
-- Lucide icon picks per section and per skill block.
+- Lucide icon picks per section and per skill page.

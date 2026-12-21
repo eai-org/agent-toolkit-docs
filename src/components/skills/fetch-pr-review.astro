@@ -1,0 +1,14 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Give it a PR link and it downloads all the feedback your PR received into a self-contained
+  <b class="sk">PR-REVIEW.md</b>. Works with GitHub, Azure DevOps or whatever platform your
+  agent can access (private repos need the right access tokens or MCP server configured).
+  Fetching is all it does: the thinking happens in a fresh session, with
+  <SkillLink name="refine-pr-review" />.
+</p>
+<p class="text-muted">
+  It is for the feedback on your own PR. To review someone else's, use
+  <SkillLink name="review-code-assistant" /> or <SkillLink name="maintainer-review" />.
+</p>

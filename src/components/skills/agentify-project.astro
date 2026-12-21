@@ -1,0 +1,16 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Gets a project ready for a team where everyone may use a different agent. It audits the
+  current setup, then moves it step by step to one shared, lean structure: a short AGENTS.md
+  linking to detail docs that load only when needed, a CLAUDE.md that points to it, skills
+  every agent can find, and the right gitignore entries. Run
+  <b class="sk">/agentify-project audit</b> any time to see what drifted. Each step waits for
+  your approval, and it never commits.
+</p>
+<p class="text-muted">
+  When it's done, it suggests <SkillLink name="memory-doctor" /> to move what your agent saved on
+  its own into the new docs, and <SkillLink name="context-checkup" /> to measure what now loads
+  at startup.
+</p>
