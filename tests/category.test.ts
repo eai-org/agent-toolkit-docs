@@ -32,7 +32,7 @@ const categoryPages = [
     slug: 'pr-review-assistants',
     title: 'PR review assistants · agent-toolkit',
     description:
-      "Code review is the new bottleneck. These skills assist both sides of it: triage the feedback your PR gets, and prepare your review of someone else's code. The agent suggests, you decide.",
+      "Code review is the new bottleneck. These skills help on both sides of it: triage the feedback your PR gets, and prepare your review of someone else's code. The agent suggests, you decide.",
     pageTitle: 'PR review assistants',
     heading: 'Help on both sides of the code review',
     casts: ['03-pr-review.cast'],

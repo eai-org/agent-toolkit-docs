@@ -27,9 +27,9 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     <p class="text-muted">
       They are based on the <a class="more-link" target="_blank" rel="noopener"
         href="https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427">RPAC
-        pattern</a>: Refine, Plan, Act, Consolidate. Misunderstandings surface in a reviewable
-      document before any code is written, and a failed attempt costs a retry from the last file,
-      not the whole task.
+        pattern</a>: Refine, Plan, Act, Consolidate. A misunderstanding shows up in a document
+      you can review, before any code is written. And when an attempt fails, you retry from the
+      last saved file, not from the start of the task.
     </p>
     <RpaFlow />
     <p class="text-muted">
@@ -88,7 +88,7 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     </ul>
   </PhaseHeading>
   <PhaseHeading id="extra" kicker="Any time" color="muted" heading="Extra workflow skills">
-    <p class="text-muted mt-3">Not part of the main flow, but handy when the task calls for them.</p>
+    <p class="text-muted mt-3">Not part of the main flow, but useful when a task needs them.</p>
     <ul class="bullets mt-4">
       <CatalogueRow {...row('create-manual-test-instructions')} />
       <CatalogueRow {...row('review-ticket')} />
@@ -101,7 +101,8 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     <p class="text-muted mt-3">
       The workflow band is a Claude Code add-on that shows the current task right above the
       prompt. The first row lists the task's steps, like ticket, requirements, plan, split and
-      execute, each marked done, current or to do, with a button that runs the next skill: below, <b class="sk">▶&#xFE0E; Run plan</b> starts
+      execute, each marked done, current or to do. A button at the end of the row runs the next
+      skill: in the picture below, <b class="sk">▶&#xFE0E; Run plan</b> starts
       <SkillLink name="create-implementation-plan" />. The second row holds the numbers of the
       session, like cost, tokens, turns and time, with a Copy and an Expand button.
     </p>
@@ -147,13 +148,13 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     <p class="text-muted">
       Opt-in rule for where planning documents go: one folder per task in the project's planning
       directory, with file names that say what each file is. The default is
-      <b class="sk">.agents/plans/</b>, so every planning file that <SkillLink name="fetch-ticket" />,
-      <SkillLink name="refine-ticket" />, <SkillLink name="handover" /> and others save, like
-      <b class="sk">1234-users.TICKET.md</b> or <b class="sk">1234-users.HANDOVER.md</b>, lands in
-      <b class="sk">.agents/plans/1234-users/</b>. Most of them already save their files this
-      way. With the rule installed, the agent also follows it for any other planning document it
-      writes, like a design note or an investigation. If your project already has a planning
-      directory of its own, that one wins.
+      <b class="sk">.agents/plans/</b>. So every planning file that <SkillLink name="fetch-ticket" />,
+      <SkillLink name="refine-ticket" />, <SkillLink name="handover" /> and other skills save, like
+      <b class="sk">1234-users.TICKET.md</b> or <b class="sk">1234-users.HANDOVER.md</b>, goes into
+      <b class="sk">.agents/plans/1234-users/</b>. Most of these skills already save their files
+      this way. With the rule installed, the agent also follows it for any other planning document
+      it writes, like a design note or an investigation. If your project already has a planning
+      directory of its own, the agent uses that one.
       <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install-opinionated-rules.sh</code>
       installs it along with all the other rules, or you can pick only the ones you want.
     </p>

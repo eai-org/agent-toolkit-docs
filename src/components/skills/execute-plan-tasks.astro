@@ -1,13 +1,21 @@
 ---
 import SkillLink from '../SkillLink.astro';
+import FlowStrip from '../FlowStrip.astro';
+const steps = [
+  { title: 'PLAN.md', hue: 'blue', text: 'The checklist of tasks that /split-plan-tasks added to the plan.' },
+  { title: 'Fresh session', hue: 'orange', text: 'It does one task, runs the checks and ticks the task off. Then it stops.' },
+  { title: 'You', hue: 'green', text: 'You review the change and commit it.' },
+  { title: 'Next fresh session', hue: 'orange', text: 'It takes the next unticked task.' },
+] as const;
 ---
 <p class="text-muted">
-  Runs a plan that <SkillLink name="split-plan-tasks" /> split into tasks, one task per fresh
-  session. It implements that task and nothing beyond it, runs the task's done check and your
-  project's checks, ticks the task off in <b class="sk">PLAN.md</b> and stops, so you review and
-  commit before the next one. A deviation from the plan it had to settle on the way goes into a
-  <b class="sk">DECISIONS.md</b> next to the plan, with its why. It never commits or pushes.
+  It needs a plan that <SkillLink name="split-plan-tasks" /> split into tasks, and you start a
+  fresh session for each task. The session does that task and nothing beyond it, and runs the
+  task's own done check as well as your project's checks. Then you review and commit: it never
+  commits or pushes. If it had to deviate from the plan on the way, it writes the deviation
+  and the reason into a <b class="sk">DECISIONS.md</b> next to the plan.
 </p>
+<FlowStrip steps={[...steps]} />
 <p class="text-muted">
   Every run ends with the command for the next task. When a group of tasks is complete and
   ready to become a PR, it says so and suggests <SkillLink name="self-review" /> first. If the

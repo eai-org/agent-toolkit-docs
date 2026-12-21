@@ -19,6 +19,15 @@ d('skill pages', () => {
   const rowHrefs = (html: string) =>
     [...html.matchAll(/<a class="text-blue no-underline hover:underline"(?: target="_blank" rel="noopener")? href="([^"]+)">/g)].map((m) => m[1]);
 
+  /** the hand-written text of a skill page, up to the demo or the links that follow it */
+  const skillText = (html: string) => {
+    const at = html.indexOf('<div class="skill-text');
+    if (at < 0) return undefined;
+    const rest = html.slice(html.indexOf('>', at) + 1);
+    const ends = [rest.indexOf('data-cast='), rest.indexOf('Read the SKILL.md')].filter((i) => i > -1);
+    return rest.slice(0, Math.min(...ends));
+  };
+
   /** runs the check on every toolkit skill's page, with what the checkout says about that skill */
   const eachSkill = (
     check: (page: { name: string; description: string; html: string; base: string; skillUrl: (n: string) => string }) => void,
@@ -174,6 +183,32 @@ d('skill pages', () => {
       const written = existsSync(`src/components/skills/${name}.astro`);
       expect(html.includes('<div class="skill-text'), name).toBe(written);
     });
+  });
+
+  test('no text opens with the first five words of its catalogue line', () => {
+    const opening = (text: string) =>
+      text.replace(/<[^>]*>/g, ' ').replace(/&#39;/g, "'").toLowerCase()
+        .replace(/[^a-z0-9'\s-]/g, ' ').trim().split(/\s+/).slice(0, 5).join(' ');
+    let checked = 0;
+    eachSkill(({ name, html }) => {
+      const line = CATALOGUE_LINES[name]?.line;
+      const text = skillText(html);
+      if (!line || text === undefined) return;
+      expect(opening(text), name).not.toBe(opening(line));
+      checked++;
+    });
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  test('the pages with a diagram hold it in their text, as plain markup', () => {
+    const DIAGRAMS = ['fresh-eyes-review', 'self-review', 'harden-artifact', 'ensure-self-contained-doc', 'execute-plan-tasks'];
+    for (const name of DIAGRAMS) {
+      expect(existsSync(pagePath(name)), name).toBe(true);
+      const text = skillText(read(pagePath(name)));
+      expect(text, name).toBeDefined();
+      expect((text!.match(/<div class="stage /g) ?? []).length, name).toBeGreaterThan(1);
+      expect(text, name).not.toMatch(/<(script|img|canvas|iframe|object)\b/);
+    }
   });
 
   test('shows the flow strip exactly on the workflow skills, with their phase marked', () => {

@@ -1,9 +1,10 @@
 <p class="text-muted">
-  Runs lint, format, typecheck, test and build on the projects your change affects, so you
-  don't check the whole workspace every time. It only works in an Nx workspace.
+  Your uncommitted edits count as part of the change. If your change reaches too many projects,
+  it skips type-checking, tests and the build, and lists those projects so you can run it again
+  on one of them.
 </p>
 <p class="text-muted">
-  It fixes only what needs no judgment call, like a lint auto-fix or a missing import, and
-  runs the step again. A test that may have found a real bug stays as it is. The final report
-  names every target, every failure it left and every file it changed.
+  It fixes only the failures that need no decision from you, like a lint auto-fix or a missing
+  import, and runs the step again. A test that may have found a real bug stays as it is. The
+  final report names every target, every failure it left and every file it changed.
 </p>

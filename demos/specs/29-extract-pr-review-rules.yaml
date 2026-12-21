@@ -6,7 +6,7 @@ events:
     skill: /extract-pr-review-rules
   - spinner: Fetching every inline review comment to disk…
   - spinner: 'One sub-agent per reviewer: 3 reviewers, 412 comments…'
-  - output: '4 rules. The covered one is already struck:'
+  - output: '4 rules. The one your docs already cover is struck:'
   - output: '1 · Angular: use inject(), not constructor injection · new · @anna'
   - output: '2 · Testing: name specs after what they check · covered · @ben'
     color: muted

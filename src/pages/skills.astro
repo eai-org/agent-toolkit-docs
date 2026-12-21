@@ -29,8 +29,8 @@ const rulePage = (name: string) => {
 <Base title={`${CATALOGUE_TITLE} · agent-toolkit`} description={CATALOGUE_DESCRIPTION} back>
   <PageHeader title="Skills and rules" heading="Every skill and rule, on one page">
     <p class="text-muted">
-      Looking for one by name? This is everything the toolkit ships, grouped the way the pages
-      group them. Pick a name to jump to its page, or open its file on GitHub. The list is rebuilt
+      Looking for one by name? This is everything the toolkit ships, in the same groups as the
+      pages of this site. Pick a name to open its page, or open its file on GitHub. The list is rebuilt
       from the toolkit repo every night.
     </p>
   </PageHeader>
@@ -54,7 +54,7 @@ const rulePage = (name: string) => {
     <section class="px-6">
       <div class="max-w-page mx-auto border-t border-border py-10">
         <div class="kicker text-text">Also in the toolkit</div>
-        <p class="text-muted">These have a page of their own, but sit in no group.</p>
+        <p class="text-muted">These skills have a page of their own, but belong to no group.</p>
         <ul class="bullets my-4">
           {unplaced.map((s) => (
             <CatalogueRow name={s.name} line={catalogueLine(s.name, s.description)} github={skillUrl(s.name)} page={skillPage(s.name)} />

@@ -21,12 +21,12 @@ export interface CatalogueLine {
 /** skills first, then rules */
 export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'agentify-project': {
-    line: 'gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and gitignore hygiene, re-runnable as an audit',
+    line: 'gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and the right gitignore entries, and you can run it again as an audit',
     meta: 'gives a project a lean, agent-neutral setup and re-runs as an audit',
     desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, like an attachment the fetch could not download',
+    line: 'saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, for example an attachment that /fetch-ticket could not download',
     meta: 'saves a screenshot or file you paste next to the ticket file and references it there',
     desc: '1dadadb0',
   },
@@ -53,7 +53,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '654568d8',
   },
   'create-manual-test-instructions': {
-    line: 'turns a ticket, its requirements or a code change into a MANUAL-TEST.md a non-author can follow',
+    line: 'turns a ticket, its requirements or a code change into a MANUAL-TEST.md that someone who did not write the change can follow',
+    meta: 'turns a ticket, its requirements or a code change into a MANUAL-TEST.md a tester can follow',
     desc: 'bac11ee0',
   },
   'ensure-self-contained-doc': {
@@ -96,13 +97,13 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'd5d04a67',
   },
   'grill-me': {
-    line: 'interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled',
-    meta: 'interviews you about any plan, design or idea, one question at a time, until every branch is settled',
+    line: 'interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every open point is settled',
+    meta: 'interviews you about any plan, design or idea, one question at a time, until every open point is settled',
     desc: '12b460c9',
   },
   handover: {
-    line: 'packages a finished change as a paste-ready PR description: what it does and why, the decisions worth knowing, where to look',
-    meta: 'packages a finished change as a paste-ready PR description',
+    line: 'packages a finished change as a PR description ready to paste: what it does and why, the decisions worth knowing, where to look',
+    meta: 'packages a finished change as a PR description ready to paste',
     desc: 'bbba69ab',
   },
   'harden-artifact': {
@@ -111,7 +112,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '5ff96054',
   },
   'maintainer-review': {
-    line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment walked, every claim verified, nothing posted without your go-ahead",
+    line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead",
     meta: "reviews someone else's PR as the maintainer deciding whether it merges",
     desc: 'b104e8fb',
   },
@@ -121,7 +122,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '6cc72b97',
   },
   'prepare-prompt': {
-    line: "writes the prompt that hands this session's work to a fresh session, as short as the next session allows",
+    line: "writes the prompt that hands this session's work to a fresh session, with only what that session can't find on its own",
+    meta: "writes the prompt that hands this session's work to a fresh session",
     desc: 'fb848a99',
   },
   'refine-pr-review': {
@@ -144,14 +146,14 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '8e0615be',
   },
   'run-nx-checks': {
-    line: 'formats, lints, type-checks, tests and builds the projects your change affects, fixes what needs no judgment call and reports the rest. Not on Nx? Leave it out with',
+    line: 'formats, lints, type-checks, tests and builds the projects your change affects, fixes the failures that need no decision from you and reports the rest. Not on Nx? Leave it out with',
     meta: 'formats, lints, type-checks, tests and builds the Nx projects your change affects and fixes the clear-cut failures',
     code: './install.sh --exclude run-nx-checks',
     chip: 'Nx workspaces only',
     desc: '95ed2395',
   },
   'self-improve': {
-    line: "captures a lesson into the skill, doc or check that should have prevented the mistake, so it doesn't repeat",
+    line: "captures a lesson into the skill, doc or check that should have prevented a mistake, so it doesn't happen again",
     desc: '0b363068',
   },
   'self-review': {
@@ -176,7 +178,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   },
 
   'compact-governing-docs': {
-    line: 'every edit to a skill or governing doc goes through the compaction skills first',
+    line: 'every edit to a skill or governing doc goes through /compact-skill-creator or /compact-docs-writer first',
     desc: '37e708a6',
   },
   'git-read-only-by-default': {

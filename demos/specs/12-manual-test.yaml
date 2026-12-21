@@ -5,4 +5,4 @@ events:
   - input: 1234-users.REQUIREMENTS.md
     skill: /create-manual-test-instructions
   - spinner: Reading the requirements and the code they cite…
-  - output: Saved 1234-users.MANUAL-TEST.md, followable by someone unfamiliar with the ticket
+  - output: "Saved 1234-users.MANUAL-TEST.md. Someone who doesn't know the ticket can follow it"

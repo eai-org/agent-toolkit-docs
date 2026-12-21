@@ -2,14 +2,14 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Defines the <b>HOW</b>. The agent studies the code, settles the technical decisions with you
-  and writes a self-contained <b class="sk">PLAN.md</b> that a fresh session can execute step
-  by step.
+  The agent studies the code first. What the code can't settle it asks you, one question at a
+  time, each with a recommended answer. The <b class="sk">PLAN.md</b> it writes is
+  self-contained, so a fresh session can execute it step by step.
 </p>
 <p class="text-muted">
   It plans from the <b class="sk">REQUIREMENTS.md</b> that <SkillLink name="refine-ticket" />
   wrote. When the plan is saved, you get the prompt that executes it, plus two optional
   commands: <SkillLink name="split-plan-tasks" /> to break it into small tasks first, or
-  <SkillLink name="harden-artifact" /> to have a fresh session challenge it before anything is
+  <SkillLink name="harden-artifact" /> to have a fresh session check it before anything is
   built.
 </p>

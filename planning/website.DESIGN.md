@@ -190,7 +190,8 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
    skill in no category); the skill name as the only h1, mono, `text-2xl` on phones up to
    `text-4xl` from `md`, breaking anywhere so the longest name fits a phone; the muted catalogue
    line, with its chip before and its inline-code command after when it has them.
-2. Text: the skill's hand-written component in a `.skill-text` wrapper, muted paragraphs.
+2. Text: the skill's hand-written component in a `.skill-text` wrapper, muted paragraphs; on five
+   pages a diagram follows the paragraph that explains the hand-over (Diagrams, below).
 3. Demo, when the skill has one.
 4. Link row: mono `Read the SKILL.md →` (GitHub, new tab), then the skill's article or source
    links (new tab; an internal one same tab).
@@ -208,10 +209,30 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
    mono 12px) linking their pages.
 10. `Next step:` and a link to the next skill of the workflow, as a slim closing block.
 
-No "Keep going" footer. The h2s are `text-xl`, one size below the category pages'. On its own
-page a skill's name is never a link: `SkillLink.astro` renders it as plain mono bold there, in
-the text, the catalogue line and the flow strip alike. With JS off everything shows but demo
-playback and the copy button's action.
+No "Keep going" footer. The h2s are `text-xl`, one size below the category pages'. On its own page
+a skill's name is never a link: `SkillLink.astro` renders it as plain mono bold there, in the
+text, the catalogue line and the flow strip alike. With JS off everything shows but demo playback
+and the copy button's action.
+
+Diagrams (2026-12-21): inside the skill's text component, HTML and CSS (`FlowStrip.astro` for a
+straight flow), an inline SVG only as `aria-hidden` decoration, never a script, an image file or
+an embed. Five pages have one, where the point is who hands what to whom:
+
+- fresh-eyes-review: `FreshEyesFlow.astro`, as on its category page. The round trip between the
+  authoring and the reviewing session is the skill itself.
+- self-review: your session, the reviewer, your session again, `SELF-REVIEW.md`. The reviewer
+  gets the branch and a goal summary, not the plan, and the report ends in the PR.
+- harden-artifact: the document, the fresh reviewer, your session, you, the next phase. Three
+  parties act in turn: the reviewer finds, the session tries to disprove, you decide.
+- ensure-self-contained-doc: the writing session, the fresh reader, its report, the writing
+  session again. The reader cannot open the document's sources unless the document links to
+  them, and only the writing session can fill the gaps.
+- execute-plan-tasks: `PLAN.md`, a fresh session, you, the next fresh session. One task per
+  session, with your review and commit between two tasks.
+
+The last four use `FlowStrip.astro`: `steps` (`title`, `hue`, `text`) render as `.stage` boxes,
+the title bold in the box's border hue, the text through `LinkedLine`; a row with `→` between the
+boxes from `lg`, stacked with `↓` between them below it.
 
 ## 404 page, FAQ page, sitemap and preview pictures (2026-12-21)
 
@@ -274,7 +295,7 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
    next-step hand-off, execute or split (2026-10-13) — /skills/create-implementation-plan.
 10. plain-prompt plan execution running the checks (no skill invoked) — /task-workflow, in the
     "Execute the plan" block.
-11. handover saving a paste-ready PR description — /skills/handover.
+11. handover saving a PR description ready to paste — /skills/handover.
 12. create-manual-test-instructions saving a manual test file — /skills/create-manual-test-instructions.
 13. review-ticket delivering its triage verdict, closing on the muted `/verify-understanding`
     hand-off — /skills/review-ticket.
@@ -285,16 +306,16 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
 16. memory-doctor relocating one block into its doc, four options ending in "Something else"
     (spec `16-memory-doctor`) — /skills/memory-doctor.
 17. review-code-assistant surfacing one grounded finding as three outputs: the heading line, the
-    expected-vs-actual explanation and the green paste-ready suggested comment (spec
+    expected-vs-actual explanation and the green suggested comment, ready to paste (spec
     `17-review-code-assistant`, added 2026-08-06) — /skills/review-code-assistant.
-18. check-ticket-implementation reporting the tally, the requirements needing attention and one
-    partial block with its evidence ref (spec `18-check-ticket`, added 2026-08-07) —
+18. check-ticket-implementation reporting the tally, the requirements needing attention and the
+    saved report, all it prints (spec `18-check-ticket`, added 2026-08-07) —
     /skills/check-ticket-implementation. Only demo carrying status emoji.
 19. agentify-project audit, the multi-select menu rendered single-select with All
     recommended, each of the three steps proposed and approved, the run confirmed, then the
     memory-doctor and context-checkup hand-off (spec `19-agentify-project`, added 2026-10-09) —
     /skills/agentify-project.
-20. maintainer-review verdict, one blocking finding, one walked comment answered but still
+20. maintainer-review verdict, one blocking finding, one comment it checked, answered but still
     applying, then the recommended next action (spec `20-maintainer-review`, added 2026-10-09) —
     /skills/maintainer-review.
 21. verify-understanding teach-back: the developer explains the 1234-users export, is
@@ -308,8 +329,8 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
     then the commit subject and the next-task hand-off (spec `23-execute-plan-tasks`, added
     2026-10-13) — /skills/execute-plan-tasks.
 24. harden-artifact on the 1234-users plan: one proven finding fixed, a clean second round, then
-    the two launch commands for the next phase (spec `24-harden-artifact`, added 2026-10-10) —
-    /skills/harden-artifact.
+    the two prompts for the next phase, to run in a fresh session (spec `24-harden-artifact`,
+    added 2026-10-10, hand-off 2026-12-21) — /skills/harden-artifact.
 25. self-review with no argument on the 1234-users branch: the goal it judges against, two
     findings walked one at a time, a leftover fixed and a redundancy dismissed with a reason, a
     round 2 on the fix, the saved report and the commit, stamp, checks and paste reminders (spec
@@ -339,11 +360,11 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
 34. run-nx-checks with no argument: the base, each target clean, one test failure left with its
     reason, the changed files (added 2026-12-21) — /skills/run-nx-checks.
 
-The flow demos (2, 3, 8, 9, 22, 23, 27, 28) close with the skill's real hand-off suggestion, rendered muted:
-`Next: /clear, then <command for the next phase or task>`. Demos 13, 19, 20 and 21 also close on a
-muted `Next:` line naming the next step, without the `/clear`. Demo 24 closes instead on the two
-launch commands harden-artifact prints, muted, with no `Next:` and no `/clear`. Every toolkit
-skill has a demo (thirty-four specs); the workflow band has a static figure instead.
+The flow demos (2, 3, 8, 9, 22, 23, 27, 28) close with the skill's real hand-off suggestion,
+rendered muted: `Next: /clear, then <command for the next phase or task>`. Demos 13, 19, 20 and 21
+also close on a muted `Next:` line naming the next step, without the `/clear`. Demo 24 closes
+instead on the two prompts harden-artifact prints, muted, with no `Next:` and no `/clear`. Every
+toolkit skill has a demo (thirty-four specs); the workflow band has a static figure instead.
 
 The git-read-only-by-default demo was tied to the /rules page and is deferred with it.
 

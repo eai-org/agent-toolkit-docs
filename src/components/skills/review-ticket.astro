@@ -2,14 +2,14 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  A triage glance before anyone picks a ticket up: compares it against the codebase and
-  reports whether it's ready, plus the questions worth asking whoever owns the requirements.
-  Each question survived an adversarial hunt for its answer across code, tracker, designs and
-  docs, so you're never asked what the sources could have answered. A gap that is another
-  team's or another repo's to fix comes back as a handoff, with a message ready to send to its
-  owner. Verdict and briefing land in a <b class="sk">TICKET-REVIEW.md</b> next to the ticket,
-  and <SkillLink name="refine-ticket" /> picks it up later, starting from whether those questions
-  got an answer.
+  It compares the ticket with the codebase and tells you whether the ticket is ready to start,
+  plus the questions worth asking whoever owns the requirements. Before it lists a question,
+  it searches hard for the answer in the code, the tracker, the designs and the docs, so you
+  are never asked what those sources could have answered. If a gap is for another team or
+  another repo to fix, you get a message ready to send to its owner. The verdict and the
+  briefing go into a <b class="sk">TICKET-REVIEW.md</b> next to the ticket.
+  <SkillLink name="refine-ticket" /> picks that file up later and starts from whether those
+  questions got an answer.
 </p>
 <p class="text-muted">
   Want to be sure you understood the feature before you build it? Run

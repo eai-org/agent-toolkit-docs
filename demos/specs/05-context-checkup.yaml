@@ -5,11 +5,11 @@ events:
   - input: ''
     skill: /context-checkup
   - spinner: Measuring what auto-loads…
-  - output: 'Tool search is off, so MCP schemas load eagerly. Top cost: the unused "jira" MCP server (6.2k of 18.4k)'
+  - output: 'Tool search is off, so every MCP tool schema loads at startup. Top cost: the unused "jira" MCP server (6.2k of 18.4k tokens)'
   - options:
       - text: Disable it in this project
         recommended: true
       - text: Keep it
       - text: Show the full report
   - input: '1'
-  - output: 'Done. Next startup: 12.2k tokens. Reversible in .claude/settings.json'
+  - output: 'Done. Next startup: 12.2k tokens. To undo it, edit .claude/settings.json'

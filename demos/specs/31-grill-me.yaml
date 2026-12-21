@@ -11,4 +11,4 @@ events:
   - input: 'yes'
   - output: 'Can I take these as settled? Paste them into your plan or ticket:'
   - output: '· Recipient: the finance mailbox only, the file holds personal data'
-  - output: '· Empty night: still emailed, so silence means a broken job'
+  - output: '· No new users: still emailed, so a missing email means a broken job'

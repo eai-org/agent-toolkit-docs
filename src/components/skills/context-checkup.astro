@@ -2,9 +2,10 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Audits everything that auto-loads at startup: the governing-doc chain, skill descriptions,
-  MCP servers, memory. It measures each source instead of guessing, ranks the trims by payoff
-  and keeps every change reversible. Nothing is touched without your approval.
+  A lot loads at startup: your instruction files (CLAUDE.md, AGENTS.md and what they import),
+  skill descriptions, MCP servers, memory. This skill measures each of them, never guesses,
+  and lists the possible trims with the most rewarding first. You can undo every change it
+  makes, and it changes nothing without your approval.
 </p>
 <p class="text-muted">
   Where another skill does the trim, it names it: <SkillLink name="agentify-project" /> for an

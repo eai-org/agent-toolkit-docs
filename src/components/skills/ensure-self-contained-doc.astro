@@ -1,5 +1,12 @@
 ---
 import SkillLink from '../SkillLink.astro';
+import FlowStrip from '../FlowStrip.astro';
+const steps = [
+  { title: 'Writing session', hue: 'orange', text: 'The session that wrote the document. It still knows everything the document was written from.' },
+  { title: 'Fresh reader', hue: 'pink', text: 'A sub-agent plans the work from the document. It cannot open the ticket or the notes behind it, unless the document links to them.' },
+  { title: 'Its report', hue: 'muted', text: 'What it had to ask, what it had to guess, and where the document contradicts itself.' },
+  { title: 'Writing session', hue: 'orange', text: 'It fills in only what the next session needs, and asks you what it does not know.' },
+] as const;
 ---
 <p class="text-muted">
   Wrote a <b class="sk">REQUIREMENTS.md</b>, a <b class="sk">PLAN.md</b>, a brief or a saved
@@ -10,6 +17,7 @@ import SkillLink from '../SkillLink.astro';
   reports what it had to ask or guess. Your session still knows the answers, so it fills in
   only what the next session needs and asks you the rest, one question at a time.
 </p>
+<FlowStrip steps={[...steps]} />
 <p class="text-muted">
   It never checks whether the document is right: that takes a session that didn't write it, like
   <SkillLink name="harden-artifact" /> for a <b class="sk">REQUIREMENTS.md</b> or

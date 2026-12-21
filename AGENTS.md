@@ -13,7 +13,9 @@
   the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it works with (Claude
   Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`), the homepage meta
   description and the FAQ answer about agents; no page title and no category or skill page
-  description names one.
+  description names one. The fresh-eyes-review copy in section 7 of `planning/website.COPY.md`
+  (the `/fresh-eyes-review` page, `src/components/FreshEyesFlow.astro`, the skill's text) is
+  Francesco's wording: ask him before rewording it.
 - Never guess a skill's behavior in copy or demo specs: read its `SKILL.md` in
   `../agent-toolkit/skills/` and the articles linked from
   `../agent-toolkit/docs/core-philosophy.md`.
@@ -21,6 +23,12 @@
   them (plus `llms.txt`, the social card and each skill's preview picture in `public/og/`) before
   `astro build`.
 - No binaries or build output in git.
+- A skill text's first sentence adds to its catalogue line, never repeats it: a test compares
+  their first five words. A diagram goes inside the skill's text component
+  (`src/components/skills/<name>.astro`) as HTML and CSS: `src/components/FlowStrip.astro` for a
+  straight flow, while fresh-eyes-review reuses `src/components/FreshEyesFlow.astro`. An inline SVG
+  is allowed only as `aria-hidden` decoration; never a script, an image file or an embed.
+  `planning/website.DESIGN.md` lists the pages that have one, each with its reason.
 - Category membership lives in the `skills` and `rules` arrays of `src/data/groups.ts` (skill rows
   and rule blocks or bullets, page order). The card count and the tests' link and rule-count checks
   derive from them; the per-page rows of `tests/category.test.ts` (title, description, headings,

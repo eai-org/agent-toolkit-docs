@@ -2,20 +2,21 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Defines the <b>WHAT</b>. The agent checks the ticket against the actual codebase and
-  interviews you, one question at a time, each with a recommended answer. No silent
-  assumptions: you decide. The result is a validated <b class="sk">REQUIREMENTS.md</b>. No
-  ticket yet? Give it a raw idea and it grills you on the goal and the scope first.
+  The agent reads the ticket and the actual codebase, then interviews you about what they
+  leave open, one question at a time, each with a recommended answer. It makes no silent
+  assumptions: you decide. No ticket yet? Give it a raw idea and it first asks you about the
+  goal and the scope.
 </p>
 <p class="text-muted">
   It works on the <b class="sk">TICKET.md</b> that <SkillLink name="fetch-ticket" /> saved. Ran
   <SkillLink name="review-ticket" /> first, maybe with a
   <SkillLink name="verify-understanding" /> chat after it? Then it picks up the
-  <b class="sk">TICKET-REVIEW.md</b> too and starts from whether its questions got an answer.
+  <b class="sk">TICKET-REVIEW.md</b> too and starts from whether the review's questions got an
+  answer.
 </p>
 <p class="text-muted">
   When the requirements are ready, you get the commands for what can follow:
-  <SkillLink name="harden-artifact" /> to have a fresh session challenge them,
+  <SkillLink name="harden-artifact" /> to have a fresh session check them,
   <SkillLink name="create-implementation-plan" /> to plan the work, or
   <SkillLink name="create-manual-test-instructions" /> to write the test steps for QA.
 </p>

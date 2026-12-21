@@ -26,7 +26,7 @@ events:
   - input: '1'
   - spinner: Round 2, checking the fix and what it touches…
   - output: 'Round 2 clean. Saved 1234-users.SELF-REVIEW.md: 1 fixed, 1 dismissed'
-  - output: Commit the fix, then run /self-review again to stamp the report
+  - output: Commit the fix, then run /self-review again to update the report
     color: muted
   - output: Run your checks, then paste the report into the PR. Never commit it.
     color: muted

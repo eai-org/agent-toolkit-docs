@@ -103,7 +103,7 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     kicker: 'Productivity',
     hue: 'orange',
     title: 'Tools for any moment',
-    line: 'Get grilled on a plan or an idea, hand your work to a fresh session, and learn a new topic over many sessions.',
+    line: 'Get interviewed about a plan or an idea, hand your work to a fresh session, and learn a new topic over many sessions.',
     skills: ['grill-me', 'prepare-prompt', 'generate-lessons'],
     rules: [],
   },

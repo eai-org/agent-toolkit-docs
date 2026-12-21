@@ -20,9 +20,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       should be clear on the first read, even for someone who reads English as a second language.
     </p>
     <p class="text-muted mt-3">
-      One skill for each, <SkillLink name="use-conversational-language" /> and
+      There is one skill for each kind, <SkillLink name="use-conversational-language" /> and
       <SkillLink name="explain-in-simple-language" />, and opt-in rules that apply them without
-      being asked.
+      you asking.
     </p>
   </PageHeader>
   <section class="px-6">
@@ -31,7 +31,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       <p class="text-muted">
         We often ask AI to help draft texts that other people will read: chat replies, PR comments,
         commit messages. The agent is great at drafting them quickly, but not at matching the tone
-        to the context: a chat reply doesn't want the polish of a README, yet everything comes out
+        to the context: a chat reply doesn't need the polish of a README, yet everything comes out
         in the same overly formal, fancy prose that readers recognize as AI at a glance.
       </p>
       <ul class="bullets mt-4">
@@ -77,11 +77,11 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </SkillBlock>
   <SkillBlock name="no-nonsense-comments" color="blue" rule level={3}>
     <p class="text-muted">
-      Opt-in rule for code comments: the agent writes one only when a future reader with no idea
-      of your session still needs it, like a non-obvious why or an easily missed edge case. No
+      Opt-in rule for code comments: the agent writes one only when a future reader who knows
+      nothing about your session still needs it, like a non-obvious why or an easily missed edge case. No
       notes about the session ("as discussed", "now also handles X") and no lines that restate
       the code. The comments it keeps go through <SkillLink name="use-conversational-language" />,
-      so they read like a colleague jotted them down.
+      so they read like a colleague wrote them.
     </p>
   </SkillBlock>
   <SkillBlock name="write-simple-explanations" color="blue" rule level={3}>
@@ -89,7 +89,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
       Opt-in rule that applies <SkillLink name="explain-in-simple-language" /> every time the
       agent asks you something, explains a decision, how something works or why something failed,
       gives you a recap, or writes a document a person reads, like a ticket review or test steps.
-      It also kicks in when you ask for an explanation or say you didn't get it. Short status
+      It also applies when you ask for an explanation or say you didn't understand. Short status
       lines ("done, tests pass") and documents written for other agents, like plans, stay as they
       are, except the questions in them meant for you. Questions and messages to you need no
       go-ahead.

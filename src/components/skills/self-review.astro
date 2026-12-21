@@ -1,23 +1,30 @@
 ---
 import SkillLink from '../SkillLink.astro';
+import FlowStrip from '../FlowStrip.astro';
+const steps = [
+  { title: 'Your session', hue: 'orange', text: 'You run /self-review on your branch. Your session sums up the goal of the change in a sentence or two.' },
+  { title: 'Reviewer', hue: 'pink', text: 'A sub-agent with a clean context gets the branch and that summary, not the plan. It reports what would block the merge.' },
+  { title: 'Your session', hue: 'orange', text: 'Back in your session, you decide each finding: fix, dismiss or defer. You can discuss it first.' },
+  { title: 'SELF-REVIEW.md', hue: 'purple', text: 'A short report with every finding and what you decided. You paste it into the PR.' },
+] as const;
 ---
 <p class="text-muted">
-  Run <SkillLink name="self-review" /> on your branch before you ask anyone to review it. A
-  sub-agent with a clean context checks the changes the way a maintainer would: would anything
-  here block the merge? It also checks them against your project's own docs (contributing
-  guide, code style) and looks for leftovers like debug prints and stray TODOs. It gets the
-  branch and a short summary of the goal, not the plan or notes behind it.
+  The sub-agent asks one question: would anything here block the merge? It also checks the
+  changes against your project's own docs (contributing guide, code style) and looks for
+  leftovers like debug prints and stray TODOs. It gets the branch and a short summary of the
+  goal, not the plan or notes behind it.
 </p>
+<FlowStrip steps={[...steps]} />
 <p class="text-muted">
   Then you go through the findings one at a time, each with a recommended answer: fix it,
   dismiss it with a reason a maintainer can follow, defer it to a follow-up, or just discuss it.
   A fix gets a new round that checks the fix and what it touches, not the whole branch again.
 </p>
 <p class="text-muted">
-  It all ends up in a short <b class="sk">SELF-REVIEW.md</b> you paste into the PR, so whoever
-  reviews your PR sees at a glance that the work was checked. Nothing is committed or pushed
-  for you, and the PR description itself is a job for <SkillLink name="handover" />. Someone
-  else's PR? That is what <SkillLink name="maintainer-review" /> is for.
+  The result is a short <b class="sk">SELF-REVIEW.md</b> that you paste into the PR, so whoever
+  reviews your PR sees quickly that the work was checked. Nothing is committed or pushed for
+  you, and the PR description itself is a job for <SkillLink name="handover" />. Someone else's
+  PR? That is what <SkillLink name="maintainer-review" /> is for.
 </p>
 <p class="text-muted">
   Working through a plan task by task? <SkillLink name="execute-plan-tasks" /> suggests it

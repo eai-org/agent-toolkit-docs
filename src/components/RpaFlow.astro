@@ -8,13 +8,13 @@ const step = (phase: Phase) => (current === phase ? 'step' : undefined);
 const title = 'self-start font-bold no-underline hover:underline';
 ---
 <div class="grid items-stretch gap-1.5 my-4 lg:grid-cols-[1fr_auto_1fr_auto_1fr_auto_1fr_auto_1fr]">
-  <div class="stage border-border" aria-current={step('ticket')}><a href={section('ticket')} class:list={[title, 'text-muted']}>Ticket</a><span><SkillLink variant="file" name="fetch-ticket" /> downloads <b class="file">TICKET.md</b> from your tracking board, or create it by hand</span></div>
+  <div class="stage border-border" aria-current={step('ticket')}><a href={section('ticket')} class:list={[title, 'text-muted']}>Ticket</a><span><SkillLink variant="file" name="fetch-ticket" /> downloads the ticket from your tracker into <b class="file">TICKET.md</b>, or you write the file by hand</span></div>
   <span class="arrow">&rarr;</span>
   <div class="stage border-green" aria-current={step('refine')}><a href={section('refine')} class:list={[title, 'text-green']}>Refine</a><span><SkillLink variant="file" name="refine-ticket" /> defines the <b>WHAT</b> and outputs <b class="file">REQUIREMENTS.md</b></span></div>
   <span class="arrow">&rarr;</span>
   <div class="stage border-blue" aria-current={step('plan')}><a href={section('plan')} class:list={[title, 'text-blue']}>Plan</a><span><SkillLink variant="file" name="create-implementation-plan" /> defines the <b>HOW</b> and outputs <b class="file">PLAN.md</b>. Optional: <SkillLink variant="file" name="harden-artifact" /> checks it with fresh eyes</span></div>
   <span class="arrow">&rarr;</span>
-  <div class="stage border-orange" aria-current={step('act')}><a href={section('act')} class:list={[title, 'text-orange']}>Act</a><span>executes the plan, writing code and running checks. Or task by task with <SkillLink variant="file" name="split-plan-tasks" />, then <SkillLink variant="file" name="execute-plan-tasks" /></span></div>
+  <div class="stage border-orange" aria-current={step('act')}><a href={section('act')} class:list={[title, 'text-orange']}>Act</a><span>a fresh session executes the plan, writing code and running checks. Or task by task with <SkillLink variant="file" name="split-plan-tasks" />, then <SkillLink variant="file" name="execute-plan-tasks" /></span></div>
   <span class="arrow">&rarr;</span>
   <div class="stage border-purple" aria-current={step('consolidate')}><a href={section('consolidate')} class:list={[title, 'text-purple']}>Consolidate</a><span>review the work with fresh eyes using <SkillLink variant="file" name="self-review" />, then <SkillLink variant="file" name="handover" /> writes <b class="file">HANDOVER.md</b></span></div>
 </div>

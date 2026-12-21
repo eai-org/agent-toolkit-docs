@@ -2,16 +2,15 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Answers one question: how much of this ticket is already built? It splits the ticket into
-  individual requirements and judges each one against the code, so the verdict lands per
-  requirement instead of on the ticket as a whole: done, partially done, not done, or not
-  verifiable from the code, each with a short note and the <b class="sk">file:line</b> where it
-  was checked.
+  Useful when you pick up a branch someone else started, or before you call a ticket finished.
+  It splits the ticket into individual requirements and checks each one against the code. So
+  you get a verdict per requirement, not one for the whole ticket: done, partially done, not
+  done, or not verifiable from the code, each with a short note and the
+  <b class="sk">file:line</b> where it was checked.
 </p>
 <p class="text-muted">
-  The report goes into a <b class="sk">TICKET-STATUS.md</b>, headed by the tally and the
-  requirements that need attention. Useful when you pick up a branch someone else started, or
-  before you call a ticket finished. Give it a ticket link and it fetches the ticket first, with
-  <SkillLink name="fetch-ticket" />. Apart from that, the report is the only file it writes: your
-  code and the ticket stay untouched.
+  The report goes into a <b class="sk">TICKET-STATUS.md</b>. It starts with the count of each
+  verdict and the requirements that need attention. Give it a ticket link and it fetches the
+  ticket first, with <SkillLink name="fetch-ticket" />. Apart from that, the report is the only
+  file it writes: your code and the ticket stay untouched.
 </p>

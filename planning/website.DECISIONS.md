@@ -143,6 +143,13 @@ everywhere; never long prose.
 longer one big link: its phase title links the phase section on `/task-workflow/`, and the skill
 commands in it (written as typed) link their skill pages.
 
+Diagrams (2026-12-21): five skill pages carry a diagram inside their text, where the skill is a
+hand-over between sessions: fresh-eyes-review, self-review, harden-artifact,
+ensure-self-contained-doc and execute-plan-tasks. HTML and CSS, with `FlowStrip.astro` for a
+straight flow and `FreshEyesFlow.astro` reused on fresh-eyes-review; an inline SVG only as
+`aria-hidden` decoration; never a script, an image file or an embed such as Excalidraw (layout and
+the reason per page in `website.DESIGN.md`).
+
 ## Demos
 
 - No manual recording, ever. Demos are generated: a committed structured spec file (YAML or
@@ -278,6 +285,14 @@ SKILL.md link. Every text reads correctly on the page it is on, with no referenc
 The hero install block covers the four channels: the `install.sh` one-liner, a muted line
 disclosing the daily Claude Code update hook and its `--no-auto-update` opt-out, and one link line
 to agentwheel, skills.sh and the Claude Code plugin marketplace (plus the README install section).
+
+Text check (2026-12-21): every text of the site (pages, catalogue lines, skill texts, demo specs)
+was read against the toolkit's `explain-in-simple-language`, with `use-conversational-language`
+only to remove what sounds AI-written. The wording changed, the claims did not, except where a
+`SKILL.md` contradicted one. Left as they were: text shown word for word from the toolkit, the
+pink demo replies, and the fresh-eyes-review copy Francesco worded himself (`website.COPY.md`
+§7). A skill text never opens with the first five words of its catalogue line (tested), so the
+text adds to the line above it.
 
 ## Marketing and measurement
 

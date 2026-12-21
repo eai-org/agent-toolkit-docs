@@ -30,7 +30,7 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '27-attach-to-ticket', cols: 72, rows: 16, label: 'attach-to-ticket captioning a pasted screenshot and adding it to the ticket file' },
   },
   'refine-ticket': {
-    demo: { cast: '02-refine-ticket', cols: 72, rows: 13, label: 'refine-ticket asking a grilling question' },
+    demo: { cast: '02-refine-ticket', cols: 72, rows: 13, label: 'refine-ticket asking a question with a recommended answer' },
   },
   'create-implementation-plan': {
     demo: { cast: '09-create-plan', cols: 72, rows: 13, label: 'create-implementation-plan asking where the serializer should live' },
@@ -46,7 +46,7 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '23-execute-plan-tasks', cols: 72, rows: 12, label: 'execute-plan-tasks implementing one task, ticking it off and handing off the next' },
   },
   handover: {
-    demo: { cast: '11-handover', cols: 72, rows: 14, label: 'handover flagging an unexplained deviation, then saving a paste-ready PR description' },
+    demo: { cast: '11-handover', cols: 72, rows: 14, label: 'handover flagging an unexplained deviation, then saving a PR description ready to paste' },
     links: [{ href: `${MEDIUM}/the-missing-step-in-agentic-coding-the-handover-d1963c3d2c1d`, label: 'Read more about handover' }],
   },
   'create-manual-test-instructions': {
@@ -59,7 +59,7 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '21-verify-understanding', cols: 72, rows: 19, label: 'verify-understanding correcting a teach-back from the ticket review' },
   },
   'check-ticket-implementation': {
-    demo: { cast: '18-check-ticket', cols: 72, rows: 12, label: 'check-ticket-implementation reporting a verdict per requirement' },
+    demo: { cast: '18-check-ticket', cols: 72, rows: 10, label: 'check-ticket-implementation reporting the tally and the requirements that need attention' },
   },
   'ensure-self-contained-doc': {
     demo: { cast: '30-ensure-self-contained-doc', cols: 72, rows: 22, label: 'ensure-self-contained-doc filling the gaps a fresh reader found in a plan' },
@@ -85,13 +85,13 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '03-pr-review', cols: 72, rows: 32, label: 'fetch-pr-review and refine-pr-review triaging the feedback into drafted replies and requirements' },
   },
   'review-code-assistant': {
-    demo: { cast: '17-review-code-assistant', cols: 72, rows: 14, label: 'review-code-assistant suggesting a grounded finding with a paste-ready comment' },
+    demo: { cast: '17-review-code-assistant', cols: 72, rows: 14, label: 'review-code-assistant suggesting a grounded finding with a comment ready to paste' },
   },
   'extract-pr-review-rules': {
     demo: { cast: '29-extract-pr-review-rules', cols: 72, rows: 25, label: 'extract-pr-review-rules triaging the rules it found, then applying them through self-improve' },
   },
   'maintainer-review': {
-    demo: { cast: '20-maintainer-review', cols: 72, rows: 14, label: 'maintainer-review delivering its verdict, a walked comment and the next action' },
+    demo: { cast: '20-maintainer-review', cols: 72, rows: 15, label: 'maintainer-review delivering its verdict, a comment it checked and the next action' },
   },
   'fresh-eyes-review': {
     demo: { cast: '04-fresh-eyes', cols: 72, rows: 26, label: 'fresh-eyes-review reviewing a named branch in a clean context and judging the findings' },

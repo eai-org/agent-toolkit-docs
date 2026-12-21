@@ -2,13 +2,13 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  A plan that lands in one sweep is hard to review. Give this skill the
+  When a whole plan is built in one go, the result is hard to review. Give this skill the
   <b class="sk">PLAN.md</b> that <SkillLink name="create-implementation-plan" /> wrote and it
-  splits the steps into small tasks, each one leaving the project building and its tests
-  passing, grouped into PR-sized batches. The first batch gives you something to click or run
-  as early as the plan allows. You approve the breakdown, then it appends the task list to the
-  plan, with a done check and a suggested commit subject per task. The plan's own text stays as
-  it was.
+  splits the steps into small tasks. After each task the project still builds and its tests
+  pass. The tasks come in groups, and each group makes one PR. The first group gives you
+  something to click or run as early as the plan allows. You approve the split, then it adds
+  the task list to the end of the plan, with a done check and a suggested commit subject for
+  each task. The plan's own text stays as it was.
 </p>
 <p class="text-muted">
   It ends with the <SkillLink name="execute-plan-tasks" /> command that starts on the tasks.
