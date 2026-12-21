@@ -1,13 +1,16 @@
 import { existsSync } from 'node:fs';
+import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { GROUPS, siblingsOf } from '../src/data/groups';
 import { RPAC } from '../src/data/workflow';
+import { toolkitDir } from '../src/lib/toolkit';
 import { baseFrom, casts, read } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
 
 const MEDIUM = 'https://medium.com/engineering-in-the-age-of-ai';
+const PLUGIN_DOC = 'https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace';
 const MOTHERTONGUE_DOC = 'https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md';
 
 // titles carry the entity encoding of the built HTML
@@ -184,7 +187,7 @@ d('task-workflow page', () => {
   });
 
   test('the phase sections come in order, with Execute the plan inside Act', () => {
-    const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'plans-directory'];
+    const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'workflow-band', 'plans-directory'];
     let pos = -1;
     for (const id of ORDER) {
       const next = doc().indexOf(`<section id="${id}"`);
@@ -208,7 +211,7 @@ d('task-workflow page', () => {
     const html = doc();
     const at = (id: string) => html.indexOf(`<section id="${id}"`);
     PHASE_SKILLS.forEach(([id, skills], i) => {
-      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('plans-directory');
+      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('workflow-band');
       const rows = [...html.slice(at(id), end).matchAll(/<a id="([a-z0-9-]+)"/g)].map((m) => m[1]);
       expect(rows, id).toEqual(skills);
     });
@@ -227,6 +230,30 @@ d('task-workflow page', () => {
     expect(section).toContain(`href="${baseFrom()}/skills/self-review/"`);
     expect(section).toContain(`href="${baseFrom()}/fresh-eyes-review/"`);
     expect(section).toContain('See the fresh eyes review');
+  });
+
+  test('the workflow band section follows the last skill row, with its plugin and credit links', () => {
+    const html = doc();
+    const from = html.indexOf('<section id="workflow-band"');
+    expect(from).toBeGreaterThan(html.lastIndexOf('<a id="'));
+    const section = html.slice(from, html.indexOf('</section>', from));
+    expect(section).toContain('Claude Code');
+    expect(section).toContain(`href="${PLUGIN_DOC}"`);
+    expect(section).toContain('href="https://github.com/DietrichGebert/ponytail"');
+    expect(section).toMatch(/role="img"/);
+    expect(existsSync('dist/skills/workflow-band')).toBe(false);
+  });
+
+  // the toolkit can raise the version on its own, so a mismatch only warns
+  test('the workflow band section names the Claude Code version the toolkit README asks for', () => {
+    const readme = join(toolkitDir, 'README.md');
+    if (!existsSync(readme)) return void console.warn(`no toolkit README at ${readme}`);
+    const version = read(readme).match(/Claude Code\s+(\d+\.\d+\.\d+)\s+or later/)?.[1];
+    if (!version) return void console.warn('the toolkit README names no "Claude Code <x.y.z> or later"');
+    const html = doc();
+    const from = html.indexOf('<section id="workflow-band"');
+    const section = html.slice(from, html.indexOf('</section>', from));
+    if (!section.includes(version)) console.warn(`the workflow band section does not name Claude Code ${version}`);
   });
 });
 

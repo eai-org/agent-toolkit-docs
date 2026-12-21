@@ -1,0 +1,16 @@
+cols: 72
+rows: 16
+seed: 27-attach-to-ticket
+events:
+  - input: '[Image #1]'
+    skill: /attach-to-ticket
+  - output: 'What does the image show? Suggested caption, read off the image: "Export dialog with the CSV option selected"'
+  - options:
+      - text: Use this caption
+        recommended: true
+      - text: Write my own
+  - input: '1'
+  - spinner: Saving the image next to 1234-users.TICKET.md…
+  - output: 'Saved attachment-3.png and added it under Attachments in 1234-users.TICKET.md'
+  - output: 'Next: /clear, then /refine-ticket 1234-users.TICKET.md'
+    color: muted

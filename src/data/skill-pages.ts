@@ -26,6 +26,9 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
   'fetch-ticket': {
     demo: { cast: '08-fetch-ticket', cols: 72, rows: 9, label: 'fetch-ticket downloading a ticket into a self-contained file' },
   },
+  'attach-to-ticket': {
+    demo: { cast: '27-attach-to-ticket', cols: 72, rows: 16, label: 'attach-to-ticket captioning a pasted screenshot and adding it to the ticket file' },
+  },
   'refine-ticket': {
     demo: { cast: '02-refine-ticket', cols: 72, rows: 13, label: 'refine-ticket asking a grilling question' },
   },
@@ -58,13 +61,34 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
   'check-ticket-implementation': {
     demo: { cast: '18-check-ticket', cols: 72, rows: 12, label: 'check-ticket-implementation reporting a verdict per requirement' },
   },
-  'grill-me': { links: [MATT_POCOCK_SKILLS] },
-  'generate-lessons': { links: [MATT_POCOCK_SKILLS] },
+  'ensure-self-contained-doc': {
+    demo: { cast: '30-ensure-self-contained-doc', cols: 72, rows: 22, label: 'ensure-self-contained-doc filling the gaps a fresh reader found in a plan' },
+  },
+  'grill-me': {
+    demo: { cast: '31-grill-me', cols: 72, rows: 20, label: 'grill-me asking two questions, then listing the settled decisions' },
+    links: [MATT_POCOCK_SKILLS],
+  },
+  'prepare-prompt': {
+    demo: { cast: '32-prepare-prompt', cols: 72, rows: 12, label: 'prepare-prompt writing the prompt for a session that checks a fix' },
+  },
+  'generate-lessons': {
+    demo: { cast: '33-generate-lessons', cols: 72, rows: 19, label: 'generate-lessons asking about your goal, then writing the first lesson' },
+    links: [MATT_POCOCK_SKILLS],
+  },
+  'run-nx-checks': {
+    demo: { cast: '34-run-nx-checks', cols: 72, rows: 12, label: 'run-nx-checks reporting each target, a test failure it left and the files it changed' },
+  },
+  'fetch-pr-review': {
+    demo: { cast: '28-fetch-pr-review', cols: 72, rows: 14, label: 'fetch-pr-review confirming the planning folder, then saving the review' },
+  },
   'refine-pr-review': {
     demo: { cast: '03-pr-review', cols: 72, rows: 32, label: 'fetch-pr-review and refine-pr-review triaging the feedback into drafted replies and requirements' },
   },
   'review-code-assistant': {
     demo: { cast: '17-review-code-assistant', cols: 72, rows: 14, label: 'review-code-assistant suggesting a grounded finding with a paste-ready comment' },
+  },
+  'extract-pr-review-rules': {
+    demo: { cast: '29-extract-pr-review-rules', cols: 72, rows: 25, label: 'extract-pr-review-rules triaging the rules it found, then applying them through self-improve' },
   },
   'maintainer-review': {
     demo: { cast: '20-maintainer-review', cols: 72, rows: 14, label: 'maintainer-review delivering its verdict, a walked comment and the next action' },

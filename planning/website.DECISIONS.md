@@ -112,7 +112,7 @@ Pages:
 | Page | Content | Skills | Rule blocks |
 |---|---|---|---|
 | `/core-concepts` | The five pillars, marketing style: icons + short texts. NOT a render of `docs/core-philosophy.md` (that doc is agent-facing source material informing the copy; llms.txt opens with it, followed by a generated skills, rules, install and pages index). The deck shows only four principles — it predates pillar 5 (generic beats specific); core-philosophy.md is the authority: five pillars | none | none |
-| `/task-workflow` | RPAC flagship: intro, flow strip, a section per phase with the rows of its skills, the refine-ticket demo, the "Execute the plan" block with its demo, the rule block | Ticket: fetch-ticket, attach-to-ticket; Refine: refine-ticket; Plan: create-implementation-plan, harden-artifact (2026-10-07); Act: split-plan-tasks, execute-plan-tasks (2026-10-07: the step-by-step Act option; the plain "Execute the plan" prompt stays the default Act path); Consolidate: handover; Extra workflow skills: create-manual-test-instructions, review-ticket (2026-08-05), verify-understanding (2026-10-09), check-ticket-implementation (2026-08-07), ensure-self-contained-doc (2026-11-23). In `GROUPS` order: fetch-ticket, attach-to-ticket, refine-ticket, create-implementation-plan, harden-artifact, split-plan-tasks, execute-plan-tasks, handover, then the five extra ones | plans-directory (2026-10-09), after the last phase |
+| `/task-workflow` | RPAC flagship: intro, flow strip, a section per phase with the rows of its skills, the refine-ticket demo, the "Execute the plan" block with its demo, the workflow band section (2026-12-21), the rule block | Ticket: fetch-ticket, attach-to-ticket; Refine: refine-ticket; Plan: create-implementation-plan, harden-artifact (2026-10-07); Act: split-plan-tasks, execute-plan-tasks (2026-10-07: the step-by-step Act option; the plain "Execute the plan" prompt stays the default Act path); Consolidate: handover; Extra workflow skills: create-manual-test-instructions, review-ticket (2026-08-05), verify-understanding (2026-10-09), check-ticket-implementation (2026-08-07), ensure-self-contained-doc (2026-11-23). In `GROUPS` order: fetch-ticket, attach-to-ticket, refine-ticket, create-implementation-plan, harden-artifact, split-plan-tasks, execute-plan-tasks, handover, then the five extra ones | plans-directory (2026-10-09), after the workflow band section |
 | `/pr-review-assistants` | Incoming PR, reviewing others' code, deciding the merge: intro, the refine-pr-review demo, rows | fetch-pr-review, refine-pr-review, extract-pr-review-rules (2026-12-21), review-code-assistant, maintainer-review (2026-10-09) | none |
 | `/fresh-eyes-review` | Separate concept: validating your own work with a clean context. Intro with the flow diagram, the fresh-eyes-review demo, rows | fresh-eyes-review, self-review (2026-10-09) | none |
 | `/talking-to-humans` (redirect from `/conversational-language`, 2026-10-09) | Proven crowd favorite: two subsections, each with its intro and its skill row, then the rule blocks under one heading. No demo | use-conversational-language, explain-in-simple-language | write-realistic-texts, no-nonsense-comments, write-simple-explanations |
@@ -165,6 +165,15 @@ commands in it (written as typed) link their skill pages.
   plays on `/task-workflow`. `03-pr-review` plays on the refine-pr-review page and
   `07-explain-refactor` on the use-conversational-language page (lineup in `website.DESIGN.md`,
   scripts in `website.COPY.md`).
+- Every skill has a demo (2026-12-21): specs 27 to 34 give one to attach-to-ticket,
+  fetch-pr-review, extract-pr-review-rules, ensure-self-contained-doc, grill-me, prepare-prompt,
+  generate-lessons and run-nx-checks, each showing only what its `SKILL.md` does (a skill that
+  prints no next command, like ensure-self-contained-doc, ends without one).
+- Workflow band (2026-12-21): a section on `/task-workflow` (`#workflow-band`), no skill page and
+  no cast. The band is Claude Code interface above the prompt, with buttons and a side pane; a
+  spec only shows typed input, spinners, agent output and options, so a recording would pass it
+  off as agent output. A static two-row HTML figure copied from the band's source
+  (`workflow-band/ui/band.tsx`, `ui/status.ts`, the RPAC step labels) shows it instead.
 
 ## Tech
 

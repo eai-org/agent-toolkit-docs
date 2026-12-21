@@ -1,0 +1,8 @@
+cols: 72
+rows: 12
+seed: 32-prepare-prompt
+events:
+  - input: a fresh session should check the export fix
+    skill: /prepare-prompt
+  - spinner: Reading the governing docs, checking every path…
+  - output: "```\nCheck that branch `1234-users` drops deleted users from the export.\nSee AC-3 in `.agents/plans/1234-users/1234-users.REQUIREMENTS.md`.\nRead only: change no file and write nothing to git.\nReport each problem as file:line and why, or say there is none.\n```"

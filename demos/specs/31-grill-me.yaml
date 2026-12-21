@@ -1,0 +1,14 @@
+cols: 72
+rows: 20
+seed: 31-grill-me
+events:
+  - input: 'grill me: a nightly job that emails a CSV export of all users'
+  - output: 'Who gets the email? I recommend the finance mailbox only, since the file holds personal data. OK?'
+  - input: 'yes'
+  - output: 'From the code: users.deleted_at marks deleted users, so no need to ask how to spot them'
+    color: muted
+  - output: 'Does a night with no new users still send an email? I recommend yes, so a missing email means the job broke. OK?'
+  - input: 'yes'
+  - output: 'Can I take these as settled? Paste them into your plan or ticket:'
+  - output: '· Recipient: the finance mailbox only, the file holds personal data'
+  - output: '· Empty night: still emailed, so silence means a broken job'

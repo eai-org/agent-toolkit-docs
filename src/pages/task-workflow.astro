@@ -9,6 +9,7 @@ import SkillLink from '../components/SkillLink.astro';
 import RpaFlow from '../components/RpaFlow.astro';
 import DemoPlayer from '../components/DemoPlayer.astro';
 import KeepGoing from '../components/KeepGoing.astro';
+import TerminalWindow from '../components/TerminalWindow.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name });
 ---
@@ -95,6 +96,52 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
       <CatalogueRow {...row('check-ticket-implementation')} />
       <CatalogueRow {...row('ensure-self-contained-doc')} />
     </ul>
+  </PhaseHeading>
+  <PhaseHeading id="workflow-band" kicker="Add-on" color="muted" heading="The workflow band">
+    <p class="text-muted mt-3">
+      The workflow band is a Claude Code add-on that shows the current task right above the
+      prompt. The first row lists the task's steps, like ticket, requirements, plan, split and
+      execute, each marked done, current or to do, with a button that runs the next skill: below, <b class="sk">▶&#xFE0E; Run plan</b> starts
+      <SkillLink name="create-implementation-plan" />. The second row holds the numbers of the
+      session, like cost, tokens, turns and time, with a Copy and an Expand button.
+    </p>
+    <p class="text-muted mt-3">
+      It works only in Claude Code, version 2.1.319 or later, and installs only with the
+      <a class="more-link" href="https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace">Claude Code plugin</a>,
+      not with <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install.sh</code>
+      or agentwheel.
+      <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">/workflow-band off</code>
+      hides it and
+      <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">/workflow-band on</code>
+      brings it back.
+    </p>
+    <TerminalWindow class="max-w-demo mt-6">
+      <div class="font-mono text-[13px] text-text space-y-1" role="img"
+        aria-label="The workflow band: the RPAC steps with ticket and requirements done, plan current, split and execute to do, and a Run plan button; under them $1.84 spent, last turn $0.31, 182.4k tokens, 14 turns, 6m 12s, with Expand and Copy buttons">
+        <code class="flex flex-wrap gap-x-2">
+          <span><span class="text-orange">◆</span> <b>RPAC</b></span>
+          <span class="text-green">☑&#xFE0E; ticket</span><span class="text-muted">─</span>
+          <span class="text-green">☑&#xFE0E; requirements</span><span class="text-muted">─</span>
+          <span class="text-blue">▣ plan</span><span class="text-muted">─</span>
+          <span class="text-muted">☐ split</span><span class="text-muted">─</span>
+          <span class="text-muted">☐ execute</span>
+          <span class="ml-auto">▶&#xFE0E; Run plan</span>
+        </code>
+        <code class="flex flex-wrap gap-x-4">
+          <span>$1.84</span>
+          <span class="text-muted">last $0.31</span>
+          <span class="text-muted">182.4k tokens</span>
+          <span class="text-muted">14 turns</span>
+          <span class="text-muted">6m 12s</span>
+          <span class="ml-auto">Expand</span>
+          <span>Copy</span>
+        </code>
+      </div>
+    </TerminalWindow>
+    <p class="text-muted text-[13px] mt-4">
+      Numbers adapted from
+      <a class="more-link" target="_blank" rel="noopener" href="https://github.com/DietrichGebert/ponytail">ponytail's band</a>.
+    </p>
   </PhaseHeading>
   <SkillBlock name="plans-directory" color="green" rule level={3}>
     <p class="text-muted">

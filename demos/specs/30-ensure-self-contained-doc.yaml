@@ -1,0 +1,21 @@
+cols: 72
+rows: 22
+seed: 30-ensure-self-contained-doc
+events:
+  - input: 1234-users.PLAN.md
+    skill: /ensure-self-contained-doc
+  - output: 'Next session: "Execute the plan 1234-users.PLAN.md", without 1234-users.TICKET.md and 1234-users.REQUIREMENTS.md'
+    color: muted
+  - spinner: A fresh reader plans the work from the plan alone…
+  - output: '2 questions, no contradictions, no assumptions'
+  - output: 'Added to Step 3: deleted users are the rows with deleted_at set'
+  - output: 'Who sees the export button?'
+  - options:
+      - text: Admins only, like the rest of the users page
+        recommended: true
+      - text: Admins and support
+  - input: '1'
+  - spinner: 'Round 2: a new reader on the updated plan…'
+  - output: '2 rounds ran, the second changed nothing.'
+  - output: 'Added · "Which users count as deleted?" → Step 3: "Deleted users are the rows with deleted_at set."'
+  - output: 'Yours · "Who sees the export button?" → Step 4: "Only admins see the export button."'

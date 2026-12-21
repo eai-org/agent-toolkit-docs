@@ -171,7 +171,22 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
   workflow skills, muted line: Not part of the main flow, but handy when the task calls for
   them. Then create-manual-test-instructions, review-ticket, verify-understanding,
   check-ticket-implementation, ensure-self-contained-doc.
-- After the last phase: the plans-directory rule block (§14), then the footer link.
+- After the last phase (2026-12-21): Add-on / The workflow band (kicker muted), two muted
+  paragraphs: (1) The workflow band is a Claude Code add-on that shows the current task right
+  above the prompt. The first row lists the task's steps, like ticket, requirements,
+  plan, split and execute, each marked done, current or to do, with a button that runs the next skill: below,
+  **▶ Run plan** (mono) starts /create-implementation-plan. The second row holds the numbers of
+  the session, like cost, tokens, turns and time, with a Copy and an Expand button. (2) It works
+  only in Claude Code, version 2.1.319 or later, and installs only with the
+  [Claude Code plugin](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace)
+  (same tab), not with `./install.sh` or agentwheel. `/workflow-band off` hides it and
+  `/workflow-band on` brings it back (each a code chip). Then the figure (`website.DESIGN.md`,
+  /task-workflow), aria-label: The workflow band: the RPAC steps with ticket and requirements
+  done, plan current, split and execute to do, and a Run plan button; under them $1.84 spent,
+  last turn $0.31, 182.4k tokens, 14 turns, 6m 12s, with Expand and Copy buttons. Then the
+  credit (13px muted): Numbers adapted from
+  [ponytail's band](https://github.com/DietrichGebert/ponytail) (`target="_blank"`).
+- Then the plans-directory rule block (§14), then the footer link.
 - Skill texts and demo scripts: §14.
 - Page `/task-workflow` — title `Task workflow · agent-toolkit`; meta description `Refine, plan,
   act, consolidate: turn a ticket into requirements, a plan, then reviewed code, with a clean
@@ -195,12 +210,24 @@ Rewritten 2026-08-06 from the PR-review article, linked in the footer since it w
   teammates without passing through your hands.
 - Then the lead demo (refine-pr-review's, under `What a /refine-pr-review run looks like:`), the
   five skill rows and the footer link. The texts below are the skill pages'.
-- **fetch-pr-review** (no demo), two paragraphs: (1) Give it a PR link and it downloads all the
+- **fetch-pr-review** (demo added 2026-12-21), two paragraphs: (1) Give it a PR link and it downloads all the
   feedback your PR received into a self-contained **PR-REVIEW.md**. Works with GitHub, Azure
   DevOps or whatever platform your agent can access (private repos need the right access tokens
   or MCP server configured). Fetching is all it does: the thinking happens in a fresh session,
   with /refine-pr-review. (2) It is for the feedback on your own PR. To review someone else's,
-  use /review-code-assistant or /maintainer-review.
+  use /review-code-assistant or /maintainer-review. Demo:
+
+```
+> /fetch-pr-review https://github.com/project/repo/pull/1234
+✻ Fetching threads, verdicts and bot comments…
+⏺ The PR links ticket 1234. Save the review in
+  .agents/plans/1234-users/?
+> y
+⏺ Saved .agents/plans/1234-users/1234-users.PR-REVIEW.md
+⏺ (muted) Next: /clear, then /refine-pr-review
+  .agents/plans/1234-users/1234-users.PR-REVIEW.md
+```
+
 - **refine-pr-review**, two paragraphs: (1) Goes through the **PR-REVIEW.md** that
   /fetch-pr-review saved, with you, comment by comment. For each one the agent reads the code
   the comment is about, then says what it would do: address it, address part of it, or push
@@ -240,7 +267,7 @@ Rewritten 2026-08-06 from the PR-review article, linked in the footer since it w
   1234-users.PR-REVIEW.REQUIREMENTS.md
 ```
 
-- **extract-pr-review-rules** (added 2026-12-21, no demo), two paragraphs: (1) Your reviewers
+- **extract-pr-review-rules** (added 2026-12-21), two paragraphs: (1) Your reviewers
   keep asking for the same things in their PR comments. Give this skill a repo URL and it
   downloads every inline review comment of the repo's PRs. One sub-agent per reviewer reads
   that reviewer's comments and keeps only the conventions that outlive the line they were
@@ -248,7 +275,29 @@ Rewritten 2026-08-06 from the PR-review article, linked in the footer since it w
   strike, keep or reword them in one batch. /self-improve then writes the ones you keep into
   your project's docs, each in the doc of its topic. Run it again later and it picks up from a
   checkpoint, so it only reads the newer comments. On the platform that hosts the repo it only
-  reads: it never comments, replies or resolves anything there.
+  reads: it never comments, replies or resolves anything there. Demo:
+
+```
+> /extract-pr-review-rules https://github.com/project/repo
+✻ Fetching every inline review comment to disk…
+✻ One sub-agent per reviewer: 3 reviewers, 412 comments…
+⏺ 4 rules. The covered one is already struck:
+⏺ 1 · Angular: use inject(), not constructor injection · new · @anna
+⏺ (muted) 2 · Testing: name specs after what they check · covered ·
+  @ben
+⏺ 3 · Errors: never leave a TODO without a ticket · new · @carla
+⏺ 4 · Style: prefer early returns · contradicts docs/style.md · @ben
+⏺ Strike, unstrike or reword any, then confirm the list.
+> strike 4, the rest is fine
+✻ /self-improve placing the 2 rules in your topic docs…
++ Use inject(), not constructor injection. [link](…#discussion_r1042)
++ Never leave a TODO without a ticket. [link](…#discussion_r2210)
+⏺ Apply both diffs to docs/angular.md and docs/errors.md?
+> y
+⏺ Saved .agents/plans/pr-review-checkpoint.md
+⏺ 412 fetched · 4 rules extracted · 1 covered · 1 struck · 2 applied
+```
+
 - **review-code-assistant**: A quick pass that prepares a review with you, locally in your
   terminal, and posts nothing. Point it at a PR link or a branch: it reads the same diff the
   platform shows, the PR
@@ -813,13 +862,27 @@ renders muted.
 ⏺ Next: /clear, then /refine-ticket 1234-users.TICKET.md
 ```
 
-- attach-to-ticket (added 2026-10-09, no demo), two paragraphs: (1) Some attachments never make
+- attach-to-ticket (added 2026-10-09, demo 2026-12-21), two paragraphs: (1) Some attachments never make
   it into the **TICKET.md** that /fetch-ticket downloads: a screenshot from a chat, a file
   behind a login. Paste it, or give its path or link, and the agent saves it next to
   **TICKET.md** and adds it to the ticket file with a short caption, so the next session sees
   it too. It asks before filling a missing attachment or writing a caption. It only touches
   your local files: your tracker stays untouched. (2) The ticket has no **REQUIREMENTS.md**
-  yet? Then it ends with the /refine-ticket command for a fresh session.
+  yet? Then it ends with the /refine-ticket command for a fresh session. Demo:
+
+```
+> /attach-to-ticket [Image #1]
+⏺ What does the image show? Suggested caption, read off the image:
+  "Export dialog with the CSV option selected"
+  ❯ 1. Use this caption (recommended)
+    2. Write my own
+> 1
+✻ Saving the image next to 1234-users.TICKET.md…
+⏺ Saved attachment-3.png and added it under Attachments in
+  1234-users.TICKET.md
+⏺ (muted) Next: /clear, then /refine-ticket 1234-users.TICKET.md
+```
+
 - refine-ticket, three paragraphs: (1) Defines the **WHAT**. The agent checks the ticket against
   the actual codebase and interviews you, one question at a time, each with a recommended
   answer. No silent assumptions: you decide. The result is a validated **REQUIREMENTS.md**. No
@@ -1046,8 +1109,8 @@ renders muted.
 ⏺ Saved 1234-users.TICKET-STATUS.md
 ```
 
-- **plans-directory** (rule on /task-workflow, added 2026-10-10, no demo), after the last phase
-  and before the page-level article link: Opt-in rule for where planning documents go: one
+- **plans-directory** (rule on /task-workflow, added 2026-10-10, no demo), after the workflow
+  band section and before the page-level article link: Opt-in rule for where planning documents go: one
   folder per task in the project's planning directory, with file names that say what each file
   is. The default is **.agents/plans/** (mono), so every planning file that /fetch-ticket,
   /refine-ticket, /handover and others save, like **1234-users.TICKET.md** (mono) or
@@ -1056,7 +1119,7 @@ renders muted.
   other planning document it writes, like a design note or an investigation. If your project already has a planning directory of its own, that one
   wins. `./install-opinionated-rules.sh` installs it along with all the other rules, or you can
   pick only the ones you want.
-- ensure-self-contained-doc (added 2026-11-23, no demo), two paragraphs: (1) Wrote a
+- ensure-self-contained-doc (added 2026-11-23, demo 2026-12-21), two paragraphs: (1) Wrote a
   **REQUIREMENTS.md**, a **PLAN.md**, a brief or a saved prompt for a fresh session? Before you
   close the session that wrote it, run **/ensure-self-contained-doc** (mono) on it. A sub-agent
   with a clean context plans the work from the document and your project, as the next session
@@ -1064,8 +1127,28 @@ renders muted.
   links to them, and it reports what it had to ask or guess. Your session still knows the
   answers, so it fills in only what the next session needs and asks you the rest, one question
   at a time. (2) It never checks whether the document is right: that takes a session that
-  didn't write it, like /harden-artifact for a **REQUIREMENTS.md** or **PLAN.md**.
-- grill-me (Productivity; added 2026-10-09, no demo; page link `target="_blank"`:
+  didn't write it, like /harden-artifact for a **REQUIREMENTS.md** or **PLAN.md**. Demo:
+
+```
+> /ensure-self-contained-doc 1234-users.PLAN.md
+⏺ (muted) Next session: "Execute the plan 1234-users.PLAN.md", without
+  1234-users.TICKET.md and 1234-users.REQUIREMENTS.md
+✻ A fresh reader plans the work from the plan alone…
+⏺ 2 questions, no contradictions, no assumptions
+⏺ Added to Step 3: deleted users are the rows with deleted_at set
+⏺ Who sees the export button?
+  ❯ 1. Admins only, like the rest of the users page (recommended)
+    2. Admins and support
+> 1
+✻ Round 2: a new reader on the updated plan…
+⏺ 2 rounds ran, the second changed nothing.
+⏺ Added · "Which users count as deleted?" → Step 3: "Deleted users are
+  the rows with deleted_at set."
+⏺ Yours · "Who sees the export button?" → Step 4: "Only admins see the
+  export button."
+```
+
+- grill-me (Productivity; added 2026-10-09, demo 2026-12-21; page link `target="_blank"`:
   [See the original by Matt Pocock →](https://github.com/mattpocock/skills)): The interview
   that /refine-ticket and /create-implementation-plan run, on its own. Bring any plan, design
   or idea and say **grill me** (mono): the agent asks one question at a time, each with its
@@ -1074,16 +1157,44 @@ renders muted.
   Second paragraph (credit): This skill was originally created by
   [Matt Pocock](https://github.com/mattpocock) (`target="_blank"`). We made it available in
   this toolkit with one small edit: it words its questions with /explain-in-simple-language, so
-  they are easy to follow.
-- prepare-prompt (Productivity; added 2026-10-09, no demo): /refine-ticket,
+  they are easy to follow. Demo:
+
+```
+> grill me: a nightly job that emails a CSV export of all users
+⏺ Who gets the email? I recommend the finance mailbox only, since the
+  file holds personal data. OK?
+> yes
+⏺ (muted) From the code: users.deleted_at marks deleted users, so no
+  need to ask how to spot them
+⏺ Does a night with no new users still send an email? I recommend yes,
+  so a missing email means the job broke. OK?
+> yes
+⏺ Can I take these as settled? Paste them into your plan or ticket:
+⏺ · Recipient: the finance mailbox only, the file holds personal data
+⏺ · Empty night: still emailed, so silence means a broken job
+```
+
+- prepare-prompt (Productivity; added 2026-10-09, demo 2026-12-21): /refine-ticket,
   /create-implementation-plan, /harden-artifact and other skills on the
   [task workflow](`/task-workflow/`) page each end with a ready command for the next session. For
   anything else there's this skill: when a fresh session should continue the work, check it, or
   pick up what was left open, it writes the prompt to paste there. It keeps only what the next
   session can't find on its own, points at files instead of pasting them, and checks every path
   and command it prints. Asking a new session to check the work? It leaves out its own
-  conclusions, so they can't steer the check.
-- generate-lessons (Productivity; added 2026-12-21, no demo; page link `target="_blank"`:
+  conclusions, so they can't steer the check. Demo:
+
+```
+> /prepare-prompt a fresh session should check the export fix
+✻ Reading the governing docs, checking every path…
+⏺ ```
+  Check that branch `1234-users` drops deleted users from the export.
+  See AC-3 in `.agents/plans/1234-users/1234-users.REQUIREMENTS.md`.
+  Read only: change no file and write nothing to git.
+  Report each problem as file:line and why, or say there is none.
+  ```
+```
+
+- generate-lessons (Productivity; added 2026-12-21; page link `target="_blank"`:
   [See the original by Matt Pocock →](https://github.com/mattpocock/skills)), three paragraphs:
   (1) Teaches you a skill or a concept over many sessions. It first asks why you want to learn
   the topic and keeps your answer in a **MISSION.md**, so every lesson ties back to your goal.
@@ -1093,13 +1204,40 @@ renders muted.
   learned, so the next lesson starts where you are. (3, credit) This skill is adapted from the
   **teach** (mono) skill by [Matt Pocock](https://github.com/mattpocock) (`target="_blank"`).
   In this toolkit it words everything with /explain-in-simple-language, so the lessons are easy
-  to follow.
-- run-nx-checks (no category; added 2026-12-21, no demo), two paragraphs: (1) Runs lint, format,
+  to follow. Demo:
+
+```
+> /generate-lessons reading Postgres query plans
+⏺ Why do you want to learn this? What would tell you it worked?
+> Our user export got slow and I want to find out why on my own
+⏺ What do you already know about query plans?
+> I write SQL every day but have never run EXPLAIN
+✻ Looking for trusted sources…
+⏺ Saved MISSION.md and RESOURCES.md, led by the Postgres docs on
+  EXPLAIN
+✻ Writing the first lesson, with a diagram and a quiz…
+⏺ To open it: open lessons/0001-read-a-query-plan.html
+⏺ 3 lessons planned: the start page's short path takes 6 minutes
+```
+
+- run-nx-checks (no category; added 2026-12-21), two paragraphs: (1) Runs lint, format,
   typecheck, test and build on the projects your change affects, so you don't check the whole
   workspace every time. It only works in an Nx workspace. (2) It fixes only what needs no
   judgment call, like a lint auto-fix or a missing import, and runs the step again. A test that
   may have found a real bug stays as it is. The final report names every target, every failure
-  it left and every file it changed.
+  it left and every file it changed. Demo:
+
+```
+> /run-nx-checks
+✻ Lint, format, typecheck, test and build on 5 affected projects…
+⏺ Base: origin/main
+⏺ lint clean · format clean · typecheck clean · build clean
+⏺ test failing: users-data:test, exporter.spec.ts expects deleted
+  users in the CSV. Not fixed: a real bug or an outdated test, your call
+⏺ Changed: export.controller.ts (lint --fix, unused import),
+  exporter.ts (format:write)
+```
+
 - Texts in other sections: fetch-pr-review, refine-pr-review, extract-pr-review-rules,
   review-code-assistant, maintainer-review §6; fresh-eyes-review, self-review §7;
   context-checkup, memory-doctor, agentify-project §8; compact-docs-writer,

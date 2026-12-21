@@ -1,0 +1,25 @@
+cols: 72
+rows: 25
+seed: 29-extract-pr-review-rules
+events:
+  - input: https://github.com/project/repo
+    skill: /extract-pr-review-rules
+  - spinner: Fetching every inline review comment to disk…
+  - spinner: 'One sub-agent per reviewer: 3 reviewers, 412 comments…'
+  - output: '4 rules. The covered one is already struck:'
+  - output: '1 · Angular: use inject(), not constructor injection · new · @anna'
+  - output: '2 · Testing: name specs after what they check · covered · @ben'
+    color: muted
+  - output: '3 · Errors: never leave a TODO without a ticket · new · @carla'
+  - output: '4 · Style: prefer early returns · contradicts docs/style.md · @ben'
+  - output: Strike, unstrike or reword any, then confirm the list.
+  - input: strike 4, the rest is fine
+  - spinner: /self-improve placing the 2 rules in your topic docs…
+  - output: '+ Use inject(), not constructor injection. [link](…#discussion_r1042)'
+    diff: true
+  - output: '+ Never leave a TODO without a ticket. [link](…#discussion_r2210)'
+    diff: true
+  - output: Apply both diffs to docs/angular.md and docs/errors.md?
+  - input: y
+  - output: 'Saved .agents/plans/pr-review-checkpoint.md'
+  - output: '412 fetched · 4 rules extracted · 1 covered · 1 struck · 2 applied'

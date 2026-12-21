@@ -145,8 +145,17 @@ followed by the lead demo; Plan; Act, followed by the non-skill block "Execute t
 the muted label `Or one task at a time` over the split-plan-tasks and execute-plan-tasks rows;
 Consolidate, opening on one muted sentence that links self-review, with an inline
 `See the fresh eyes review →` more-link to `/fresh-eyes-review/` (same tab); "Extra workflow
-skills" (kicker `Any time`, muted). The plans-directory rule block (mono h3) follows the last
-phase, then the article link.
+skills" (kicker `Any time`, muted); the workflow band section (`id="workflow-band"`, kicker
+`Add-on`, muted, h2 `The workflow band`): two muted paragraphs, a static figure, then a 13px
+muted credit line. The figure is a `TerminalWindow` (`max-w-demo`, left-aligned) holding plain
+HTML in `text-text` (the terminal is always dark, so its text color must resolve inside it),
+`role="img"` with an `aria-label`, no cast: two `<code>` flex rows that wrap on narrow
+screens, as `band.tsx` lays them out. Row 1: orange `◆`, bold `RPAC`, the steps `☑ ticket ─
+☑ requirements ─ ▣ plan ─ ☐ split ─ ☐ execute` (done green, current blue, to do and `─` muted),
+`▶ Run plan` pushed right. Row 2: `$1.84`, then muted `last $0.31`, `182.4k tokens`,
+`14 turns`, `6m 12s`, with `Expand` and `Copy` pushed right. `☑` and `▶` carry U+FE0E so they
+never render as emoji. The plans-directory rule block (mono h3) follows the band section, then
+the article link.
 
 /skills-docs-authoring deviations (2026-08-02; each rule bullet carries `id="<rule-name>"`): the page-level article link renders in the intro
 as a more-link line instead of a closing block, and a compact rules subsection sits before the
@@ -306,11 +315,35 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
     round 2 on the fix, the saved report and the commit, stamp, checks and paste reminders (spec
     `25-self-review`, added 2026-10-10) — /skills/self-review.
 26. explain-in-simple-language before/after: the same question "Why do we pass the index here?" answered with a stand-in (pink), then reworded through the skill (green), the SKILL.md's own example pair (spec `26-explain-simple`, added 2026-10-10) — /skills/explain-in-simple-language.
+27. attach-to-ticket on a pasted image: the caption it read off the image recommended, the save
+    as `attachment-3.png`, the /refine-ticket hand-off (added 2026-12-21) — /skills/attach-to-ticket.
+28. fetch-pr-review confirming the planning folder it guessed from the linked ticket, the saved
+    path, the /refine-pr-review hand-off (added 2026-12-21) — /skills/fetch-pr-review.
+29. extract-pr-review-rules: fetch and one sub-agent per reviewer, the rule batch (topic,
+    verdict, author; the covered one muted as struck), the user striking one, the self-improve
+    diffs approved, the checkpoint path and counts (added 2026-12-21) —
+    /skills/extract-pr-review-rules.
+30. ensure-self-contained-doc on the 1234-users plan: the starting instruction and excluded
+    files, the reader's report, one answer added, one question to the user, a round 2 that
+    changes nothing, the summary; no next command (added 2026-12-21) —
+    /skills/ensure-self-contained-doc.
+31. grill-me on a nightly CSV export by email: two recommended questions answered, a muted fact
+    it looked up instead of asking, the confirmation and the settled decisions (added
+    2026-12-21) — /skills/grill-me.
+32. prepare-prompt for a session that checks the export fix: the prompt as one fenced block of
+    four lines pointing at the branch and the requirements (added 2026-12-21) —
+    /skills/prepare-prompt.
+33. generate-lessons on Postgres query plans: the mission and prior-knowledge questions, the
+    MISSION.md and RESOURCES.md save, the first lesson, the report (open command, start page
+    short path) (added 2026-12-21) — /skills/generate-lessons.
+34. run-nx-checks with no argument: the base, each target clean, one test failure left with its
+    reason, the changed files (added 2026-12-21) — /skills/run-nx-checks.
 
-The flow demos (2, 3, 8, 9, 22, 23) close with the skill's real hand-off suggestion, rendered muted:
+The flow demos (2, 3, 8, 9, 22, 23, 27, 28) close with the skill's real hand-off suggestion, rendered muted:
 `Next: /clear, then <command for the next phase or task>`. Demos 13, 19, 20 and 21 also close on a
 muted `Next:` line naming the next step, without the `/clear`. Demo 24 closes instead on the two
-launch commands harden-artifact prints, muted, with no `Next:` and no `/clear`.
+launch commands harden-artifact prints, muted, with no `Next:` and no `/clear`. Every toolkit
+skill has a demo (thirty-four specs); the workflow band has a static figure instead.
 
 The git-read-only-by-default demo was tied to the /rules page and is deferred with it.
 
