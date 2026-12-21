@@ -5,8 +5,7 @@ import SkillLink from '../SkillLink.astro';
   It starts from the <b class="sk">PR-REVIEW.md</b> that <SkillLink name="fetch-pr-review" />
   saved. For each comment the agent reads the code the comment is about, then says what it
   would do: address it, address part of it, or push back, with its reasons and a reply you can
-  post. You get the debatable comments one at a time and the obvious ones in a single batch, so
-  your time goes to the comments that need it.
+  post. You get the debatable comments one at a time and the obvious ones in a single batch.
 </p>
 <p class="text-muted">
   You end up with two files. <b class="sk">ANSWERS.md</b> has your replies, to paste once
@@ -14,7 +13,7 @@ import SkillLink from '../SkillLink.astro';
   them right away when the fixes are small, or give the file to
   <SkillLink name="create-implementation-plan" /> when they need a plan. For a big set of
   changes it suggests a <SkillLink name="harden-artifact" /> check on the requirements first.
-  When a comment shows a habit and not a single slip, it ends up as a lesson at the bottom of
-  <b class="sk">ANSWERS.md</b>, ready for <SkillLink name="self-improve" />, so your agent
-  doesn't make the same mistake on the next task. Your PR is never touched.
+  If a comment points to a recurring mistake, the agent adds it as a lesson at the bottom of
+  <b class="sk">ANSWERS.md</b>, ready for <SkillLink name="self-improve" />, so your agent doesn't
+  repeat it on the next task. Your PR is never touched.
 </p>

@@ -29,7 +29,7 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     kicker: 'Task workflow',
     hue: 'green',
     title: 'Refine, plan, act, consolidate',
-    line: 'Turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step.',
+    line: 'Take a ticket through requirements and a plan to reviewed code, each step handing a file to the next.',
     skills: [
       'fetch-ticket',
       'attach-to-ticket',

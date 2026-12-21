@@ -6,8 +6,9 @@ import SkillLink from '../SkillLink.astro';
   <SkillLink name="fetch-ticket" /> downloads: a screenshot from a chat, a file behind a login.
   Paste it, or give its path or link, and the agent saves it next to
   <b class="sk">TICKET.md</b> and adds it to the ticket file with a short caption, so the next
-  session sees it too. It asks you before it fills in an attachment the fetch could not
-  download, and before it writes a caption. It only changes your local files: your tracker
+  session sees it too. If you give no description, it suggests a caption and asks you to confirm it.
+  It also checks with you which file fills an attachment the fetch could not download. It only
+  changes your local files: your tracker
   stays untouched.
 </p>
 <p class="text-muted">

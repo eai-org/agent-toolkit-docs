@@ -19,7 +19,7 @@ const categoryPages = [
     slug: 'task-workflow',
     title: 'Task workflow · agent-toolkit',
     description:
-      'Refine, plan, act, consolidate: turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step.',
+      'Refine, plan, act, consolidate: take a ticket through requirements and a plan to reviewed code, each step handing a file to the next.',
     pageTitle: 'Task workflow skills',
     heading: 'Refine, Plan, Act, Consolidate',
     casts: ['02-refine-ticket.cast', '10-execute-plan.cast'],

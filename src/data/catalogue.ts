@@ -26,7 +26,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, for example an attachment that /fetch-ticket could not download',
+    line: 'saves a screenshot or file you paste, or point to by path or link, next to the ticket file and references it there, such as an attachment /fetch-ticket could not download',
     meta: 'saves a screenshot or file you paste next to the ticket file and references it there',
     desc: '1dadadb0',
   },
@@ -92,7 +92,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '1c3da5a6',
   },
   'generate-lessons': {
-    line: 'teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned',
+    line: 'teaches you a skill or concept over many sessions, with short HTML lessons in simple language, diagrams and a quiz, and a workspace that keeps your goal and what you learned',
     meta: 'teaches you a skill or concept over many sessions with short HTML lessons in simple language',
     desc: 'd5d04a67',
   },
@@ -186,7 +186,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'bf7cffec',
   },
   'no-ai-attribution': {
-    line: 'your work stays yours: no AI co-author, no session link, no "generated with" footer',
+    line: 'no AI co-author, session link or "generated with" footer in your commits and pull requests',
     desc: 'b08a98a7',
   },
   'no-nonsense-comments': {

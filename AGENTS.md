@@ -6,16 +6,17 @@
   `planning/website.DECISIONS.md` scope and tech.
 - Copy rules: no dashes as punctuation, straight apostrophes. The em dashes in the
   use-conversational-language text and the pink demo replies are deliberate. Write plain, friendly
-  copy for a first-time visitor; use a source article to understand the topic, never just lift its
-  sentences when they read odd out of context. Name what the reader would type or see
-  (`/create-implementation-plan`, `PR-REVIEW.md`), never an abstract stand-in ("the task workflow"),
-  and show the same command in that skill's demo. Skill texts stop at what the reader needs to pick
-  the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it works with (Claude
-  Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`), the homepage meta
-  description and the FAQ answer about agents; no page title and no category or skill page
-  description names one. The fresh-eyes-review copy in section 7 of `planning/website.COPY.md`
-  (the `/fresh-eyes-review` page, `src/components/FreshEyesFlow.astro`, the skill's text) is
-  Francesco's wording: ask him before rewording it.
+  copy for a first-time visitor, free of AI tells ("not X but Y" when nobody said X, a slogan or
+  closing line that only rounds off, a rhetorical question); use a source article to understand the
+  topic, never just lift its sentences when they read odd out of context. Name what the reader would
+  type or see (`/create-implementation-plan`, `PR-REVIEW.md`), never an abstract stand-in ("the task
+  workflow"), and show the same command in that skill's demo. Skill texts stop at what the reader
+  needs to pick the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it
+  works with (Claude Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`),
+  the homepage meta description and the FAQ answer about agents; no page title and no category or
+  skill page description names one. The fresh-eyes-review copy in section 7 of
+  `planning/website.COPY.md` (the `/fresh-eyes-review` page, `src/components/FreshEyesFlow.astro`,
+  the skill's text) is Francesco's wording: ask him before rewording it.
 - Never guess a skill's behavior in copy or demo specs: read its `SKILL.md` in
   `../agent-toolkit/skills/` and the articles linked from
   `../agent-toolkit/docs/core-philosophy.md`.

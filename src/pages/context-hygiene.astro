@@ -18,14 +18,15 @@ const { skills } = GROUPS.find((g) => g.slug === 'context-hygiene')!;
     <p class="text-muted mb-3">
       AI agents work best when the context window is lean. Reasoning is sharpest in the first
       part of the window and gets worse well before the window is full, so load only what the
-      session needs. The smaller the context, the sharper the agent.
+      session needs.
     </p>
     <p class="text-muted">
-      Much of that context is spent before you even type: governing docs, skills, MCP servers
-      and auto-memory all load at startup. Run these three skills from time to time to keep that
-      startup load small: <SkillLink name="context-checkup" /> measures what loads and trims it,
-      <SkillLink name="memory-doctor" /> clears out what your agent saved on its own, and
-      <SkillLink name="agentify-project" /> gives your project a lean setup to start from.
+      Much of it is already used up at startup: governing docs, skills, MCP servers and auto-memory
+      all load before your first message. Three skills keep that load small, and you can run them
+      from time to time. <SkillLink name="context-checkup" /> measures what loads and suggests
+      trims. <SkillLink name="memory-doctor" /> moves what your agent saved on its own to a place
+      you control, or archives it. <SkillLink name="agentify-project" /> gives your project a lean
+      setup to start from.
     </p>
   </PageHeader>
   <LeadDemo skill="context-checkup" />

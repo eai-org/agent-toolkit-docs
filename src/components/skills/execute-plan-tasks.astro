@@ -17,8 +17,8 @@ const steps = [
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  Every run ends with the command for the next task. When a group of tasks is complete and
-  ready to become a PR, it says so and suggests <SkillLink name="self-review" /> first. If the
+  When a task is done, it prints the command for the next one. When it finishes a group of tasks,
+  which makes one PR, it says so and suggests <SkillLink name="self-review" /> first. If the
   task's approach fails a second time, it stops and recommends going back to the plan:
   <SkillLink name="create-implementation-plan" /> to plan again from the requirements, or
   <SkillLink name="harden-artifact" /> to have a fresh session check the plan.

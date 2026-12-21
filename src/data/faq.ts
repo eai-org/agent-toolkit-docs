@@ -24,7 +24,7 @@ export const FAQ: FaqEntry[] = [
   },
   {
     q: 'Is it free?',
-    a: 'Yes, it is free and open source, released under the MIT license. The full source is on GitHub.',
+    a: 'Yes, it is free and open source, released under the MIT license.',
     more: { label: 'Browse the source on GitHub', href: REPO_URL },
   },
 ];

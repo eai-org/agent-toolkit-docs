@@ -15,13 +15,13 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
 ---
 <Base
   title="Task workflow · agent-toolkit"
-  description="Refine, plan, act, consolidate: turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step."
+  description="Refine, plan, act, consolidate: take a ticket through requirements and a plan to reviewed code, each step handing a file to the next."
   back
 >
   <PageHeader title="Task workflow skills" heading="Refine, Plan, Act, Consolidate">
     <p class="text-muted mb-3">
-      The <b>Task workflow</b> skills are a set of utilities that support any developer through a
-      standard development task, from fetching the ticket to handing the finished code over to
+      The <b>Task workflow</b> skills take you through a development task, from fetching the ticket
+      to handing the finished code over to
       review.
     </p>
     <p class="text-muted">
@@ -33,8 +33,8 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     </p>
     <RpaFlow />
     <p class="text-muted">
-      Each phase runs in a fresh session and hands over a file, not chat history, so the context
-      stays sharp.
+      Each phase runs in a fresh session and passes a file on to the next one, so the context stays
+      small and focused.
     </p>
   </PageHeader>
   <PhaseHeading id="ticket" kicker="Ticket" color="muted" heading="Start from the ticket">
@@ -140,7 +140,7 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
       </div>
     </TerminalWindow>
     <p class="text-muted text-[13px] mt-4">
-      Numbers adapted from
+      The cost, token and turn figures above are adapted from
       <a class="more-link" target="_blank" rel="noopener" href="https://github.com/DietrichGebert/ponytail">ponytail's band</a>.
     </p>
   </PhaseHeading>
@@ -148,11 +148,11 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     <p class="text-muted">
       Opt-in rule for where planning documents go: one folder per task in the project's planning
       directory, with file names that say what each file is. The default is
-      <b class="sk">.agents/plans/</b>. So every planning file that <SkillLink name="fetch-ticket" />,
+      <b class="sk">.agents/plans/</b>. Every planning file that <SkillLink name="fetch-ticket" />,
       <SkillLink name="refine-ticket" />, <SkillLink name="handover" /> and other skills save, like
       <b class="sk">1234-users.TICKET.md</b> or <b class="sk">1234-users.HANDOVER.md</b>, goes into
-      <b class="sk">.agents/plans/1234-users/</b>. Most of these skills already save their files
-      this way. With the rule installed, the agent also follows it for any other planning document
+      <b class="sk">.agents/plans/1234-users/</b>. Most of these skills already work this way. With
+      the rule installed, the agent also applies it to any other planning document
       it writes, like a design note or an investigation. If your project already has a planning
       directory of its own, the agent uses that one.
       <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install-opinionated-rules.sh</code>

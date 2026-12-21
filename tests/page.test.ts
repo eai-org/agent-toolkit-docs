@@ -49,9 +49,9 @@ const README_INSTALL = 'https://github.com/eai-org/agent-toolkit#how-to-install-
 
 d('homepage', () => {
   const ORDER = [
-    'Give us a star on GitHub',
+    'a star on GitHub',
     'Different projects, same repetitive tasks',
-    'Several groups of skills',
+    'Skills by group',
     'Core ideas behind every skill',
     'A toolkit, not a framework',
     'Opinionated rules',
@@ -122,7 +122,7 @@ d('homepage', () => {
   const heroSlice = () => {
     const html = read('dist/index.html');
     const start = html.indexOf('id="install"');
-    return html.slice(start, html.indexOf('Give us a star on GitHub', start));
+    return html.slice(start, html.indexOf('a star on GitHub', start));
   };
 
   test('the hero keeps the install anchor', () => {
@@ -504,7 +504,7 @@ d('catalogue page', () => {
     const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
     expect(headings).toEqual(['Skills and rules']);
     expect(doc()).toContain('>Every skill and rule, on one page</h2>');
-    expect(doc()).toContain('Looking for one by name?');
+    expect(doc()).toContain('Everything the toolkit ships, grouped like the pages of this site.');
     expect(casts(doc())).toEqual([]);
   });
 
