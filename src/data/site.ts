@@ -5,6 +5,8 @@ export const PUBLISHER = 'Engineering in the Age of AI';
 
 export const REPO_URL = 'https://github.com/eai-org/agent-toolkit';
 
+export const INSTALL_COMMAND = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh';
+
 export const agentList = `${AGENTS.slice(0, -1).join(', ')} and ${AGENTS.at(-1)}`;
 
 /** the "what is it" sentence in every page's footer */

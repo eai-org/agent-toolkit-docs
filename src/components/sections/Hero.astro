@@ -1,7 +1,7 @@
 ---
 import DemoPlayer from '../DemoPlayer.astro';
 import CopyButton from '../CopyButton.astro';
-const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh';
+import { INSTALL_COMMAND as clone } from '../../data/site';
 ---
 <section class="text-center px-6 pt-14 pb-16">
   <div class="mb-8">

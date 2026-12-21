@@ -839,10 +839,11 @@ Top to bottom, a part left out when it has nothing to show:
   execute-plan-tasks, self-review and handover.
 - `Needs`: a row per skill it needs, direct or not.
 - `Used by`: a row per skill, then per rule, that needs it directly.
-- `Install`: a box with the comment `# install this skill` (with needs:
-  `# install this skill and the skills it needs`), a `copy` button and the command
-  `npx skills add eai-org/agent-toolkit --skill <name> <needs...>`; under it
-  [Install the whole toolkit →](`/#install`).
+- `Install the whole toolkit (recommended)`: a box with the homepage's install command and a
+  `copy` button; under it [Other ways to install →](`/#install`).
+- `Install only this skill`: a box with the command
+  `npx skills add eai-org/agent-toolkit --skill <name> <needs...>` and a `copy` button, no
+  comment line.
 - `More in <category kicker>` (`More in Task workflow`): the category's other skills as chips.
 - `Next step:` and the next skill's command, on the workflow skills but handover: fetch-ticket
   → /refine-ticket, refine-ticket → /create-implementation-plan, create-implementation-plan and

@@ -6,6 +6,7 @@ import { SKILL_PAGES } from '../src/data/skill-pages';
 import { NEXT_STEP, RPAC, phaseOf } from '../src/data/workflow';
 import { needsOf, usedBy } from '../src/lib/relations';
 import { GITHUB_BLOB, readRequires, readToolkit } from '../src/lib/toolkit';
+import { INSTALL_COMMAND } from '../src/data/site';
 import { agentWords, baseFrom, casts, escape, escapeAttr, metaDescription, read, sectionOf } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
@@ -96,16 +97,21 @@ d('skill pages', () => {
     });
   });
 
-  test('the install command names the skill and everything it needs, next to the full install', () => {
+  test('the whole toolkit install comes first, then the command for the skill and everything it needs', () => {
     const { skills } = readToolkit();
     const known = new Set(skills.map((s) => s.name));
     const requires = readRequires();
     eachSkill(({ name, html, base }) => {
-      const install = sectionOf(html, 'Install');
-      expect(install, name).toBeDefined();
+      const whole = sectionOf(html, 'Install the whole toolkit (recommended)');
+      const only = sectionOf(html, 'Install only this skill');
+      expect(whole, name).toBeDefined();
+      expect(only, name).toBeDefined();
+      expect(html.indexOf('>Install the whole toolkit'), name).toBeLessThan(html.indexOf('>Install only this skill'));
+      expect(whole!.match(/<code[^>]*>([^<]*)<\/code>/)?.[1], name).toBe(escape(INSTALL_COMMAND));
+      expect(whole, name).toContain(`href="${base}/#install"`);
       const command = ['npx skills add eai-org/agent-toolkit --skill', name, ...needsOf(name, requires.skills, known)].join(' ');
-      expect(install!.match(/<code[^>]*>([^<]*)<\/code>/)?.[1], name).toBe(command);
-      expect(install, name).toContain(`href="${base}/#install"`);
+      expect(only!.match(/<code[^>]*>([^<]*)<\/code>/)?.[1], name).toBe(command);
+      expect(only, name).not.toContain('# install');
     });
   });
 

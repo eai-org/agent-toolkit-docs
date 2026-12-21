@@ -201,9 +201,12 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
 6. `Needs` (h2): a row per skill it needs, direct or not (name linking its page, catalogue line).
 7. `Used by` (h2): the skills, then the rules that need it directly, as rows. A rule links its
    block on its category page, or its file on GitHub when no category lists it.
-8. `Install` (h2): the hero's install box look (muted comment line, copy button,
-   `CopyButton.astro`, the command in green inside `<code>`, scrolling sideways when long),
-   left-aligned, then an `Install the whole toolkit →` more-link to the homepage `#install`.
+8. `Install the whole toolkit (recommended)` (h2): the hero's install box look without its
+   comment line (the command in green inside `<code>`, scrolling sideways when long, the copy
+   button `CopyButton.astro` beside it), left-aligned, holding the hero's command
+   (`INSTALL_COMMAND` in `src/data/site.ts`), then an `Other ways to install →` more-link to the
+   homepage `#install`. Then `Install only this skill` (h2), its own section, the same box with
+   the skill's `npx skills add` command.
 9. `More in <category kicker>` (h2): the category's other skills as chips (`bg-panel2`, bordered,
    mono 12px) linking their pages.
 10. `Next step:` and a link to the next skill of the workflow, as a slim closing block.
