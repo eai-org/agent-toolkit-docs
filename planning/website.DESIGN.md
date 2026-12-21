@@ -53,6 +53,10 @@ Demos depict a Claude Code-like agent app, never a bash shell (no `$` prompts):
   (`--container-demo`) so terminal text stays ~14px; each loops while in view (GIF-like),
   paused offscreen, holding its finished frame for at least 3s (longer the more it printed)
   before restarting. `prefers-reduced-motion`: static first frame until play.
+- Text version (2026-12-21): under every player, a folded `<details class="demo-text">` with the
+  summary "Read this demo as text", capped like the player, left-aligned, mono 12px; open, a panel
+  lists the demo in order: `> /skill text` with the skill in green, each output in its colour (a
+  diff line uncoloured), options as a numbered list with a green `(recommended)`. No spinners.
 
 ## Layout system
 
@@ -60,6 +64,8 @@ Demos depict a Claude Code-like agent app, never a bash shell (no `$` prompts):
   generous vertical padding. No sidebars, no split panes. Separators sit on the inner
   `max-w-page` div, spanning the content column, never the full viewport (site-wide since the
   2026-08-02 merge); only the site footer keeps a full-width border.
+- Footer (2026-12-21), on every page: centered, 13px muted, the fixed "what is it" sentence (sans,
+  max 640px), then the mono line `agent-toolkit · MIT · FAQ`, FAQ an underlined link to `/faq/`.
 - Section pattern (homepage, category and skill pages alike): kicker → heading → ≤3 short lines →
   optional panel/quote → optional demo → mono `more →` link. Never long prose.
 - Only grids: principles panes (2-col), comparison (2-col), group cards (2-col on the homepage,
@@ -92,8 +98,9 @@ demos live on the skill pages. Block order:
 6. Opinionated rules (pink, short: no heading, no demo, a muted use-my-mothertongue line with
    its GitHub link after the bullets, footer link to `/skills/#rules`, same tab).
 7. Share your feedback (green, centered): kicker + one line + "Open an issue →" (GitHub issues).
-8. Mono footer (`agent-toolkit · MIT`). No standalone install section (hero covers it, nav
-   install button anchors to the hero terminal) and no credits section.
+8. Footer: the fixed sentence, then the mono line `agent-toolkit · MIT · FAQ` (see "Footer"
+   above). No standalone install section (hero covers it, nav install button anchors to the
+   hero terminal) and no credits section.
 
 Demo players below the hero lazy-load (Lighthouse 95+ budget).
 
@@ -197,11 +204,20 @@ page a skill's name is never a link: `SkillLink.astro` renders it as plain mono 
 the text, the catalogue line and the flow strip alike. With JS off everything shows but demo
 playback and the copy button's action.
 
-## 404 page and sitemap (2026-12-21)
+## 404 page, FAQ page, sitemap and preview pictures (2026-12-21)
 
 `404.html`: standard shell, PageHeader (h1 + h2 + one muted line), two more-links to the
 homepage and `/skills/`; `noindex`. `sitemap.xml` lists the content pages and every page links
 it from `<head>`.
+
+`/faq/`: back-arrow shell, PageHeader with the h1 `FAQ` and no h2 of its own, then one block per
+question: the question as a `text-xl` h2, the muted answer (commands as inline code), and its
+mono more-link when it has one. Reached from the footer only.
+
+Skill card (`assets/skill-card.svg`, rendered to `public/og/<name>.png`): 1200x630 on `#0D1117`,
+the social card's mono font, two centered bold texts and nothing else: a small green tracked
+`RPAC` kicker (the 8 workflow skills only) over `/<name>` in `#E6EDF3`, at most 90px, smaller for
+a long name so it keeps an 80px margin each side.
 
 /rules (still deferred) would frame everything as opt-in; its demo shows a rule steering behavior
 (git-read-only-by-default declining an unrequested push and asking for confirmation).
@@ -308,7 +324,8 @@ non-salesy, per the DECISIONS copy rules (no dashes as punctuation, straight apo
 
 Per DECISIONS acceptance criteria: renders with JS disabled except playback, visible focus
 (2px green outline like the reference), reduced motion respected, responsive to mobile,
-Lighthouse performance and accessibility 95+, OpenGraph/social meta on every page.
+Lighthouse performance and accessibility 95+, OpenGraph/social meta on every page. Every demo
+has its text version, so no page needs JS to show its content.
 
 ## Open items
 

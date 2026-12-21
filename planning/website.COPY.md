@@ -7,7 +7,7 @@ URLs and titles 2026-08-01; group cards (§2b), slimmed homepage and the four re
 descriptions 2026-08-02. `website.DESIGN.md` holds layout/visuals, `website.DECISIONS.md` the tech
 and scope. The site is a homepage overview, seven category pages (the site's copy calls them groups;
 §5-§10 and §14), one page per skill (§14), an About page (§15), the generated catalogue `/skills/`
-(§16) and a 404 page (§17). Homepage block order: §1 hero, §2 problem, §2b card grid, §3 principles,
+(§16), a 404 page (§17) and a FAQ page (§18). Every page ends on the footer (§13). Homepage block order: §1 hero, §2 problem, §2b card grid, §3 principles,
 §4 philosophy, §11 rules, §12 feedback. Each skill's text and demo live on its skill page; §5-§10
 and §14 give them, with what each category page holds. In those texts every skill name, with or
 without its slash, is a link to that skill's page (mono bold, blue), except the page's own name,
@@ -15,7 +15,8 @@ which is plain mono bold. Bullet items render as the deck pattern: **bold lead**
 detail span (no literal dash between them). Skill names in bullets are mono. Demo lines: `>` input
 box, `✻` muted spinner, `⏺` agent output; numbered options with `❯` on the highlighted one and
 `(recommended)` in green. In voice demos the `⏺` is pink for the stiff AI reply and green for the
-human one.
+human one. Under every demo a folded `Read this demo as text` holds the same lines as text,
+spinners left out.
 
 ## 0. Nav (every page)
 
@@ -45,6 +46,9 @@ Demo window (traffic-light dots, two exchanges):
 - h1 (mono): `agent-toolkit` + blinking green cursor
 - Tagline: Minimalistic skills and rules for AI coding agents that assist your daily work in any
   software engineering project
+- Homepage title `agent-toolkit · skills and rules for AI coding agents`; meta description
+  (2026-12-21) `Minimalistic skills and rules for AI coding agents such as Claude Code, OpenCode,
+  GitHub Copilot, Codex and Kimi, to assist your daily work in any software engineering project`
 - Chips: `Project-agnostic` (green) · `Works with any agent` (blue) · `MIT` (orange)
 - Install terminal (copy button): comment `# install with one command`, command
   `git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh`
@@ -714,7 +718,7 @@ only; do not reword it without asking.
 - Intro (muted): Optional and not installed by default: get them all with
   `./install-opinionated-rules.sh` or pick only the ones you want. Examples:
 - **git-read-only-by-default** no commits, pushes or resets unless you asked for them
-- **no-ai-attribution** your work stays yours: no AI co-author, no "generated with" footer
+- **no-ai-attribution** your work stays yours: no AI co-author, no session link, no "generated with" footer
 - **no-nonsense-comments** only comments a future reader with zero context still needs
 - After the bullets (muted, added 2026-10-09): Not a native English speaker? One more rule makes
   your agent talk to you in your own language, while everything it writes into the project
@@ -730,8 +734,10 @@ only; do not reword it without asking.
 
 ## 13. Footer
 
-No credits section. The page ends with the feedback block, then the mono footer:
-`agent-toolkit · MIT`.
+No credits section. Every page ends on the footer (2026-12-21): the sentence "agent-toolkit is a
+free, open source set of skills and rules for AI coding agents such as Claude Code, OpenCode,
+GitHub Copilot, Codex and Kimi, made by Engineering in the Age of AI.", then the mono line
+`agent-toolkit · MIT · FAQ`, FAQ linking `/faq/`.
 
 ## 14. Category pages and skill pages (2026-12-21)
 
@@ -962,9 +968,9 @@ renders muted.
 ⏺ Saved 1234-users.HANDOVER.md, paste-ready as your PR description
 ```
 
-- create-manual-test-instructions ("Optional last step:" prefix dropped): Turns a ticket or its
-  requirements into a concise **MANUAL-TEST.md** a non-author can follow: what changed, how to get
-  there, before vs after, and what to verify. Demo:
+- create-manual-test-instructions ("Optional last step:" prefix dropped): Turns a ticket, its
+  requirements or a code change into a concise **MANUAL-TEST.md** a non-author can follow: what
+  changed, how to get there, before vs after, and what to verify. Demo:
 
 ```
 > /create-manual-test-instructions 1234-users.REQUIREMENTS.md
@@ -1132,42 +1138,42 @@ renders muted.
 - Rules section (`#rules`), pink kicker `Opinionated rules`, no h2; intro: Opt-in and installed separately: get them all with `./install-opinionated-rules.sh` (code chip) or pick only the ones you want. The use-my-mothertongue snippet row comes last.
 - Rows: name link (a skill to its page, a rule to its block on its group page), muted line with its skill names linked, `Read the SKILL.md →` for every skill, `Read the rule →` only for a rule placed on a group page. The same lines head the skill pages and fill the rows of the category pages. Lines are in `src/data/catalogue.ts`; a name with none shows its frontmatter description, sanitized (run-nx-checks has a chip and an inline-code command, see its row below).
 
-Skill lines:
+Skill lines. A skill page's meta description is "<name> is an agent-toolkit skill that <meta, else line>.", at most 160 characters; a skill with no line gets "<name> is an agent-toolkit skill: <first sentence of its sanitized description>." `llms.txt` lists each skill page with its line.
 
-| skill | line |
-|---|---|
-| agentify-project | gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and gitignore hygiene, re-runnable as an audit |
-| attach-to-ticket | saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, like an attachment the fetch could not download |
-| check-ticket-implementation | checks how much of a ticket is already built, marking each requirement done, partial, not done or not verifiable in a TICKET-STATUS.md |
-| compact-docs-writer | writes or rewrites a doc to carry every rule and intent in the least text possible |
-| compact-skill-creator | creates or edits skills, keeping them lean and effective |
-| context-checkup | audits what auto-loads into a session before you type and suggests what to trim |
-| create-implementation-plan | defines the HOW: settles the technical decisions with you and writes a PLAN.md a fresh session can execute |
-| create-manual-test-instructions | turns a ticket or its requirements into a MANUAL-TEST.md a non-author can follow |
-| ensure-self-contained-doc | makes sure a document you wrote for a fresh session stands on its own: a sub-agent with a clean context plans the work from it, and the session that wrote it fills the gaps it reports |
-| execute-plan-tasks | runs one task of the PLAN.md checklist, then stops: it implements the task, runs your project's checks and ticks it off, so you review every task before the next one starts |
-| explain-in-simple-language | rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read |
-| extract-pr-review-rules | collects the conventions your reviewers enforce from the review comments of a repo's PRs, goes through them with you and saves the ones you keep in your project's docs with /self-improve |
-| fetch-pr-review | collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on |
-| fetch-ticket | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links |
-| fresh-eyes-review | a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses |
-| generate-lessons | teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned |
-| grill-me | interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled |
-| handover | packages a finished change as a paste-ready PR description: what it does and why, the decisions worth knowing, where to look |
-| harden-artifact | checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide each finding that survives |
-| maintainer-review | reviews someone else's PR as the maintainer deciding whether it merges: every comment walked, every claim verified, nothing posted without your go-ahead |
-| memory-doctor | cleans up the memory your agent keeps accumulating on its own, moving what matters to the right place |
-| prepare-prompt | writes the prompt that hands this session's work to a fresh session, as short as the next session allows |
-| refine-pr-review | goes through a fetched review with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md |
-| refine-ticket | defines the WHAT: checks the ticket, or a raw idea, against the codebase, settles the open decisions with you and saves a REQUIREMENTS.md |
-| review-code-assistant | prepares your review of a PR or branch: concise comments with file and line, nothing posted |
-| review-ticket | triages a ticket before anyone picks it up: a verdict, a feature walkthrough and the questions worth raising, saved in a TICKET-REVIEW.md |
-| run-nx-checks | formats, lints, tests and builds the projects your change affects, fixes what needs no judgment call and reports the rest. Not on Nx? Leave it out with `./install.sh --exclude run-nx-checks` (chip: Nx workspaces only) |
-| self-improve | captures a lesson into the skill, doc or check that should have prevented the mistake, so it doesn't repeat |
-| self-review | checks your branch before you ask anyone to review it: a sub-agent with a clean context reviews it the way a maintainer would, you go through each finding, and a short SELF-REVIEW.md goes into the PR |
-| split-plan-tasks | breaks the plan into small tasks you can review and commit on their own, in groups that each make one PR, added to the end of PLAN.md as a checklist once you approve |
-| use-conversational-language | the voice for texts that should read as if a person typed them: PR comments, replies, commit messages, code comments |
-| verify-understanding | a teach-back chat over a TICKET-REVIEW.md: you explain the feature in your own words, the agent probes and corrects |
+| skill | line | meta |
+|---|---|---|
+| agentify-project | gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and gitignore hygiene, re-runnable as an audit | gives a project a lean, agent-neutral setup and re-runs as an audit |
+| attach-to-ticket | saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, like an attachment the fetch could not download | saves a screenshot or file you paste next to the ticket file and references it there |
+| check-ticket-implementation | checks how much of a ticket is already built, marking each requirement done, partial, not done or not verifiable in a TICKET-STATUS.md | checks how much of a ticket is already built and marks each requirement in a TICKET-STATUS.md |
+| compact-docs-writer | writes or rewrites a doc to carry every rule and intent in the least text possible |  |
+| compact-skill-creator | creates or edits skills, keeping them lean and effective |  |
+| context-checkup | audits what auto-loads into a session before you type and suggests what to trim |  |
+| create-implementation-plan | defines the HOW: settles the technical decisions with you and writes a PLAN.md a fresh session can execute | settles the technical decisions with you and writes a PLAN.md a fresh session can execute |
+| create-manual-test-instructions | turns a ticket, its requirements or a code change into a MANUAL-TEST.md a non-author can follow |  |
+| ensure-self-contained-doc | makes sure a document you wrote for a fresh session stands on its own: a sub-agent with a clean context plans the work from it, and the session that wrote it fills the gaps it reports | makes sure a document you wrote for a fresh session stands on its own |
+| execute-plan-tasks | runs one task of the PLAN.md checklist, then stops: it implements the task, runs your project's checks and ticks it off, so you review every task before the next one starts | runs one task of the PLAN.md checklist, then stops so you can review it |
+| explain-in-simple-language | rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read | rewords answers, recaps and documents so they are understood on the first read |
+| extract-pr-review-rules | collects the conventions your reviewers enforce from the review comments of a repo's PRs, goes through them with you and saves the ones you keep in your project's docs with /self-improve | collects the conventions your reviewers enforce from PR comments and saves the ones you keep |
+| fetch-pr-review | collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on |  |
+| fetch-ticket | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links | downloads a ticket from Jira, GitHub, Azure DevOps or similar |
+| fresh-eyes-review | a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses | has a sub-agent with a clean context review a changeset and report back what the session that wrote it misses |
+| generate-lessons | teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned | teaches you a skill or concept over many sessions with short HTML lessons in simple language |
+| grill-me | interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled | interviews you about any plan, design or idea, one question at a time, until every branch is settled |
+| handover | packages a finished change as a paste-ready PR description: what it does and why, the decisions worth knowing, where to look | packages a finished change as a paste-ready PR description |
+| harden-artifact | checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide each finding that survives | checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session |
+| maintainer-review | reviews someone else's PR as the maintainer deciding whether it merges: every comment walked, every claim verified, nothing posted without your go-ahead | reviews someone else's PR as the maintainer deciding whether it merges |
+| memory-doctor | cleans up the memory your agent keeps accumulating on its own, moving each entry to a place you control or archiving it | cleans up your agent's memory, moving each entry to a place you control or archiving it |
+| prepare-prompt | writes the prompt that hands this session's work to a fresh session, as short as the next session allows |  |
+| refine-pr-review | goes through a fetched review with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md | goes through a fetched review with you, comment by comment, drafting the replies |
+| refine-ticket | defines the WHAT: checks the ticket, or a raw idea, against the codebase, settles the open decisions with you and saves a REQUIREMENTS.md | checks a ticket or a raw idea against the code, settles the open decisions with you and saves a REQUIREMENTS.md |
+| review-code-assistant | prepares your review of a PR or branch: concise comments with file and line, nothing posted |  |
+| review-ticket | triages a ticket or a ticket set before anyone picks it up: a verdict, a feature walkthrough and the questions worth raising, saved in a TICKET-REVIEW.md | triages a ticket or a ticket set before anyone picks it up and saves the questions worth raising |
+| run-nx-checks | formats, lints, type-checks, tests and builds the projects your change affects, fixes what needs no judgment call and reports the rest. Not on Nx? Leave it out with `./install.sh --exclude run-nx-checks` (chip: Nx workspaces only) | formats, lints, type-checks, tests and builds the Nx projects your change affects and fixes the clear-cut failures |
+| self-improve | captures a lesson into the skill, doc or check that should have prevented the mistake, so it doesn't repeat |  |
+| self-review | checks your branch before you ask anyone to review it: a sub-agent with a clean context reviews it the way a maintainer would, you go through each finding, and a short SELF-REVIEW.md goes into the PR | checks your branch before you ask anyone to review it, with a sub-agent that has a clean context |
+| split-plan-tasks | breaks the plan into small tasks you can review and commit on their own, in groups that each make one PR, added to the end of PLAN.md as a checklist once you approve | breaks the plan into small tasks you can review and commit on their own, grouped into PRs |
+| use-conversational-language | the voice for texts that should read as if a person typed them: PR comments, replies, commit messages, code comments | gives your agent the voice for texts that should read as if a person typed them, like PR comments |
+| verify-understanding | a teach-back chat over a TICKET-REVIEW.md: you explain the feature in your own words, the agent probes and corrects | runs a teach-back chat over a TICKET-REVIEW.md: you explain the feature, the agent probes and corrects |
 
 Rule lines:
 
@@ -1175,7 +1181,7 @@ Rule lines:
 |---|---|
 | compact-governing-docs | every edit to a skill or governing doc goes through the compaction skills first |
 | git-read-only-by-default | no commits, pushes or resets unless you asked for them |
-| no-ai-attribution | your work stays yours: no AI co-author, no "generated with" footer |
+| no-ai-attribution | your work stays yours: no AI co-author, no session link, no "generated with" footer |
 | no-nonsense-comments | only comments a future reader with zero context still needs |
 | plans-directory | where planning documents go: one folder per task in the project's planning directory, .agents/plans/ by default |
 | read-other-repos-governing-docs | before the agent edits another repo, it reads and follows that repo's AGENTS.md or CLAUDE.md, since those load on their own only in the project you're working in |
@@ -1193,3 +1199,23 @@ Rule lines:
   moved, or the link was mistyped. These two pages lead to everything on the site:
 - Links (mono blue, same tab): [Go to the homepage →](`/`) ·
   [Every skill and rule →](`/skills/`)
+
+## 18. FAQ page (2026-12-21)
+
+- Page `/faq/`, title `FAQ · agent-toolkit`; meta description `Answers to the common questions
+  about agent-toolkit: what it is, which AI coding agents it works with, how to install it and
+  whether it is free.` Reached from the footer (§13). Also in `llms.txt` under `## FAQ`.
+- h1 `FAQ`; each question an h2, its answer muted, then its link (mono blue):
+  - What is agent-toolkit? A set of small skills and opt-in rules for AI coding agents, made by
+    Engineering in the Age of AI. Each skill helps with one task of your daily work, like
+    fetching a ticket, planning a change or reviewing a PR, in any project and tech stack. You
+    use only the parts you need.
+  - Which agents does it work with? It works with Claude Code, OpenCode, GitHub Copilot, Codex,
+    Kimi and others. The skills and rules are plain Markdown files, so nothing ties them to one
+    agent.
+  - How do I install it? Clone the repository and run `./install.sh`. The rules are opt-in and
+    install separately with `./install-opinionated-rules.sh`. You can also install with
+    agentwheel, skills.sh or the Claude Code plugin marketplace. Link: See the install options →
+    (`/#install`)
+  - Is it free? Yes, it is free and open source, released under the MIT license. The full source
+    is on GitHub. Link (new tab): Browse the source on GitHub →

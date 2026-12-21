@@ -54,7 +54,7 @@ const others = group ? group.skills.filter((n) => n !== name && skillByName.has(
 const phase = phaseOf(name);
 const next = NEXT_STEP[name];
 ---
-<Base title={`${name} · agent-toolkit`} description={skillDescription(name, description)} back>
+<Base title={`${name} · agent-toolkit`} description={skillDescription(name, description)} image={`/og/${name}.png`} back>
   <section class="text-center px-6 pt-14 pb-10">
     {group && (
       <a href={`${base}/${group.slug}/`} class:list={['kicker inline-block no-underline hover:underline', hue[group.hue]]}>{group.kicker}</a>

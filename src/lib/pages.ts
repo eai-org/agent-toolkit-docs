@@ -8,5 +8,6 @@ export function contentPaths(skills: string[]): string[] {
     'skills/',
     ...skills.map((name) => `skills/${name}/`),
     'about/',
+    'faq/',
   ];
 }

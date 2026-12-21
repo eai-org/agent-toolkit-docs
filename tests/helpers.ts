@@ -1,5 +1,6 @@
 import { readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
+import { AGENTS } from '../src/data/site';
 
 export const read = (p: string) => readFileSync(p, 'utf8');
 
@@ -16,6 +17,11 @@ export const escape = (x: string) =>
 
 /** the entity encoding Astro gives an attribute value */
 export const escapeAttr = (x: string) => x.replace(/&/g, '&#38;').replace(/"/g, '&#34;');
+
+export const metaDescription = (html: string) => html.match(/<meta name="description" content="([^"]*)">/)?.[1];
+
+// drop "GitHub " so a bare "Copilot" gets caught too
+export const agentWords = AGENTS.map((a) => a.replace(/^GitHub /, ''));
 
 export const escapeRegExp = (x: string) => x.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 

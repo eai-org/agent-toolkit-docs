@@ -5,6 +5,7 @@ dist/
 public/demos/
 public/llms.txt
 public/social-card.png
+public/og/
 *.superpowers
 *.DS_STORE
 

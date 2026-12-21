@@ -1,12 +1,12 @@
 import { existsSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { skillDescription } from '../src/data/catalogue';
+import { CATALOGUE_LINES, skillDescription } from '../src/data/catalogue';
 import { GROUPS } from '../src/data/groups';
 import { SKILL_PAGES } from '../src/data/skill-pages';
 import { NEXT_STEP, RPAC, phaseOf } from '../src/data/workflow';
 import { needsOf, usedBy } from '../src/lib/relations';
 import { GITHUB_BLOB, readRequires, readToolkit } from '../src/lib/toolkit';
-import { baseFrom, casts, escape, escapeAttr, read, sectionOf } from './helpers';
+import { agentWords, baseFrom, casts, escape, escapeAttr, metaDescription, read, sectionOf } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
@@ -54,6 +54,29 @@ d('skill pages', () => {
       );
       expect(html, name).toContain(`<link rel="canonical" href="${url}">`);
       expect(html, name).toContain(`<meta property="og:url" content="${url}">`);
+    });
+  });
+
+  test('the description is one full sentence that starts with the name and names no agent', () => {
+    const warnings: string[] = [];
+    eachSkill(({ name, html }) => {
+      const desc = metaDescription(html)!;
+      expect(desc.startsWith(`${name} `), name).toBe(true);
+      expect(desc, name).toContain('agent-toolkit');
+      expect(desc, name).toMatch(/\.$/);
+      for (const agent of agentWords.filter((a) => desc.includes(a))) {
+        // a skill with no catalogue line is described with toolkit text, which only warns
+        if (CATALOGUE_LINES[name]) expect.fail(`${name} description names ${agent}`);
+        else warnings.push(`${name}: ${agent}`);
+      }
+    });
+    if (warnings.length) console.warn(`skill descriptions from the toolkit that name an agent:\n${warnings.join('\n')}`);
+  });
+
+  test('has its own preview picture', () => {
+    eachSkill(({ name, html, base }) => {
+      expect(html, name).toContain(`<meta property="og:image" content="https://eai-org.github.io${base}/og/${name}.png">`);
+      expect(existsSync(`dist/og/${name}.png`), name).toBe(true);
     });
   });
 

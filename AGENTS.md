@@ -10,12 +10,16 @@
   sentences when they read odd out of context. Name what the reader would type or see
   (`/create-implementation-plan`, `PR-REVIEW.md`), never an abstract stand-in ("the task workflow"),
   and show the same command in that skill's demo. Skill texts stop at what the reader needs to pick
-  the skill; the mechanics stay behind the `Read the SKILL.md` link.
+  the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it works with (Claude
+  Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`), the homepage meta
+  description and the FAQ answer about agents; no page title and no category or skill page
+  description names one.
 - Never guess a skill's behavior in copy or demo specs: read its `SKILL.md` in
   `../agent-toolkit/skills/` and the articles linked from
   `../agent-toolkit/docs/core-philosophy.md`.
 - Demos are generated: edit `demos/specs/*.yaml`, never a `.cast` file. `npm run build` compiles
-  them (plus `llms.txt` and the social card) before `astro build`.
+  them (plus `llms.txt`, the social card and each skill's preview picture in `public/og/`) before
+  `astro build`.
 - No binaries or build output in git.
 - Category membership lives in the `skills` and `rules` arrays of `src/data/groups.ts` (skill rows
   and rule blocks or bullets, page order). The card count and the tests' link and rule-count checks
@@ -25,9 +29,10 @@
   are generated from the toolkit checkout (read only through `src/lib/toolkit.ts`): names,
   "Needs", "Used by" and the install command come from it (`openpack.json` for the last three), so
   a new toolkit skill gets a page with no change here. Hand-written per skill: the catalogue line
-  in `src/data/catalogue.ts`, the page text in `src/components/skills/<name>.astro`, the demo and
-  extra links in `src/data/skill-pages.ts`; the task workflow path (strip phase, "Next step") in
-  `src/data/workflow.ts`.
+  in `src/data/catalogue.ts` (plus a `meta` for the page's meta description when the line doesn't
+  complete "<name> is an agent-toolkit skill that ..." within 160 characters), the page text in
+  `src/components/skills/<name>.astro`, the demo and extra links in `src/data/skill-pages.ts`; the
+  task workflow path (strip phase, "Next step") in `src/data/workflow.ts`.
 - A skill name in a text links `/skills/<name>/`: `<SkillLink>` in markup, `<LinkedLine>` for a
   plain string such as a catalogue line. Not linked: the name on its own page, titles and
   headings, demos, text meant to be copied (`<code>`), `<meta>` content, a category's slug inside
@@ -35,13 +40,15 @@
 - When the toolkit renames a skill, the change that renames it in the site's data also adds a
   redirect from `/skills/<old-name>` to `<base>/skills/<new-name>/` in `redirects` of
   `astro.config.mjs`, built on the base like `/conversational-language`.
-- `npm test` runs the unit tests (cast compiler, `relations`, `link-names`) and, if `dist/` exists,
-  the page content checks (`page`, `category`, `skill-pages`). The toolkit is read at `TOOLKIT_DIR`
-  (default `../agent-toolkit`): `tests/groups.test.ts` runs without `dist/` and skips only when
-  `TOOLKIT_DIR` is unset and `../agent-toolkit` is absent (its href check also needs `dist/`);
-  `tests/catalogue.test.ts` always runs its sanitizer and line-rule tests, its drift checks follow
-  the same skip rule; `tests/llms.test.ts` runs only with `dist/llms.txt` and then needs the
-  toolkit, and so do the page checks when `dist/` exists (the catalogue block reads it).
+- `npm test` runs the unit tests (cast compiler, card, demo text, `relations`, `link-names`, the
+  count label of `groups`, the fixed sentence and FAQ data of `page`) and, if `dist/` exists, the
+  page content checks (the rest of `page`, `category`, `skill-pages`). The toolkit is read at
+  `TOOLKIT_DIR` (default `../agent-toolkit`); its checks skip only when `TOOLKIT_DIR` is unset and
+  `../agent-toolkit` is absent: the FAQ skill-name check, the `openpack.json` check of `relations`,
+  the rest of `groups` (its href check also needs `dist/`), and `tests/catalogue.test.ts` past its
+  sanitizer, line-rule and skill description tests. `tests/llms.test.ts` runs only with
+  `dist/llms.txt` and then needs the toolkit, and so do the page checks when `dist/` exists (the
+  catalogue block reads it).
 - Every PR gets a Cloudflare Pages preview (`.github/workflows/preview.yml`), built with
   `SITE_BASE=/` (previews serve at a domain root): keep paths on `import.meta.env.BASE_URL`,
   never hardcode the base. Needs repo secrets `CLOUDFLARE_API_TOKEN`, `CLOUDFLARE_ACCOUNT_ID`,

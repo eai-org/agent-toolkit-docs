@@ -2,14 +2,40 @@ import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
 import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, SNIPPET, catalogueLine } from '../src/data/catalogue';
 import { GROUPS, siblingsOf } from '../src/data/groups';
+import { FAQ } from '../src/data/faq';
+import { AGENTS, PUBLISHER, REPO_URL, SITE_SENTENCE } from '../src/data/site';
 import { SKILL_PAGES } from '../src/data/skill-pages';
+import { demoText, readSpec } from '../src/lib/demo-text';
 import { namePattern } from '../src/lib/link-names';
 import { contentPaths } from '../src/lib/pages';
-import { GITHUB_BLOB, readToolkit } from '../src/lib/toolkit';
-import { baseFrom, casts, escape, escapeRegExp, layoutPages, read } from './helpers';
+import { GITHUB_BLOB, readToolkit, toolkitExpected } from '../src/lib/toolkit';
+import { agentWords, baseFrom, casts, escape, escapeRegExp, layoutPages, metaDescription, read } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
+
+const sentences = (text: string) => text.split(/[.!?](?=\s|$)/).filter((x) => x.trim());
+
+describe('the fixed sentence', () => {
+  test('names the five agents as examples and the publisher', () => {
+    for (const agent of AGENTS) expect(SITE_SENTENCE).toContain(agent);
+    expect(SITE_SENTENCE).toContain('such as');
+    expect(SITE_SENTENCE).toContain(PUBLISHER);
+  });
+});
+
+describe('FAQ data', () => {
+  test('four entries, each answered in at most three sentences that name no skill', () => {
+    expect(FAQ).toHaveLength(4);
+    // no build needed here, so no toolkit checkout either: the name check skips without one
+    const skill = toolkitExpected() ? namePattern(readToolkit().skills.map((s) => s.name)) : null;
+    for (const { q, a } of FAQ) {
+      expect(sentences(a).length, q).toBeLessThanOrEqual(3);
+      expect(a, q).not.toContain(SITE_SENTENCE);
+      if (skill) expect([...a.matchAll(skill)].map((m) => m[2]), q).toEqual([]);
+    }
+  });
+});
 
 const WORKFLOW_ARTICLE =
   'https://medium.com/engineering-in-the-age-of-ai/how-i-use-ai-agents-to-solve-programming-tasks-daily-2a68a5828b8e';
@@ -115,8 +141,33 @@ d('homepage', () => {
     expect(hero).not.toContain('target=');
   });
 
+  test('the meta description names the agents', () => {
+    const desc = metaDescription(read('dist/index.html'))!;
+    for (const agent of AGENTS) expect(desc, agent).toContain(agent);
+  });
+
   test('no em dashes left on the homepage', () => {
     expect((read('dist/index.html').match(/—/g) ?? []).length).toBe(0);
+  });
+});
+
+d('FAQ page', () => {
+  const doc = () => read('dist/faq/index.html');
+
+  test('shows the four questions, each answered in at most three sentences', () => {
+    for (const { q, a } of FAQ) {
+      expect(doc(), q).toContain(`>${escape(q)}</h2>`);
+      const shown = doc().slice(doc().indexOf(`>${escape(q)}</h2>`)).match(/<p class="text-muted">([\s\S]*?)<\/p>/)![1];
+      const text = shown.replace(/<[^>]+>/g, '').trim();
+      expect(text, q).toBe(escape(a.replace(/`/g, '')));
+      expect(sentences(text).length, q).toBeLessThanOrEqual(3);
+    }
+  });
+
+  test('links what its answers point to', () => {
+    for (const { more } of FAQ.filter((x) => x.more)) {
+      expect(doc()).toContain(`href="${more!.internal ? baseFrom() : ''}${more!.href}"`);
+    }
   });
 });
 
@@ -158,6 +209,7 @@ d('site-wide', () => {
     'dist/about/index.html',
     'dist/skills/index.html',
     'dist/404.html',
+    'dist/faq/index.html',
     ...GROUPS.map((g) => `dist/${g.slug}/index.html`),
   ];
 
@@ -200,10 +252,82 @@ d('site-wide', () => {
     for (const p of layoutPages()) expect(read(p), p).not.toMatch(/[‘’]/);
   });
 
-  test('em dashes only in the use-conversational-language text', () => {
+  test('em dashes only in the use-conversational-language text and in pink demo replies', () => {
+    const dashes = (x: string) => (x.match(/—/g) ?? []).length;
     for (const p of layoutPages()) {
-      const count = (read(p).match(/—/g) ?? []).length;
-      expect(count, p).toBe(p === 'dist/skills/use-conversational-language/index.html' ? 2 : 0);
+      const html = read(p);
+      const fromDemos = casts(html)
+        .flatMap((c) => demoText(readSpec(c.replace(/\.cast$/, ''))))
+        .reduce((n, item) => n + (item.kind === 'output' && item.color === 'pink' ? dashes(item.text) : 0), 0);
+      const own = p === 'dist/skills/use-conversational-language/index.html' ? 2 : 0;
+      expect(dashes(html), p).toBe(own + fromDemos);
+    }
+  });
+
+  test('every demo has a text version that holds its spec in order', () => {
+    let checked = 0;
+    for (const p of layoutPages()) {
+      const html = read(p);
+      for (const m of html.matchAll(/data-cast="[^"]*\/(\d{2}-[a-z-]+)\.cast"/g)) {
+        const start = html.indexOf('<details class="demo-text', m.index);
+        expect(start, `${p} ${m[1]}`).toBeGreaterThan(-1);
+        const block = html.slice(start, html.indexOf('</details>', start));
+        expect(block, `${p} ${m[1]}`).toContain('Read this demo as text');
+        const expected = demoText(readSpec(m[1])).flatMap((item) =>
+          item.kind === 'input' ? [...(item.skill ? [item.skill] : []), item.text]
+          : item.kind === 'output' ? [item.text]
+          : item.options.flatMap((o) => (o.recommended ? [o.text, '(recommended)'] : [o.text])),
+        );
+        let pos = 0;
+        for (const text of expected) {
+          const at = block.indexOf(escape(text), pos);
+          expect(at, `${p} ${m[1]}: ${text}`).toBeGreaterThan(-1);
+          pos = at + escape(text).length;
+        }
+        expect(block.match(/\(recommended\)/g)?.length ?? 0, `${p} ${m[1]}`).toBe(
+          expected.filter((x) => x === '(recommended)').length,
+        );
+        checked++;
+      }
+    }
+    expect(checked).toBeGreaterThan(0);
+  });
+
+  test('every page holds the fixed sentence once and links the FAQ', () => {
+    for (const p of layoutPages()) {
+      expect(read(p).split(escape(SITE_SENTENCE)).length - 1, p).toBe(1);
+      expect(read(p), p).toContain(`href="${baseFrom()}/faq/"`);
+    }
+  });
+
+  test('every page carries JSON-LD that parses and names the toolkit, MIT, the repo and the publisher', () => {
+    for (const p of layoutPages()) {
+      const blocks = [...read(p).matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)];
+      expect(blocks.length, p).toBeGreaterThan(0);
+      for (const [, json] of blocks) {
+        const data = JSON.parse(json);
+        expect(data.name, p).toBe('agent-toolkit');
+        expect(data.license, p).toContain('MIT');
+        expect(data.codeRepository, p).toBe(REPO_URL);
+        expect(data.publisher?.name, p).toBe(PUBLISHER);
+      }
+    }
+  });
+
+  test('every page that is not a skill page keeps the site card as its preview picture', () => {
+    for (const p of layoutPages().filter((x) => !/^dist\/skills\/[^/]+\/index\.html$/.test(x))) {
+      expect(read(p), p).toContain(`<meta property="og:image" content="https://eai-org.github.io${baseFrom()}/social-card.png">`);
+    }
+  });
+
+  test('no title and no category page description names an agent', () => {
+    for (const p of layoutPages()) {
+      const title = read(p).match(/<title>([^<]*)<\/title>/)![1];
+      for (const agent of agentWords) expect(title, p).not.toContain(agent);
+    }
+    for (const g of GROUPS) {
+      const desc = metaDescription(read(`dist/${g.slug}/index.html`))!;
+      for (const agent of agentWords) expect(desc, g.slug).not.toContain(agent);
     }
   });
 

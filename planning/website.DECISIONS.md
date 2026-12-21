@@ -214,11 +214,25 @@ commands in it (written as typed) link their skill pages.
   what the toolkit can change on its own: the tests derive it from the checkout.
 - Sitemap (2026-12-21): `src/pages/sitemap.xml.ts`, a hand-written endpoint in place of
   `@astrojs/sitemap`, lists exactly the content pages (homepage, category pages, catalogue, skill
-  pages, About), never the 404 page or a redirect stub, and adds no dependency. Every page links
+  pages, About, FAQ), never the 404 page or a redirect stub, and adds no dependency. Every page links
   it with `<link rel="sitemap">`.
 - 404 (2026-12-21): `src/pages/404.astro`, in the layout, `noindex`, linking the homepage and the
   catalogue. GitHub Pages serves the `404.html` at the root of the published artifact for the
   whole project site.
+- FAQ (2026-12-21): `/faq/` (`src/pages/faq.astro`, entries in `src/data/faq.ts`) answers four
+  questions (what it is, which agents, how to install, is it free), each in at most three
+  sentences naming no skill. Linked from every page's footer, not the nav, which is full at 360px.
+- JSON-LD (2026-12-21): one `SoftwareSourceCode` block in `Base.astro`, so on every layout page:
+  name, site URL, repository, MIT license URL, publisher Engineering in the Age of AI; every `<`
+  escaped as `\u003c`.
+- Preview pictures (2026-12-21): `scripts/generate-card.ts` renders the site card plus
+  `public/og/<name>.png` for every toolkit skill from `assets/skill-card.svg`: `/<name>`, its font
+  size shrinking with its length so the longest name fits, a green "RPAC" kicker on the workflow
+  skills. A skill page's `og:image` is its own picture; every other page keeps `social-card.png`.
+- Demo text versions (2026-12-21): under every player a folded `<details class="demo-text">`,
+  built from the spec at build time, holds the demo as text without JS: each input with its skill
+  command, each output in its colour, each options list with its recommended mark. Spinners are
+  left out: they are progress, not content.
 - Redirects (2026-10-10): GitHub Pages has no server-side redirects, so a renamed page keeps its old URL through Astro redirects in astro.config.mjs, a stub with a 0-second meta refresh, noindex and a canonical. Astro 5 leaves the base off redirect targets, so the target is built from the SITE_BASE base, never hardcoded. In use: /conversational-language → /talking-to-humans/.
 
 ## Design direction
@@ -261,8 +275,22 @@ to agentwheel, skills.sh and the Claude Code plugin marketplace (plus the README
 - Privacy-friendly, cookie-free analytics from day one: GoatCounter (decided in the design
   session) — the marketing bet must be measurable (visits, referrers, pages).
 - `llms.txt` at site root, generated at build time: `docs/core-philosophy.md` with its relative
-  links rewritten to GitHub, followed by a generated index of every skill and rule with its
-  description, the install commands, and the site's pages (index added 2026-10-09).
+  links rewritten to GitHub, then a generated index (2026-10-09, reshaped 2026-12-21): each skill
+  as a link to its page with its catalogue line (plus its `code`), with a nested link to its
+  `SKILL.md` and the toolkit description; each rule with its description; the install commands;
+  the FAQ questions and answers; the site's pages, FAQ included.
+- Fixed sentence (2026-12-21): every page's footer says "agent-toolkit is a free, open source set
+  of skills and rules for AI coding agents such as Claude Code, OpenCode, GitHub Copilot, Codex
+  and Kimi, made by Engineering in the Age of AI." The agent names come from the "Agent-agnostic"
+  line of the toolkit's `docs/core-philosophy.md`, always as examples, never the full list. That
+  list appears only there, in the homepage's meta description and in the FAQ answer about agents;
+  naming one agent as a product (the Claude Code plugin in the install text) is fine anywhere but
+  a page title or a category or skill page description. No check keeps them in step with the
+  toolkit: reread that line when editing the sentence.
+- Skill page meta description (2026-12-21): "<name> is an agent-toolkit skill that <meta or
+  line>.", at most 160 characters, with a `meta` in `CATALOGUE_LINES` wherever the catalogue line
+  does not complete that sentence or makes it too long. A skill with no entry gets "<name> is an
+  agent-toolkit skill: <first sentence of its sanitized toolkit description>."
 - Pages URL added to the GitHub repo header.
 - Launch promo planned with v1: dev.to crossposts, Show HN, r/ClaudeAI. Hard rule: the site is
   complete (homepage, group pages, all demos) before any promo goes out.
@@ -285,7 +313,8 @@ Custom domain; blog on the site (Medium stays the writing home); talk recording 
   reduced motion respected.
 - Lighthouse performance and accessibility 95+ on the deployed pages.
 - Cold visitor finds the install command within one screen of the hero.
-- OpenGraph/Twitter card meta, social card image, and correct canonical URL on every page.
+- OpenGraph/Twitter card meta, social card image (each skill page its own), JSON-LD, the fixed
+  footer sentence, and correct canonical URL on every page.
 
 ## Open items (small, decide during build)
 

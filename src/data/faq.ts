@@ -1,0 +1,30 @@
+import { AGENTS, REPO_URL } from './site';
+
+export interface FaqEntry {
+  q: string;
+  /** two or three sentences, `backticks` mark text to copy */
+  a: string;
+  /** a full URL, or a path under the site base when `internal` */
+  more?: { label: string; href: string; internal?: boolean };
+}
+
+export const FAQ: FaqEntry[] = [
+  {
+    q: 'What is agent-toolkit?',
+    a: 'A set of small skills and opt-in rules for AI coding agents, made by Engineering in the Age of AI. Each skill helps with one task of your daily work, like fetching a ticket, planning a change or reviewing a PR, in any project and tech stack. You use only the parts you need.',
+  },
+  {
+    q: 'Which agents does it work with?',
+    a: `It works with ${AGENTS.join(', ')} and others. The skills and rules are plain Markdown files, so nothing ties them to one agent.`,
+  },
+  {
+    q: 'How do I install it?',
+    a: 'Clone the repository and run `./install.sh`. The rules are opt-in and install separately with `./install-opinionated-rules.sh`. You can also install with agentwheel, skills.sh or the Claude Code plugin marketplace.',
+    more: { label: 'See the install options', href: '/#install', internal: true },
+  },
+  {
+    q: 'Is it free?',
+    a: 'Yes, it is free and open source, released under the MIT license. The full source is on GitHub.',
+    more: { label: 'Browse the source on GitHub', href: REPO_URL },
+  },
+];

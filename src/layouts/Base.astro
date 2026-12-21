@@ -1,9 +1,26 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
-interface Props { title: string; description: string; back?: boolean; noindex?: boolean }
-const { title, description, back = false, noindex = false } = Astro.props;
+import { PUBLISHER, REPO_URL, SITE_SENTENCE } from '../data/site';
+interface Props {
+  title: string;
+  description: string;
+  back?: boolean;
+  noindex?: boolean;
+  /** og:image, a path under the site base */
+  image?: string;
+}
+const { title, description, back = false, noindex = false, image = '/social-card.png' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const jsonLd = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareSourceCode',
+  name: 'agent-toolkit',
+  url: new URL(`${base}/`, Astro.site).href,
+  codeRepository: REPO_URL,
+  license: 'https://opensource.org/licenses/MIT',
+  publisher: { '@type': 'Organization', name: PUBLISHER },
+}).replace(/</g, '\\u003c');
 ---
 <html lang="en">
   <head>
@@ -19,8 +36,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <meta property="og:title" content={title} />
     <meta property="og:description" content={description} />
     <meta property="og:url" content={new URL(Astro.url.pathname, Astro.site)} />
-    <meta property="og:image" content={new URL(`${base}/social-card.png`, Astro.site)} />
+    <meta property="og:image" content={new URL(`${base}${image}`, Astro.site)} />
     <meta name="twitter:card" content="summary_large_image" />
+    <script type="application/ld+json" set:html={jsonLd} />
     <script is:inline>
       // runs before the first paint, so a stored theme never flashes the other one first
       try {
@@ -36,8 +54,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <body>
     <Nav back={back} />
     <main><slot /></main>
-    <footer class="border-t border-border text-center py-5 font-mono text-[13px] text-muted">
-      agent-toolkit · MIT
+    <footer class="border-t border-border text-center px-6 py-5 text-[13px] text-muted">
+      <p class="max-w-[640px] mx-auto mb-2">{SITE_SENTENCE}</p>
+      <p class="font-mono">agent-toolkit · MIT · <a class="text-muted underline hover:text-green" href={`${base}/faq/`}>FAQ</a></p>
     </footer>
   </body>
 </html>

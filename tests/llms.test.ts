@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { CATALOGUE_DESCRIPTION } from '../src/data/catalogue';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, catalogueLine } from '../src/data/catalogue';
+import { FAQ } from '../src/data/faq';
 import { GROUPS } from '../src/data/groups';
 import { readToolkit } from '../src/lib/toolkit';
 
@@ -11,12 +12,23 @@ const d = existsSync('dist/llms.txt') ? describe : describe.skip;
 const llms = () => readFileSync('dist/llms.txt', 'utf8');
 
 d('llms.txt', () => {
-  test('lists every skill', () => {
+  test('lists every skill: its page with its line, then its SKILL.md with the toolkit description', () => {
     const { skills } = readToolkit();
     expect(skills.length).toBeGreaterThan(0);
-    for (const { name } of skills) {
-      expect(llms(), name).toContain(`- [${name}](${GITHUB}/skills/${name}/SKILL.md)`);
+    const root = llms().match(/\]\((\S+\/)about\/\)/)![1];
+    for (const { name, description } of skills) {
+      const code = CATALOGUE_LINES[name]?.code;
+      expect(llms(), name).toContain(
+        `- [${name}](${root}skills/${name}/): ${catalogueLine(name, description)}${code ? ` \`${code}\`` : ''}\n` +
+          `  - [SKILL.md](${GITHUB}/skills/${name}/SKILL.md): ${description}\n`,
+      );
     }
+  });
+
+  test('answers the FAQ', () => {
+    const faq = llms().slice(llms().indexOf('## FAQ'));
+    expect(llms().indexOf('## FAQ')).toBeGreaterThan(llms().indexOf('## Install'));
+    for (const { q, a } of FAQ) expect(faq, q).toContain(`### ${q}\n\n${a}`);
   });
 
   test('lists every rule, plus the mothertongue snippet', () => {
@@ -37,7 +49,9 @@ d('llms.txt', () => {
     expect(llms()).toContain(
       'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh',
     );
-    for (const slug of [...GROUPS.map((g) => g.slug), 'about']) expect(llms(), slug).toContain(`/${slug}/`);
+    const pages = llms().slice(llms().indexOf('## Pages'));
+    for (const slug of [...GROUPS.map((g) => g.slug), 'faq', 'about']) expect(pages, slug).toContain(`/${slug}/)`);
+    expect(pages.indexOf('- [FAQ](')).toBeLessThan(pages.indexOf('- [About us]('));
     const root = llms().match(/\]\((\S+\/)about\/\)/)![1];
     expect(llms(), 'homepage').toContain(`](${root}):`);
   });
