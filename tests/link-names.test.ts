@@ -41,6 +41,12 @@ describe('linkSkillNames', () => {
     expect(linkSkillNames('saved in PR-REVIEW.md', names)).toEqual(['saved in PR-REVIEW.md']);
     expect(linkSkillNames('the pr-review.md file', [...names, 'review'])).toEqual(['the pr-review.md file']);
     expect(linkSkillNames('skills/fetch-ticket/SKILL.md', names)).toEqual(['skills/fetch-ticket/SKILL.md']);
+    expect(linkSkillNames('fetch-ticket/SKILL.md', names)).toEqual(['fetch-ticket/SKILL.md']);
+    expect(linkSkillNames('see fetch-ticket.md', names)).toEqual(['see fetch-ticket.md']);
+  });
+
+  test('a full stop after a name still ends the sentence', () => {
+    expect(linkSkillNames('run fetch-ticket. Then', names)).toEqual(['run ', link('fetch-ticket'), '. Then']);
   });
 
   test('without names the text comes back whole', () => {

@@ -145,17 +145,16 @@ followed by the lead demo; Plan; Act, followed by the non-skill block "Execute t
 the muted label `Or one task at a time` over the split-plan-tasks and execute-plan-tasks rows;
 Consolidate, opening on one muted sentence that links self-review, with an inline
 `See the fresh eyes review →` more-link to `/fresh-eyes-review/` (same tab); "Extra workflow
-skills" (kicker `Any time`, muted); the workflow band section (`id="workflow-band"`, kicker
-`Add-on`, muted, h2 `The workflow band`): two muted paragraphs, a static figure, then a 13px
-muted credit line. The figure is a `TerminalWindow` (`max-w-demo`, left-aligned) holding plain
+skills" (kicker `Any time`, muted), followed by the plans-directory rule block (mono h3); the
+workflow band section (`id="workflow-band"`, kicker `Add-on`, muted, h2 `The workflow band`): two
+muted paragraphs, a static figure, then a 13px muted credit line. The figure is a `TerminalWindow` (`max-w-demo`, left-aligned) holding plain
 HTML in `text-text` (the terminal is always dark, so its text color must resolve inside it),
 `role="img"` with an `aria-label`, no cast: two `<code>` flex rows that wrap on narrow
 screens, as `band.tsx` lays them out. Row 1: orange `◆`, bold `RPAC`, the steps `☑ ticket ─
 ☑ requirements ─ ▣ plan ─ ☐ split ─ ☐ execute` (done green, current blue, to do and `─` muted),
 `▶ Run plan` pushed right. Row 2: `$1.84`, then muted `last $0.31`, `182.4k tokens`,
 `14 turns`, `6m 12s`, with `Expand` and `Copy` pushed right. `☑` and `▶` carry U+FE0E so they
-never render as emoji. The plans-directory rule block (mono h3) follows the band section, then
-the article link.
+never render as emoji. The article link follows the band section.
 
 /skills-docs-authoring deviations (2026-08-02; each rule bullet carries `id="<rule-name>"`): the page-level article link renders in the intro
 as a more-link line instead of a closing block, and a compact rules subsection sits before the

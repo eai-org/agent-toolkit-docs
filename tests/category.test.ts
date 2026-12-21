@@ -187,7 +187,7 @@ d('task-workflow page', () => {
   });
 
   test('the phase sections come in order, with Execute the plan inside Act', () => {
-    const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'workflow-band', 'plans-directory'];
+    const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'plans-directory', 'workflow-band'];
     let pos = -1;
     for (const id of ORDER) {
       const next = doc().indexOf(`<section id="${id}"`);
@@ -211,7 +211,7 @@ d('task-workflow page', () => {
     const html = doc();
     const at = (id: string) => html.indexOf(`<section id="${id}"`);
     PHASE_SKILLS.forEach(([id, skills], i) => {
-      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('workflow-band');
+      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('plans-directory');
       const rows = [...html.slice(at(id), end).matchAll(/<a id="([a-z0-9-]+)"/g)].map((m) => m[1]);
       expect(rows, id).toEqual(skills);
     });
@@ -230,12 +230,15 @@ d('task-workflow page', () => {
     expect(section).toContain(`href="${baseFrom()}/skills/self-review/"`);
     expect(section).toContain(`href="${baseFrom()}/fresh-eyes-review/"`);
     expect(section).toContain('See the fresh eyes review');
+    // keeps old /task-workflow/#fresh-eyes-review links landing
+    expect(section).toContain('<p id="fresh-eyes-review"');
   });
 
-  test('the workflow band section follows the last skill row, with its plugin and credit links', () => {
+  test('the workflow band section follows the last skill row and the rule block, with its plugin and credit links', () => {
     const html = doc();
     const from = html.indexOf('<section id="workflow-band"');
     expect(from).toBeGreaterThan(html.lastIndexOf('<a id="'));
+    expect(from).toBeGreaterThan(html.indexOf('<section id="plans-directory"'));
     const section = html.slice(from, html.indexOf('</section>', from));
     expect(section).toContain('Claude Code');
     expect(section).toContain(`href="${PLUGIN_DOC}"`);

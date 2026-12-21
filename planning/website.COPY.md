@@ -170,8 +170,10 @@ agent-toolkit deliberately works the other way:
   review →](`/fresh-eyes-review/`). Then handover · Any time / Extra workflow skills, muted line:
   Not part of the main flow, but useful when a task needs them. Then
   create-manual-test-instructions, review-ticket, verify-understanding,
-  check-ticket-implementation, ensure-self-contained-doc.
-- After the last phase (2026-12-21): Add-on / The workflow band (kicker muted), two muted
+  check-ticket-implementation, ensure-self-contained-doc. Then the plans-directory rule block
+  (§14). The Consolidate muted line carries `id="fresh-eyes-review"`, where the fresh-eyes-review
+  block was, so old links to that anchor still land.
+- After the rule block (2026-12-21): Add-on / The workflow band (kicker muted), two muted
   paragraphs: (1) The workflow band is a Claude Code add-on that shows the current task right
   above the prompt. The first row lists the task's steps, like ticket, requirements, plan, split
   and execute, each marked done, current or to do. A button at the end of the row runs the next
@@ -187,7 +189,7 @@ agent-toolkit deliberately works the other way:
   turn $0.31, 182.4k tokens, 14 turns, 6m 12s, with Expand and Copy buttons. Then the credit (13px
   muted): The cost, token and turn figures above are adapted from [ponytail's band](https://github.com/DietrichGebert/ponytail)
   (`target="_blank"`).
-- Then the plans-directory rule block (§14), then the footer link.
+- Then the footer link.
 - Skill texts and demo scripts: §14.
 - Page `/task-workflow` — title `Task workflow · agent-toolkit`; meta description `Refine, plan,
 act, consolidate: take a ticket through requirements and a plan to reviewed code, each step handing
@@ -1117,8 +1119,8 @@ in the ticket, the planning files and the session itself, and compares the plan 
 ⏺ Saved 1234-users.TICKET-STATUS.md
 ```
 
-- **plans-directory** (rule on /task-workflow, added 2026-10-10, no demo), after the workflow band
-  section and before the page-level article link: Opt-in rule for where planning documents go: one
+- **plans-directory** (rule on /task-workflow, added 2026-10-10, no demo), after the Extra workflow
+  skills rows and before the workflow band section: Opt-in rule for where planning documents go: one
   folder per task in the project's planning directory, with file names that say what each file is.
   The default is **.agents/plans/** (mono). Every planning file that /fetch-ticket,
   /refine-ticket, /handover and other skills save, like **1234-users.TICKET.md** (mono) or
