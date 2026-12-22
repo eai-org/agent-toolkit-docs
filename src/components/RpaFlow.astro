@@ -16,5 +16,5 @@ const title = 'self-start font-bold no-underline hover:underline';
   <span class="arrow">&rarr;</span>
   <div class="stage border-orange" aria-current={step('act')}><a href={section('act')} class:list={[title, 'text-orange']}>Act</a><span>a fresh session executes the plan, writing code and running checks. Or task by task with <SkillLink variant="file" name="split-plan-tasks" />, then <SkillLink variant="file" name="execute-plan-tasks" /></span></div>
   <span class="arrow">&rarr;</span>
-  <div class="stage border-purple" aria-current={step('consolidate')}><a href={section('consolidate')} class:list={[title, 'text-purple']}>Consolidate</a><span>review the work with fresh eyes using <SkillLink variant="file" name="self-review" />, then <SkillLink variant="file" name="handover" /> writes <b class="file">HANDOVER.md</b></span></div>
+  <div class="stage border-purple" aria-current={step('consolidate')}><a href={section('consolidate')} class:list={[title, 'text-purple']}>Consolidate</a><span><SkillLink variant="file" name="self-review" /> checks the work with fresh eyes, then <SkillLink variant="file" name="handover" /> writes <b class="file">HANDOVER.md</b></span></div>
 </div>

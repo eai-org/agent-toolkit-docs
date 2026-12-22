@@ -10,6 +10,6 @@ export const INSTALL_COMMAND = 'git clone https://github.com/eai-org/agent-toolk
 export const agentList = `${AGENTS.slice(0, -1).join(', ')} and ${AGENTS.at(-1)}`;
 
 /** the "what is it" sentence in every page's footer */
-export const SITE_SENTENCE = `agent-toolkit is a free, open source set of skills and rules for AI coding agents such as ${agentList}, made by ${PUBLISHER}.`;
+export const SITE_SENTENCE = `agent-toolkit is a free, open-source collection of skills and rules for AI coding agents such as ${agentList}, made by ${PUBLISHER}.`;
 
 export const HOME_DESCRIPTION = `Minimalistic skills and rules for AI coding agents such as ${agentList}, to assist your daily work in any software engineering project`;

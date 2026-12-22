@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export const CATALOGUE_TITLE = 'Skills and rules';
 
 export const CATALOGUE_DESCRIPTION =
-  'Every skill and rule in agent-toolkit on one page, grouped the way the site groups them. Each skill links to its own page and to its source on GitHub.';
+  'Every skill and rule in agent-toolkit on one page, each with a short description. Skills link to their own page and to their source on GitHub.';
 
 export interface CatalogueLine {
   /** the row text: a lowercase fragment with no trailing period */
@@ -22,11 +22,11 @@ export interface CatalogueLine {
 export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'agentify-project': {
     line: 'gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and the right gitignore entries, and you can run it again as an audit',
-    meta: 'gives a project a lean, agent-neutral setup and re-runs as an audit',
+    meta: 'gives a project a lean, agent-neutral setup and doubles as an audit when you run it again',
     desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'saves a screenshot or file you paste, or point to by path or link, next to the ticket file and references it there, such as an attachment /fetch-ticket could not download',
+    line: 'adds a screenshot or file to a fetched ticket, for example an attachment /fetch-ticket could not download: saved next to the ticket file and referenced from it',
     meta: 'saves a screenshot or file you paste next to the ticket file and references it there',
     desc: '1dadadb0',
   },
@@ -36,7 +36,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'beaf3bc7',
   },
   'compact-docs-writer': {
-    line: 'writes or rewrites a doc to carry every rule and intent in the least text possible',
+    line: 'writes or rewrites a doc in as few words as possible, without losing any rule or intent',
     desc: '47b1b5df',
   },
   'compact-skill-creator': {
@@ -44,7 +44,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'af377441',
   },
   'context-checkup': {
-    line: 'audits what auto-loads into a session before you type and suggests what to trim',
+    line: 'audits what auto-loads into your context window before you even type and suggests reversible trims',
     desc: '02d5d186',
   },
   'create-implementation-plan': {
@@ -63,8 +63,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '75378cf1',
   },
   'execute-plan-tasks': {
-    line: "runs one task of the PLAN.md checklist, then stops: it implements the task, runs your project's checks and ticks it off, so you review every task before the next one starts",
-    meta: 'runs one task of the PLAN.md checklist, then stops so you can review it',
+    line: "implements one task of the PLAN.md checklist, runs your project's checks, ticks the task off and stops, so you can review and correct each change before the next task starts",
+    meta: 'implements one task of the PLAN.md checklist, then stops so you can review and correct the change',
     desc: '41913d7e',
   },
   'explain-in-simple-language': {
@@ -73,8 +73,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'c5ee6174',
   },
   'extract-pr-review-rules': {
-    line: "collects the conventions your reviewers enforce from the review comments of a repo's PRs, goes through them with you and saves the ones you keep in your project's docs with /self-improve",
-    meta: 'collects the conventions your reviewers enforce from PR comments and saves the ones you keep',
+    line: "lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and saves the ones you keep in your project's docs with /self-improve",
+    meta: 'collects the conventions your reviewers enforce in PR comments and saves the ones you keep in your docs',
     desc: '87b58149',
   },
   'fetch-pr-review': {
@@ -83,7 +83,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   },
   'fetch-ticket': {
     line: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links',
-    meta: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar',
+    meta: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a local TICKET.md, with its attachments',
     desc: 'db3fb687',
   },
   'fresh-eyes-review': {
@@ -92,8 +92,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '1c3da5a6',
   },
   'generate-lessons': {
-    line: 'teaches you a skill or concept over many sessions, with short HTML lessons in simple language, diagrams and a quiz, and a workspace that keeps your goal and what you learned',
-    meta: 'teaches you a skill or concept over many sessions with short HTML lessons in simple language',
+    line: 'teaches you a new topic over many sessions: short HTML lessons in simple language, with diagrams and quizzes, saved in a workspace that keeps your goal and what you learned',
+    meta: 'teaches you a new topic over many sessions with short HTML lessons in simple language',
     desc: 'd5d04a67',
   },
   'grill-me': {
@@ -103,11 +103,11 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   },
   handover: {
     line: 'packages a finished change as a PR description ready to paste: what it does and why, the decisions worth knowing, where to look',
-    meta: 'packages a finished change as a PR description ready to paste',
+    meta: 'packages a finished change as a PR description ready to paste, so reviewers get the decisions behind the diff',
     desc: 'bbba69ab',
   },
   'harden-artifact': {
-    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide each finding that survives',
+    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide what to do with each finding that holds up',
     meta: 'checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session',
     desc: '5ff96054',
   },
@@ -127,8 +127,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'fb848a99',
   },
   'refine-pr-review': {
-    line: 'goes through a fetched review with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md',
-    meta: 'goes through a fetched review with you, comment by comment, drafting the replies',
+    line: 'triages the feedback on your PR with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md',
+    meta: 'triages the feedback on your PR with you, comment by comment, drafting the replies',
     desc: '10198337',
   },
   'refine-ticket': {
@@ -137,7 +137,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'cbb23048',
   },
   'review-code-assistant': {
-    line: 'prepares your review of a PR or branch: concise comments with file and line, nothing posted',
+    line: 'prepares your review of a PR or branch: evidence-backed comments with file and line, nothing posted',
     desc: '1215fe0d',
   },
   'review-ticket': {
@@ -153,22 +153,22 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '95ed2395',
   },
   'self-improve': {
-    line: "captures a lesson into the skill, doc or check that should have prevented a mistake, so it doesn't happen again",
+    line: 'makes your agents learn from their own mistakes, saving each lesson in the skill, doc or check where it belongs',
     desc: '0b363068',
   },
   'self-review': {
-    line: 'checks your branch before you ask anyone to review it: a sub-agent with a clean context reviews it the way a maintainer would, you go through each finding, and a short SELF-REVIEW.md goes into the PR',
-    meta: 'checks your branch before you ask anyone to review it, with a sub-agent that has a clean context',
+    line: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, you decide what to do with each finding, and a short SELF-REVIEW.md goes into the PR',
+    meta: 'gets your branch merge-ready before you ask for a review, with a sub-agent that has a clean context',
     desc: 'd1a2c1d9',
   },
   'split-plan-tasks': {
-    line: 'breaks the plan into small tasks you can review and commit on their own, in groups that each make one PR, added to the end of PLAN.md as a checklist once you approve',
-    meta: 'breaks the plan into small tasks you can review and commit on their own, grouped into PRs',
+    line: 'breaks a PLAN.md into small tasks you can review and commit on their own, grouped into PRs, and adds them to the plan as a checklist once you approve',
+    meta: 'breaks an implementation plan into small tasks you can review and commit on their own, grouped into PRs',
     desc: '4140455c',
   },
   'use-conversational-language': {
-    line: 'the voice for texts that should read as if a person typed them: PR comments, replies, commit messages, code comments',
-    meta: 'gives your agent the voice for texts that should read as if a person typed them, like PR comments',
+    line: 'gives your agent a human voice for PR comments, chat replies, commit messages and code comments, so they read as if you typed them',
+    meta: 'gives your agent a human voice, so PR comments and commit messages read as if you typed them',
     desc: '52f28dc4',
   },
   'verify-understanding': {
@@ -194,7 +194,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '30093080',
   },
   'plans-directory': {
-    line: "where planning documents go: one folder per task in the project's planning directory, .agents/plans/ by default",
+    line: "every session saves its planning documents to the same place: one folder per task in the project's planning directory, .agents/plans/ by default",
     desc: 'ec14147b',
   },
   'read-other-repos-governing-docs': {
@@ -206,12 +206,12 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'e1968fdc',
   },
   'self-improve-on-correction': {
-    line: 'when you correct the agent on something a doc governs, it offers to capture the lesson with /self-improve',
+    line: 'when you correct the agent on something a skill or governing doc covers, it offers to capture the lesson with /self-improve',
     desc: 'd5f80899',
   },
   'write-realistic-texts': {
-    line: 'texts other people read get the conversational voice, and you see the wording before anything is posted',
-    desc: 'e893393b',
+    line: 'applies use-conversational-language to texts other people read, and shows you the wording before anything is posted',
+    desc: 'a9477105',
   },
   'write-simple-explanations': {
     line: 'applies explain-in-simple-language whenever the agent asks you something, explains, recaps or writes a document a person reads',
@@ -223,7 +223,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
 export const SNIPPET = {
   name: 'use-my-mothertongue',
   path: 'docs/use-my-mothertongue-rule.md',
-  line: 'a copy-paste snippet, not a file: your agent talks to you in your own language, while everything it writes into the project stays in English',
+  line: 'a rule you copy and fill in yourself: your agent talks to you in your own language, while everything it writes into the project stays in English',
 };
 
 export const fingerprint = (description: string) =>

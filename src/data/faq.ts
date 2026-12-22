@@ -11,7 +11,7 @@ export interface FaqEntry {
 export const FAQ: FaqEntry[] = [
   {
     q: 'What is agent-toolkit?',
-    a: 'A set of small skills and opt-in rules for AI coding agents, made by Engineering in the Age of AI. Each skill helps with one task of your daily work, like fetching a ticket, planning a change or reviewing a PR, in any project and tech stack. You use only the parts you need.',
+    a: 'A collection of small skills and opt-in rules for AI coding agents, made by Engineering in the Age of AI. Each skill turns a repetitive daily task, like fetching a ticket, planning a change or reviewing a PR, into something you start with one command, while you keep making the decisions. You use only the parts you need, in any project and tech stack.',
   },
   {
     q: 'Which agents does it work with?',

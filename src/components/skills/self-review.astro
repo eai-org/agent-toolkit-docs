@@ -4,7 +4,7 @@ import FlowStrip from '../FlowStrip.astro';
 const steps = [
   { title: 'Your session', hue: 'orange', text: 'You run /self-review on your branch. Your session sums up the goal of the change in a sentence or two.' },
   { title: 'Reviewer', hue: 'pink', text: 'A sub-agent with a clean context gets the branch and that summary, not the plan. It reports what would block the merge.' },
-  { title: 'Your session', hue: 'orange', text: 'Back in your session, you decide each finding: fix, dismiss or defer. You can discuss it first.' },
+  { title: 'Your session', hue: 'orange', text: 'Back in your session, you decide what to do with each finding: fix, dismiss or defer. You can discuss it first.' },
   { title: 'SELF-REVIEW.md', hue: 'purple', text: 'A short report with every finding and what you decided. You paste it into the PR.' },
 ] as const;
 ---
@@ -21,7 +21,7 @@ const steps = [
 </p>
 <p class="text-muted">
   The result is a short <b class="sk">SELF-REVIEW.md</b> that you paste into the PR, so whoever
-  reviews your PR sees quickly that the work was checked. Nothing is committed or pushed for
+  reviews your PR sees at a glance that the work was checked. Nothing is committed or pushed for
   you, and the PR description itself is a job for <SkillLink name="handover" />. Someone else's
   PR? That is what <SkillLink name="maintainer-review" /> is for.
 </p>

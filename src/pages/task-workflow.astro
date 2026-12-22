@@ -15,26 +15,26 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
 ---
 <Base
   title="Task workflow · agent-toolkit"
-  description="Refine, plan, act, consolidate: take a ticket through requirements and a plan to reviewed code, each step handing a file to the next."
+  description="Refine-Plan-Act-Consolidate (RPAC): skills that take a bug fix or a new feature from ticket to reviewed code, each phase handing a file to the next."
   back
 >
-  <PageHeader title="Task workflow skills" heading="Refine, Plan, Act, Consolidate">
+  <PageHeader title="Task workflow skills" heading="Refine-Plan-Act-Consolidate (RPAC)">
     <p class="text-muted mb-3">
-      The <b>Task workflow</b> skills take you through a development task, from fetching the ticket
-      to handing the finished code over to
-      review.
+      The <b>Task workflow</b> skills take you through a development task, such as a bug fix or a
+      new feature, from fetching the ticket to handing the finished code over to review.
     </p>
     <p class="text-muted">
       They are based on the <a class="more-link" target="_blank" rel="noopener"
         href="https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427">RPAC
-        pattern</a>: Refine, Plan, Act, Consolidate. A misunderstanding shows up in a document
-      you can review, before any code is written. And when an attempt fails, you retry from the
-      last saved file, not from the start of the task.
+        pattern</a>, which saves the thinking separately from the code. If the agent
+      misunderstands the ticket, you catch it in <b class="sk">REQUIREMENTS.md</b>, before any
+      code is written. And if the implementation goes wrong, you throw it away and restart from
+      <b class="sk">PLAN.md</b>, not from scratch.
     </p>
     <RpaFlow />
     <p class="text-muted">
-      Each phase runs in a fresh session and passes a file on to the next one, so the context stays
-      small and focused.
+      Each phase runs in a fresh session and hands a file to the next one, so the context stays
+      sharp.
     </p>
   </PageHeader>
   <PhaseHeading id="ticket" kicker="Ticket" color="muted" heading="Start from the ticket">
@@ -57,7 +57,7 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
   </PhaseHeading>
   <PhaseHeading id="act" kicker="Act" color="orange" heading="Build it">
     <p class="text-muted mt-3">
-      Run the whole plan with a plain prompt, or one task at a time when you split it.
+      Execute the whole plan with a plain prompt, or split it and run one task at a time.
     </p>
   </PhaseHeading>
   <SkillBlock name="Execute the plan" color="text" github={false} level={3}>
@@ -99,15 +99,15 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
   </PhaseHeading>
   <SkillBlock name="plans-directory" color="green" rule level={3}>
     <p class="text-muted">
-      Opt-in rule for where planning documents go: one folder per task in the project's planning
-      directory, with file names that say what each file is. The default is
-      <b class="sk">.agents/plans/</b>. Every planning file that <SkillLink name="fetch-ticket" />,
-      <SkillLink name="refine-ticket" />, <SkillLink name="handover" /> and other skills save, like
-      <b class="sk">1234-users.TICKET.md</b> or <b class="sk">1234-users.HANDOVER.md</b>, goes into
-      <b class="sk">.agents/plans/1234-users/</b>. Most of these skills already work this way. With
-      the rule installed, the agent also applies it to any other planning document
-      it writes, like a design note or an investigation. If your project already has a planning
-      directory of its own, the agent uses that one.
+      Opt-in rule that makes every session save its planning documents to the same place: one
+      folder per task in the project's planning directory, <b class="sk">.agents/plans/</b> by
+      default, with file names that say what each file is. Most skills that save a planning file,
+      such as <SkillLink name="fetch-ticket" />, <SkillLink name="refine-ticket" /> and
+      <SkillLink name="handover" />, already work this way:
+      <b class="sk">1234-users.TICKET.md</b> and <b class="sk">1234-users.HANDOVER.md</b> both go
+      into <b class="sk">.agents/plans/1234-users/</b>. With the rule installed, the agent does the
+      same for any other planning document it writes, like a design note or an investigation. If
+      your project already has a planning directory of its own, the agent uses that one.
       <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install-opinionated-rules.sh</code>
       installs it along with all the other rules, or you can pick only the ones you want.
     </p>

@@ -91,7 +91,7 @@ demos live on the skill pages. Block order:
    code chip → mono line "Other ways to install:" with agentwheel, skills.sh, Claude Code plugin
    and README links → star line (orange ★, link to the repo).
 2. The problem (pink): "Different projects, same repetitive tasks", 3 bullets, quote panel.
-3. What's inside (blue, anchor `#whats-inside`): "Several groups of skills", seven group cards
+3. What's inside (blue, anchor `#whats-inside`): "Skills by group", seven group cards
    in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
 4. Principles (green): six panes in a 2-col grid, three inline Medium links, no footer link.
 5. Philosophy (green): "A toolkit, not a framework", comparison panels, no quote.
@@ -128,8 +128,9 @@ their skills and link each to its page. In the standard shell (copy in `website.
    as anchor id. No icons yet (open item).
 7. Page-level article link where the copy defines one, as a slim closing block.
 8. "Keep going" footer (`KeepGoing.astro`): the next two groups in order, wrapping, as compact
-   2-col cards (kicker + one-line title, long titles swapped for their short stand-in), plus an
-   `All groups →` link to the homepage grid and an `Every skill and rule →` link to `/skills/`.
+   2-col cards (kicker + one-line title, long titles swapped for their `short` stand-in; no group
+   sets one), plus an `All groups →` link to the homepage grid and an `Every skill and rule →`
+   link to `/skills/`.
 
 /task-workflow deviations (RPAC revamp 2026-08-02, phases 2026-10-13, rows 2026-12-21): the
 skill rows sit in the phase sections, not in one list. A five-stage flow strip
@@ -176,7 +177,7 @@ taller 900/210 in the md range, where the wrapped texts need the room (the SVG v
 it swaps for three stacked boxes (the judging text as its own Authoring session box) with
 centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows below lg, on phones and tablets). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as the closing part of its text: no heading, its first paragraph opens with the bold lead-in "More than a code reviewer."
 
-/talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations written to be understood" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply them for you" and a muted line, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
+/talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations that are easy to follow" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply both skills automatically" and a muted line, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
 
 /productivity (2026-12-21): the plain shape, with no lead demo, no rules and no article link.
 

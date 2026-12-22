@@ -9,10 +9,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base
   title="Talking to humans · agent-toolkit"
-  description="Texts that sound like you typed them, and explanations people understand on the first read, even in a second language."
+  description="Make your AI agents write texts that read as if you typed them, and explanations people understand on the first read, even in a second language."
   back
 >
-  <PageHeader title="Talking to humans" heading="Texts that sound like you, explanations you understand">
+  <PageHeader title="Talking to humans" heading="Generate texts that sound natural and are easy to read">
     <p class="text-muted">
       The agent writes two kinds of text for people. Some go out under your name, like a PR comment
       or a commit message, so they should sound like you. The rest is the agent explaining things:
@@ -29,10 +29,10 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="max-w-page mx-auto border-t border-border py-10">
       <h2 class="text-2xl font-bold mb-3">Texts that go out under your name</h2>
       <p class="text-muted">
-        You often ask your agent to draft texts that other people will read: chat replies, PR
-        comments, commit messages. It drafts them quickly but misses the tone. A chat reply doesn't
-        need the polish of a README, yet everything comes out in the same formal prose, and readers
-        spot it as AI straight away.
+        Your agent drafts chat replies, PR comments and commit messages in seconds, and the content
+        is usually right. The voice is what feels off: a chat reply doesn't need the polish of a
+        README, yet everything comes out in the same formal prose, and readers spot it as AI
+        straight away.
       </p>
       <ul class="bullets mt-4">
         <CatalogueRow name="use-conversational-language" page={`${base}/skills/use-conversational-language/`} id="use-conversational-language" />
@@ -41,7 +41,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
   <section class="px-6">
     <div class="max-w-page mx-auto border-t border-border py-10">
-      <h2 class="text-2xl font-bold mb-3">Explanations written to be understood</h2>
+      <h2 class="text-2xl font-bold mb-3">Explanations that are easy to follow</h2>
       <p class="text-muted">
         The agent explains things to someone who did not see the files and tool output it just
         read. It tends to write in its own shorthand, so an answer can be correct and still hard
@@ -62,7 +62,7 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   </section>
   <section class="px-6">
     <div class="max-w-page mx-auto border-t border-border py-10">
-      <h2 class="text-2xl font-bold mb-3">Rules that apply them for you</h2>
+      <h2 class="text-2xl font-bold mb-3">Rules that apply both skills automatically</h2>
       <p class="text-muted">Three opt-in rules, installed separately from the skills.</p>
     </div>
   </section>
@@ -79,8 +79,8 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <SkillBlock name="no-nonsense-comments" color="blue" rule level={3}>
     <p class="text-muted">
       Opt-in rule for code comments: the agent writes one only when a future reader who knows
-      nothing about your session would still need it, for example to understand a non-obvious reason
-      or an easily missed edge case. No
+      nothing about your session would still need it, for example to understand a
+      trade-off the code can't show or an easily missed edge case. No
       notes about the session ("as discussed", "now also handles X") and no lines that restate
       the code. The comments it keeps go through <SkillLink name="use-conversational-language" />,
       so they read like a colleague wrote them.

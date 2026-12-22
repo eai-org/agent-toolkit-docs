@@ -11,22 +11,22 @@ const { skills } = GROUPS.find((g) => g.slug === 'pr-review-assistants')!;
 ---
 <Base
   title="PR review assistants · agent-toolkit"
-  description="Code review is the new bottleneck. These skills help on both sides of it: triage the feedback your PR gets, and prepare your review of someone else's code. The agent suggests, you decide."
+  description="Code review is the new bottleneck. Let AI speed up both sides of it, the feedback you receive and the code you review, while you stay in full control."
   back
 >
-  <PageHeader title="PR review assistants" heading="Help on both sides of the code review">
+  <PageHeader title="PR review assistants" heading="Let AI speed up both sides of your code reviews">
     <p class="text-muted mb-3">
       AI helps developers push code faster, so there is more to review than ever. Code review has
-      become the bottleneck.
+      become the new bottleneck.
     </p>
     <p class="text-muted">
-      These skills help on both sides: when <b>others leave feedback on your PRs</b>
+      These skills assist you on both sides: when <b>others leave feedback on your PRs</b>
       (<SkillLink name="fetch-pr-review" />, <SkillLink name="refine-pr-review" />), and when
       <b>you review someone else's code</b> (<SkillLink name="review-code-assistant" />,
       <SkillLink name="maintainer-review" />). <SkillLink name="extract-pr-review-rules" /> turns
       what your reviewers keep asking for into rules in your project's docs, for your agent to
-      follow. They run locally and work with you: the agent suggests, you decide, and nothing is
-      posted to your teammates without your go-ahead.
+      follow. All five skills run locally and keep you in full control: the agent suggests, you decide, and
+      nothing reaches your teammates without your go-ahead.
     </p>
   </PageHeader>
   <LeadDemo skill="refine-pr-review" />

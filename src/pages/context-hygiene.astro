@@ -11,22 +11,21 @@ const { skills } = GROUPS.find((g) => g.slug === 'context-hygiene')!;
 ---
 <Base
   title="Context hygiene · agent-toolkit"
-  description="Give your project a lean agent setup, see what auto-loads before you even type, and trim it."
+  description="Keep your AI agent's context window sharp: check what auto-loads before you even type, optimize it, and give your project a lean agent setup."
   back
 >
-  <PageHeader title="Context hygiene skills" heading="Your context is often cluttered before you even type">
+  <PageHeader title="Context hygiene skills" heading="Keep your AI agent's context window sharp">
     <p class="text-muted mb-3">
-      AI agents work best when the context window is lean. Reasoning is sharpest in the first
-      part of the window and gets worse well before the window is full, so load only what the
-      session needs.
+      An agent's reasoning is sharpest in the first part of its context window and degrades well
+      before the window is full, so load only what the session needs.
     </p>
     <p class="text-muted">
-      Much of it is already used up at startup: governing docs, skills, MCP servers and auto-memory
-      all load before your first message. Three skills keep that load small, and you can run them
-      from time to time. <SkillLink name="context-checkup" /> measures what loads and suggests
-      trims. <SkillLink name="memory-doctor" /> moves what your agent saved on its own to a place
-      you control, or archives it. <SkillLink name="agentify-project" /> gives your project a lean
-      setup to start from.
+      Much of that first part is already used up at startup: governing docs, skill descriptions,
+      MCP servers and auto-memory all load before your first message. To keep that load small,
+      run these three skills from time to time. <SkillLink name="context-checkup" /> measures what
+      loads and suggests trims. <SkillLink name="memory-doctor" /> moves what your agent saved on
+      its own to a place you control, or archives it. <SkillLink name="agentify-project" /> gives
+      your project a lean setup to start from.
     </p>
   </PageHeader>
   <LeadDemo skill="context-checkup" />

@@ -177,7 +177,7 @@ d('about page', () => {
   test('carries its title and meta description', () => {
     expect(doc()).toContain('<title>About us · agent-toolkit</title>');
     expect(doc()).toContain(
-      '<meta name="description" content="agent-toolkit is made by Engineering in the Age of AI: every skill and rule is used, tested and refined in real-world projects, and released as free software under the MIT license.">',
+      '<meta name="description" content="agent-toolkit is made by Engineering in the Age of AI: free, MIT-licensed skills and rules, each used, tested and refined in real-world projects.">',
     );
   });
 
@@ -504,7 +504,7 @@ d('catalogue page', () => {
     const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
     expect(headings).toEqual(['Skills and rules']);
     expect(doc()).toContain('>Every skill and rule, on one page</h2>');
-    expect(doc()).toContain('Everything the toolkit ships, grouped like the pages of this site.');
+    expect(doc()).toContain('Everything the toolkit ships: the skills group by group, then the opinionated rules.');
     expect(casts(doc())).toEqual([]);
   });
 

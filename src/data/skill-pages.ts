@@ -101,7 +101,7 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
   },
   'context-checkup': {
     demo: { cast: '05-context-checkup', cols: 72, rows: 16, label: 'context-checkup proposing a trim' },
-    links: [{ href: `${MEDIUM}/keep-your-ai-agents-context-window-sharp-7255d83a8949`, label: 'Read more about the context window' }],
+    links: [{ href: `${MEDIUM}/keep-your-ai-agents-context-window-sharp-7255d83a8949`, label: 'Read more about keeping the context window sharp' }],
   },
   'memory-doctor': {
     demo: { cast: '16-memory-doctor', cols: 72, rows: 12, label: 'memory-doctor relocating a block' },

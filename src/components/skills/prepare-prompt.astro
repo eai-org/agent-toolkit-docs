@@ -7,9 +7,9 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <SkillLink name="harden-artifact" /> and other skills on the
   <a class="sk-link" href={`${base}/task-workflow/`}>task workflow</a> page each end with a ready
   command for the next session. For anything else, this skill writes the prompt you paste into a
-  fresh session, when that session should continue the work, check it, or pick up what was left
-  open. It keeps only what the next session can't find on its own, names
-  files instead of pasting their content, and checks every path and command it prints. When the new
+  fresh session to continue the work, check it, or pick up what was left
+  open. It keeps only what the next session can't find on its own, points to
+  files instead of pasting them, and checks every path and command it prints. When the next
   session is meant to check the work, the prompt leaves out this session's own conclusions, so they
   can't influence the check.
 </p>

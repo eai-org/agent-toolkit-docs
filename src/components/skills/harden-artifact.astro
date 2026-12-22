@@ -5,16 +5,17 @@ const steps = [
   { title: 'The document', hue: 'muted', text: 'A REQUIREMENTS.md or a PLAN.md, with its ticket and the code.' },
   { title: 'Fresh reviewer', hue: 'pink', text: 'A sub-agent with a clean context checks the document against the ticket, the code and the related tickets.' },
   { title: 'Your session', hue: 'orange', text: 'It tries to disprove each finding. Only the ones it could not disprove reach you.' },
-  { title: 'You', hue: 'green', text: 'You decide each finding that survives: fix, dismiss or defer.' },
+  { title: 'You', hue: 'green', text: 'You decide what to do with each finding that survives: fix, dismiss or defer.' },
   { title: 'Next phase', hue: 'blue', text: 'The fixed document, and the command that starts the next phase.' },
 ] as const;
 ---
 <p class="text-muted">
-  An optional check between a document and the phase that builds on it. Run it on a
+  An optional check between a document and the phase that builds on it, useful when a task
+  is complex or you want to be extra sure. Run it on a
   <b class="sk">REQUIREMENTS.md</b> or a <b class="sk">PLAN.md</b> in a fresh session, not
   the one that wrote it: a sub-agent with a clean context checks it against the ticket, the
   code and the related tickets, and your session tries to disprove each finding. You decide
-  the ones that survive, one at a time, each with a recommendation: fix, dismiss or defer.
+  what to do with the ones that survive, one at a time, each with a recommendation: fix, dismiss or defer.
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">

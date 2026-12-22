@@ -11,19 +11,19 @@ const { skills } = GROUPS.find((g) => g.slug === 'skills-docs-authoring')!;
 ---
 <Base
   title="Skills & docs authoring · agent-toolkit"
-  description="Write skills and docs your agents actually follow, and turn every correction into a lasting lesson."
+  description="Write compact, effective skills and governing docs, and let your agents learn from their own mistakes, so they get smarter over time."
   back
 >
-  <PageHeader title="Skills & docs authoring" heading="Create and continuously improve the skills and docs your agents rely on">
+  <PageHeader title="Skills & docs authoring" heading="Write compact skills and docs, and let your agents learn from their own mistakes">
     <p class="text-muted">
-      Every skill and doc you add is reloaded into the agent's context over and over, and verbose
-      ones get skimmed or ignored. <SkillLink name="compact-docs-writer" /> and
-      <SkillLink name="compact-skill-creator" /> keep your skills and docs compact and effective,
-      and <SkillLink name="self-improve" /> turns every correction into a lasting lesson.
+      Skills and governing docs like AGENTS.md load into the agent's context again and again, and
+      verbose ones get skimmed or ignored. <SkillLink name="compact-docs-writer" /> and
+      <SkillLink name="compact-skill-creator" /> keep them compact and effective, and
+      <SkillLink name="self-improve" /> turns every correction into a lasting lesson.
     </p>
     <p class="mt-3"><a class="more-link" target="_blank" rel="noopener"
       href="https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd">
-      Read more about this approach &rarr;</a></p>
+      Read more about this approach to agentic skills &rarr;</a></p>
   </PageHeader>
   <LeadDemo skill="self-improve" />
   <section class="px-6">
@@ -38,7 +38,7 @@ const { skills } = GROUPS.find((g) => g.slug === 'skills-docs-authoring')!;
     <div class="max-w-page mx-auto border-t border-border py-10">
       <h2 class="text-2xl font-bold mb-3">Opinionated rules that support this approach</h2>
       <p class="text-muted">
-        Optional, and not installed by default.
+        Four opt-in rules, installed separately from the skills.
       </p>
       <ul class="bullets my-4">
         <li id="compact-governing-docs"><b class="sk">compact-governing-docs</b>
@@ -54,7 +54,7 @@ const { skills } = GROUPS.find((g) => g.slug === 'skills-docs-authoring')!;
           <a class="more-link" target="_blank" rel="noopener"
             href="https://github.com/eai-org/agent-toolkit/blob/main/rules/self-contained-docs.md">Read the rule &rarr;</a></li>
         <li id="self-improve-on-correction"><b class="sk">self-improve-on-correction</b>
-          <span class="text-muted">when you correct the agent on something a doc governs, it offers to capture the lesson with <SkillLink name="self-improve" />.</span>
+          <span class="text-muted">when you correct the agent on something a skill or governing doc covers, it offers to capture the lesson with <SkillLink name="self-improve" />.</span>
           <a class="more-link" target="_blank" rel="noopener"
             href="https://github.com/eai-org/agent-toolkit/blob/main/rules/self-improve-on-correction.md">Read the rule &rarr;</a></li>
       </ul>

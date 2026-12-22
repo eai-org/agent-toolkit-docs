@@ -117,9 +117,9 @@ Pages:
 | `/pr-review-assistants` | Incoming PR, reviewing others' code, deciding the merge: intro, the refine-pr-review demo, rows | fetch-pr-review, refine-pr-review, extract-pr-review-rules (2026-12-21), review-code-assistant, maintainer-review (2026-10-09) | none |
 | `/fresh-eyes-review` | Separate concept: validating your own work with a clean context. Intro with the flow diagram, the fresh-eyes-review demo, rows | fresh-eyes-review, self-review (2026-10-09) | none |
 | `/talking-to-humans` (redirect from `/conversational-language`, 2026-10-09) | Proven crowd favorite: two subsections, each with its intro and its skill row, then the rule blocks under one heading. No demo | use-conversational-language, explain-in-simple-language | write-realistic-texts, no-nonsense-comments, write-simple-explanations |
-| `/context-hygiene` | Keep the context lean: intro, the context-checkup demo, rows | context-checkup, memory-doctor, agentify-project | none |
-| `/skills-docs-authoring` | Teach your agent: intro, the self-improve demo, rows, rule bullets | compact-docs-writer, compact-skill-creator, self-improve | compact-governing-docs, read-other-repos-governing-docs (2026-10-10), self-contained-docs, self-improve-on-correction |
-| `/productivity` (2026-12-21) | Tools for any moment of a session: intro, rows. No demo | grill-me, prepare-prompt, generate-lessons | none |
+| `/context-hygiene` | Keep your context sharp: intro, the context-checkup demo, rows | context-checkup, memory-doctor, agentify-project | none |
+| `/skills-docs-authoring` | Get the best out of your AI agents: intro, the self-improve demo, rows, rule bullets | compact-docs-writer, compact-skill-creator, self-improve | compact-governing-docs, read-other-repos-governing-docs (2026-10-10), self-contained-docs, self-improve-on-correction |
+| `/productivity` (2026-12-21) | Brainstorm, hand off and learn: intro, rows. No demo | grill-me, prepare-prompt, generate-lessons | none |
 | `/skills/<name>/` (2026-12-21) | One page per toolkit skill, generated: category, name, catalogue line, text, demo, links, flow strip (workflow skills), "Needs", "Used by", install command, the category's other skills, "Next step" | the skill itself | none |
 | `/rules` | The full rules list lives at `/skills/#rules`; a `/rules` page with a rule demo stays a possible later page. Opt-in rules, clearly framed as opt-in. Adapted pattern: links go to rule files (rules have no SKILL.md); the demo shows a rule steering behavior, e.g. git-read-only-by-default declining an unrequested push and asking for explicit confirmation | none | none |
 | `/skills/` (catalogue) | Every skill and rule on one page, each skill linking its page. Names, links and placement come from the toolkit files and the `GROUPS` arrays at every build; lines are hand-written in `src/data/catalogue.ts`, with the sanitized frontmatter description as fallback | none | none |
@@ -304,14 +304,14 @@ text adds to the line above it.
   as a link to its page with its catalogue line (plus its `code`), with a nested link to its
   `SKILL.md` and the toolkit description; each rule with its description; the install commands;
   the FAQ questions and answers; the site's pages, FAQ included.
-- Fixed sentence (2026-12-21): every page's footer says "agent-toolkit is a free, open source set
-  of skills and rules for AI coding agents such as Claude Code, OpenCode, GitHub Copilot, Codex
-  and Kimi, made by Engineering in the Age of AI." The agent names come from the "Agent-agnostic"
-  line of the toolkit's `docs/core-philosophy.md`, always as examples, never the full list. That
-  list appears only there, in the homepage's meta description and in the FAQ answer about agents;
-  naming one agent as a product (the Claude Code plugin in the install text) is fine anywhere but
-  a page title or a category or skill page description. No check keeps them in step with the
-  toolkit: reread that line when editing the sentence.
+- Fixed sentence (2026-12-21): every page's footer says "agent-toolkit is a free, open-source
+  collection of skills and rules for AI coding agents such as Claude Code, OpenCode, GitHub Copilot,
+  Codex and Kimi, made by Engineering in the Age of AI." The agent names come from the
+  "Agent-agnostic" line of the toolkit's `docs/core-philosophy.md`, always as examples, never the
+  full list. That list appears only there, in the homepage's meta description and in the FAQ answer
+  about agents; naming one agent as a product (the Claude Code plugin in the install text) is fine
+  anywhere but a page title or a category or skill page description. No check keeps them in step
+  with the toolkit: reread that line when editing the sentence.
 - Skill page meta description (2026-12-21): "<name> is an agent-toolkit skill that <meta or
   line>.", at most 160 characters, with a `meta` in `CATALOGUE_LINES` wherever the catalogue line
   does not complete that sentence or makes it too long. A skill with no entry gets "<name> is an

@@ -2,12 +2,14 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  It compares the ticket with the codebase and tells you whether the ticket is ready to start. It
-  also lists the questions worth putting to whoever owns the requirements. Before a question
+  Run it before a refinement meeting with your team, or just before you start on a ticket. It
+  compares the ticket with the codebase and tells you whether the ticket is ready to be picked up.
+  It also lists the questions worth putting to whoever owns the requirements. Before a question
   makes the list, the skill looks for its answer in the code, the tracker, the designs and the docs,
   and drops the question when it finds one. If a gap is for another team or
-  another repo to fix, you get a message ready to send to its owner. The verdict and the
-  briefing go into a <b class="sk">TICKET-REVIEW.md</b> next to the ticket.
+  another repo to fix, you get a message ready to send to its owner. It all goes into a
+  <b class="sk">TICKET-REVIEW.md</b> next to the ticket, along with a walkthrough of the feature in
+  the voice of a senior developer briefing a colleague.
   <SkillLink name="refine-ticket" /> picks that file up later and starts from whether those
   questions got an answer.
 </p>
