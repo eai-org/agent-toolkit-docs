@@ -86,7 +86,8 @@ The homepage is a compact overview (slimmed in the 2026-08-02 merge); the skill 
 demos live on the skill pages. Block order:
 
 1. Hero, centered: two-exchange voice TUI demo → h1 mono `agent-toolkit` + blinking cursor →
-   tagline → chips → one-line install terminal with copy button → muted sans
+   tagline → chips → one-line install terminal with copy button, as wide as the command (capped at the
+   section width, then it scrolls sideways) → muted sans
    line disclosing the daily Claude Code update hook, with the `./install.sh --no-auto-update`
    code chip → mono line "Other ways to install:" with agentwheel, skills.sh, Claude Code plugin
    and README links → star line (orange ★, link to the repo).
@@ -204,7 +205,7 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
    block on its category page, or its file on GitHub when no category lists it.
 8. `Install the whole toolkit (recommended)` (h2): the hero's install box look without its
    comment line (the command in green inside `<code>`, scrolling sideways when long, the copy
-   button `CopyButton.astro` beside it), left-aligned, holding the hero's command
+   button `CopyButton.astro` beside it), left-aligned, full content column width, holding the hero's command
    (`INSTALL_COMMAND` in `src/data/site.ts`), then an `Other ways to install →` more-link to the
    homepage `#install`. Then `Install only this skill` (h2), its own section, the same box with
    the skill's `npx skills add` command.
