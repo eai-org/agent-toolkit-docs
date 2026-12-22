@@ -2,15 +2,14 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Your project may have no agent setup yet, or one that is halfway there. This skill audits the
-  current setup, then moves it step by step to one shared, lean structure: a short AGENTS.md
-  linking to detail docs that load only when needed, a CLAUDE.md pointer only where Claude Code
-  still needs one, skills every agent can find, and the right gitignore entries. Run
-  <b class="sk">/agentify-project audit</b> any time to see where the setup has moved away from
-  that structure. Each step waits for your approval, and it never commits.
+  It works whether your project has no agent setup yet or a half-finished one. The skill audits what
+  you have, then moves it step by step to one setup that every teammate's agent can share. The short
+  AGENTS.md links to detail docs that load only when needed, and a CLAUDE.md pointer is added only
+  where Claude Code still needs one. Each step waits for your approval, and the skill never commits. Run
+  <b class="sk">/agentify-project audit</b> at any time to check what no longer matches that setup.
 </p>
 <p class="text-muted">
-  When it's done, it suggests <SkillLink name="memory-doctor" /> to move what your agent saved on
-  its own into the new docs, and <SkillLink name="context-checkup" /> to measure what now loads
+  When it's done, it suggests <SkillLink name="memory-doctor" /> to move what your agent saved in
+  its memory into the new docs, and <SkillLink name="context-checkup" /> to measure what now loads
   at startup.
 </p>

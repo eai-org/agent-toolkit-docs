@@ -3,23 +3,19 @@ import SkillLink from '../SkillLink.astro';
 import FlowStrip from '../FlowStrip.astro';
 const steps = [
   { title: 'Writing session', hue: 'orange', text: 'The session that wrote the document. It still knows everything the document was written from.' },
-  { title: 'Fresh reader', hue: 'pink', text: 'A sub-agent plans the work from the document. It cannot open the ticket or the notes behind it, unless the document links to them.' },
+  { title: 'Fresh reader', hue: 'pink', text: 'A sub-agent plans the work from the document and your project. It cannot open the ticket or the notes behind it, unless the document links to them.' },
   { title: 'Its report', hue: 'muted', text: 'What it had to ask, what it had to guess, and where the document contradicts itself.' },
   { title: 'Writing session', hue: 'orange', text: 'It fills in only what the next session needs, and asks you what it does not know.' },
 ] as const;
 ---
 <p class="text-muted">
-  Wrote a <b class="sk">REQUIREMENTS.md</b>, a <b class="sk">PLAN.md</b>, a brief or a saved
-  prompt for a fresh session? Before you close the session that wrote it, run
-  <SkillLink name="ensure-self-contained-doc" /> on it. A sub-agent with a clean context plans
-  the work from the document and your project, as the next session would. The sub-agent can't open
-  the ticket or notes the document was written from, unless the document links to them, and it
-  reports what it had to ask or guess. Your session still knows the answers, so it fills in
-  only what the next session needs and asks you what it does not know, one question at a time.
+  Run <SkillLink name="ensure-self-contained-doc" /> on a <b class="sk">REQUIREMENTS.md</b>, a
+  <b class="sk">PLAN.md</b>, a brief or a saved prompt before you close the session that wrote it:
+  that session still knows what the document leaves out, and the next one won't.
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  It never checks whether the document's claims are true. That takes a session that didn't write it,
-  and <SkillLink name="harden-artifact" /> does it for a <b class="sk">REQUIREMENTS.md</b> or
-  <b class="sk">PLAN.md</b>.
+  The skill never checks whether the document's claims are true. For a
+  <b class="sk">REQUIREMENTS.md</b> or <b class="sk">PLAN.md</b>, that is the job of
+  <SkillLink name="harden-artifact" />, which you run in a session that didn't write the document.
 </p>

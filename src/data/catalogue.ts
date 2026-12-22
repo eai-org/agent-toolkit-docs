@@ -21,13 +21,13 @@ export interface CatalogueLine {
 /** skills first, then rules */
 export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'agentify-project': {
-    line: 'gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and the right gitignore entries, and you can run it again as an audit',
-    meta: 'gives a project a lean, agent-neutral setup and doubles as an audit when you run it again',
+    line: 'gets your project ready for AI agents, whichever ones your team uses: a short AGENTS.md index, shared skills and the right gitignore entries, in a lean setup you can audit at any time',
+    meta: 'gets your project ready for AI agents, with one lean setup the whole team can share',
     desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'adds a screenshot or file to a fetched ticket, for example an attachment /fetch-ticket could not download: saved next to the ticket file and referenced from it',
-    meta: 'saves a screenshot or file you paste next to the ticket file and references it there',
+    line: 'saves a screenshot or file next to a fetched TICKET.md and references it there, or fills in an attachment /fetch-ticket could not download',
+    meta: 'saves a screenshot or file next to a fetched TICKET.md and references it there',
     desc: '1dadadb0',
   },
   'check-ticket-implementation': {
@@ -44,7 +44,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'af377441',
   },
   'context-checkup': {
-    line: 'audits what auto-loads into your context window before you even type and suggests reversible trims',
+    line: 'audits what auto-loads into your context window before you even type, and suggests reversible trims',
     desc: '02d5d186',
   },
   'create-implementation-plan': {
@@ -58,7 +58,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'bac11ee0',
   },
   'ensure-self-contained-doc': {
-    line: 'makes sure a document you wrote for a fresh session stands on its own: a sub-agent with a clean context plans the work from it, and the session that wrote it fills the gaps it reports',
+    line: 'makes sure a document written for a fresh session stands on its own: a sub-agent with a clean context plans the work from it and reports what is missing, and the session that wrote it fills the gaps',
     meta: 'makes sure a document you wrote for a fresh session stands on its own',
     desc: '75378cf1',
   },
@@ -68,27 +68,27 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '41913d7e',
   },
   'explain-in-simple-language': {
-    line: 'rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read',
-    meta: 'rewords answers, recaps and documents so they are understood on the first read',
+    line: 'makes your agent explain things in plain words, so its answers, questions and documents are clear on the first read',
+    meta: 'makes your agent explain things in plain words, so you understand them on the first read',
     desc: 'c5ee6174',
   },
   'extract-pr-review-rules': {
-    line: "lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and saves the ones you keep in your project's docs with /self-improve",
-    meta: 'collects the conventions your reviewers enforce in PR comments and saves the ones you keep in your docs',
+    line: "lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and uses /self-improve to add the ones you approve to your project's docs",
+    meta: 'collects the conventions reviewers enforce in PR comments and adds the ones you approve to your docs',
     desc: '87b58149',
   },
   'fetch-pr-review': {
-    line: 'collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on',
+    line: 'collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to triage with /refine-pr-review',
     desc: '6bfa501d',
   },
   'fetch-ticket': {
-    line: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links',
+    line: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of linked tickets',
     meta: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a local TICKET.md, with its attachments',
     desc: 'db3fb687',
   },
   'fresh-eyes-review': {
-    line: 'a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses',
-    meta: 'has a sub-agent with a clean context review a changeset and report back what the session that wrote it misses',
+    line: 'a sub-agent with a clean context reviews a change and catches what the session that wrote it misses',
+    meta: 'has a sub-agent with a clean context review a change and catch what the session that wrote it misses',
     desc: '1c3da5a6',
   },
   'generate-lessons': {
@@ -113,7 +113,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   },
   'maintainer-review': {
     line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead",
-    meta: "reviews someone else's PR as the maintainer deciding whether it merges",
+    meta: "reviews someone else's PR as the maintainer deciding whether it merges, posting nothing without your go-ahead",
     desc: 'b104e8fb',
   },
   'memory-doctor': {
@@ -122,8 +122,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '6cc72b97',
   },
   'prepare-prompt': {
-    line: "writes the prompt that hands this session's work to a fresh session, with only what that session can't find on its own",
-    meta: "writes the prompt that hands this session's work to a fresh session",
+    line: "writes the prompt you paste into a fresh session to hand your work over, with only what that session can't find on its own",
+    meta: 'writes the prompt you paste into a fresh session to hand your work over',
     desc: 'fb848a99',
   },
   'refine-pr-review': {
@@ -141,8 +141,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '1215fe0d',
   },
   'review-ticket': {
-    line: 'triages a ticket or a ticket set before anyone picks it up: a verdict, a feature walkthrough and the questions worth raising, saved in a TICKET-REVIEW.md',
-    meta: 'triages a ticket or a ticket set before anyone picks it up and saves the questions worth raising',
+    line: 'tells you whether a ticket or a set of related tickets is ready to be picked up, and saves a feature walkthrough and the questions worth raising in a TICKET-REVIEW.md',
+    meta: 'tells you whether a ticket is ready to be picked up and lists the questions worth raising',
     desc: '8e0615be',
   },
   'run-nx-checks': {
@@ -157,8 +157,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '0b363068',
   },
   'self-review': {
-    line: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, you decide what to do with each finding, and a short SELF-REVIEW.md goes into the PR',
-    meta: 'gets your branch merge-ready before you ask for a review, with a sub-agent that has a clean context',
+    line: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, then you decide what to do with each finding and get a short SELF-REVIEW.md to paste into the PR',
+    meta: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it first',
     desc: 'd1a2c1d9',
   },
   'split-plan-tasks': {
@@ -172,8 +172,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '52f28dc4',
   },
   'verify-understanding': {
-    line: 'a teach-back chat over a TICKET-REVIEW.md: you explain the feature in your own words, the agent probes and corrects',
-    meta: 'runs a teach-back chat over a TICKET-REVIEW.md: you explain the feature, the agent probes and corrects',
+    line: 'checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you from the TICKET-REVIEW.md',
+    meta: 'has you explain a feature in your own words and corrects you before you build it',
     desc: '8870a683',
   },
 
@@ -182,7 +182,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '37e708a6',
   },
   'git-read-only-by-default': {
-    line: 'no commits, pushes or resets unless you asked for them',
+    line: 'no commits, pushes or resets unless you explicitly ask for them',
     desc: 'bf7cffec',
   },
   'no-ai-attribution': {
@@ -190,7 +190,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'b08a98a7',
   },
   'no-nonsense-comments': {
-    line: 'only comments a future reader with zero context still needs',
+    line: 'only the code comments a future reader needs, none that restate the code or mention your session',
     desc: '30093080',
   },
   'plans-directory': {
@@ -202,7 +202,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '30bb8c0f',
   },
   'self-contained-docs': {
-    line: 'planning docs, and prompts that hand work to a fresh session, carry everything that session needs and nothing more',
+    line: 'planning docs and prompts written for a fresh session carry everything that session needs and nothing more',
     desc: 'e1968fdc',
   },
   'self-improve-on-correction': {
@@ -210,11 +210,11 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'd5f80899',
   },
   'write-realistic-texts': {
-    line: 'applies use-conversational-language to texts other people read, and shows you the wording before anything is posted',
+    line: 'applies /use-conversational-language to texts that should read as if you typed them, like PR comments and commit messages, and shows you the wording before anything is posted',
     desc: 'a9477105',
   },
   'write-simple-explanations': {
-    line: 'applies explain-in-simple-language whenever the agent asks you something, explains, recaps or writes a document a person reads',
+    line: 'applies /explain-in-simple-language whenever the agent asks you a question, explains something, gives you a recap or writes a document people read, like a ticket review or test steps',
     desc: '608adadc',
   },
 };

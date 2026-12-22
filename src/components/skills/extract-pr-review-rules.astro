@@ -3,15 +3,15 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   Your reviewers keep asking for the same things in their PR comments. Give this skill a repo
-  URL and it downloads every inline review comment of the repo's PRs. One sub-agent per
+  URL and it downloads every inline review comment from the repo's PRs. One sub-agent per
   reviewer reads that reviewer's comments and keeps only the conventions that apply beyond the
   line they were written on, like "never leave a TODO without a ticket".
 </p>
 <p class="text-muted">
   You get all the rules in one list: strike the ones you don't want and reword the others as you
-  like. Rules your docs already state come struck out.
-  <SkillLink name="self-improve" /> then writes the ones you keep into your project's docs, each
-  in the doc of its topic. Run it again later and it picks up from a checkpoint, so it only
-  reads the newer comments. On the platform that hosts the repo it only reads: it never
-  comments, replies or resolves anything there.
+  like. Rules your docs already state are struck out for you. <SkillLink name="self-improve" />
+  then suggests a place for each rule you keep, usually the project doc on its topic, and shows you
+  each change as a diff to approve. Run the skill again later and it picks up where it left off,
+  reading only the newer comments. It never posts a comment or resolves a thread on the platform
+  that hosts the repo.
 </p>

@@ -9,19 +9,19 @@ const steps = [
 ] as const;
 ---
 <p class="text-muted">
-  The sub-agent asks one question: would anything here block the merge? It also checks the
+  The sub-agent looks for anything that would block the merge. It also checks the
   changes against your project's own docs (contributing guide, code style) and looks for
   leftovers like debug prints and stray TODOs.
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  Then you go through the findings one at a time, each with a recommended answer: fix it,
-  dismiss it with a reason a maintainer can follow, defer it to a follow-up, or just discuss it.
-  A fix gets a new round that checks the fix and what it touches, not the whole branch again.
+  You go through the findings one at a time, each with a recommended answer. A finding you dismiss
+  needs a reason a maintainer can follow. The agent applies the fixes you choose, and a new round then
+  checks those fixes and what they touch, not the whole branch again.
 </p>
 <p class="text-muted">
-  The result is a short <b class="sk">SELF-REVIEW.md</b> that you paste into the PR, so whoever
-  reviews your PR sees at a glance that the work was checked. Nothing is committed or pushed for
+  The report shows your reviewers at a glance how many findings came up and what you did with them.
+  Nothing is committed or pushed for
   you, and the PR description itself is a job for <SkillLink name="handover" />. Someone else's
   PR? That is what <SkillLink name="maintainer-review" /> is for.
 </p>

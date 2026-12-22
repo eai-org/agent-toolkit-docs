@@ -11,5 +11,5 @@ events:
   - spinner: Looking for trusted sources…
   - output: 'Saved MISSION.md and RESOURCES.md, led by the Postgres docs on EXPLAIN'
   - spinner: Writing the first lesson, with a diagram and a quiz…
-  - output: 'To open it: open lessons/0001-read-a-query-plan.html'
-  - output: "3 lessons planned. The start page's short path takes 6 minutes"
+  - output: 'Lesson 1 is ready: open lessons/0001-read-a-query-plan.html'
+  - output: '3 lessons planned. The overview page and the summary of lesson 1 take 6 minutes'

@@ -10,25 +10,25 @@ const steps = [
 ] as const;
 ---
 <p class="text-muted">
-  An optional check between a document and the phase that builds on it, useful when a task
-  is complex or you want to be extra sure. Run it on a
-  <b class="sk">REQUIREMENTS.md</b> or a <b class="sk">PLAN.md</b> in a fresh session, not
-  the one that wrote it: a sub-agent with a clean context checks it against the ticket, the
-  code and the related tickets, and your session tries to disprove each finding. You decide
-  what to do with the ones that survive, one at a time, each with a recommendation: fix, dismiss or defer.
+  Run this optional check on a <b class="sk">REQUIREMENTS.md</b> or a <b class="sk">PLAN.md</b>
+  before the next phase builds on it, when a task is complex or you want to be extra sure. Start it in
+  a fresh session, not in the one that wrote the document. A sub-agent looks for mistakes, and the
+  fresh session tries to disprove each finding, so you decide only on the ones that hold up, one at a
+  time, each with a recommendation.
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  When the document is ready, you get the commands for the next phase. After requirements:
-  <SkillLink name="create-implementation-plan" /> or
-  <SkillLink name="create-manual-test-instructions" />. After a plan:
-  <SkillLink name="split-plan-tasks" />, or <SkillLink name="execute-plan-tasks" /> when the plan
-  is already split into tasks. <SkillLink name="refine-ticket" />,
-  <SkillLink name="create-implementation-plan" /> and <SkillLink name="refine-pr-review" /> all
-  offer it when they finish.
+  When the document is ready, you get the commands for the next phase. For a
+  <b class="sk">REQUIREMENTS.md</b>: <SkillLink name="create-implementation-plan" /> and
+  <SkillLink name="create-manual-test-instructions" />. For a <b class="sk">PLAN.md</b>:
+  <SkillLink name="split-plan-tasks" />, or a prompt that executes the whole plan. If the plan is
+  already split into tasks and no fix changed it, you get <SkillLink name="execute-plan-tasks" />.
+  <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" /> and
+  <SkillLink name="refine-pr-review" /> all offer this check when they finish.
 </p>
 <p class="text-muted">
-  It checks that what the document says is true. Whether a fresh session can work from the
-  document without asking is a different check, done by
-  <SkillLink name="ensure-self-contained-doc" />.
+  If the session that wrote the document is still open, run
+  <SkillLink name="ensure-self-contained-doc" /> there first. It fills in what the next session
+  needs and asks you what it does not know, but it doesn't check whether the document's claims are
+  true.
 </p>

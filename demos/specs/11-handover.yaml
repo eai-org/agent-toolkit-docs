@@ -6,10 +6,10 @@ events:
     skill: /handover
   - spinner: Reading the task's planning files, the related ticket and the diff…
   - output: Found the ticket, requirements and plan for 1234-users
-  - output: "One thing the plan doesn't cover: the retry in exporter.ts:88"
+  - output: "The plan doesn't cover the retry in exporter.ts:88. Why is it there?"
   - options:
-      - text: Ask me why it's there
+      - text: I'll explain it
         recommended: true
-      - text: Flag it as unexplained
+      - text: I don't know, flag it for the reviewer
   - input: '2'
   - output: Saved 1234-users.HANDOVER.md, ready to paste as your PR description

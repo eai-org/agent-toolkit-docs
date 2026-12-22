@@ -53,10 +53,10 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '12-manual-test', cols: 72, rows: 8, label: 'create-manual-test-instructions saving a manual test file' },
   },
   'review-ticket': {
-    demo: { cast: '13-review-ticket', cols: 72, rows: 11, label: 'review-ticket delivering its triage verdict' },
+    demo: { cast: '13-review-ticket', cols: 72, rows: 11, label: 'review-ticket finding two questions to resolve before the ticket can start' },
   },
   'verify-understanding': {
-    demo: { cast: '21-verify-understanding', cols: 72, rows: 19, label: 'verify-understanding correcting a teach-back from the ticket review' },
+    demo: { cast: '21-verify-understanding', cols: 72, rows: 19, label: 'verify-understanding using the ticket review to correct your explanation of the feature' },
   },
   'check-ticket-implementation': {
     demo: { cast: '18-check-ticket', cols: 72, rows: 10, label: 'check-ticket-implementation reporting the tally and the requirements that need attention' },
@@ -82,7 +82,7 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '28-fetch-pr-review', cols: 72, rows: 14, label: 'fetch-pr-review confirming the planning folder, then saving the review' },
   },
   'refine-pr-review': {
-    demo: { cast: '03-pr-review', cols: 72, rows: 32, label: 'fetch-pr-review and refine-pr-review triaging the feedback into drafted replies and requirements' },
+    demo: { cast: '03-pr-review', cols: 72, rows: 32, label: 'fetch-pr-review saving the feedback, then refine-pr-review turning it into drafted replies and requirements' },
   },
   'review-code-assistant': {
     demo: { cast: '17-review-code-assistant', cols: 72, rows: 14, label: 'review-code-assistant suggesting a grounded finding with a comment ready to paste' },
@@ -97,31 +97,31 @@ export const SKILL_PAGES: Record<string, SkillPage> = {
     demo: { cast: '04-fresh-eyes', cols: 72, rows: 26, label: 'fresh-eyes-review reviewing a named branch in a clean context and judging the findings' },
   },
   'self-review': {
-    demo: { cast: '25-self-review', cols: 72, rows: 29, label: 'self-review walking two findings on a branch, then saving the report for the PR' },
+    demo: { cast: '25-self-review', cols: 72, rows: 29, label: 'self-review walking through two findings on a branch, then saving the report for the PR' },
   },
   'context-checkup': {
     demo: { cast: '05-context-checkup', cols: 72, rows: 16, label: 'context-checkup proposing a trim' },
     links: [{ href: `${MEDIUM}/keep-your-ai-agents-context-window-sharp-7255d83a8949`, label: 'Read more about keeping the context window sharp' }],
   },
   'memory-doctor': {
-    demo: { cast: '16-memory-doctor', cols: 72, rows: 12, label: 'memory-doctor relocating a block' },
+    demo: { cast: '16-memory-doctor', cols: 72, rows: 12, label: 'memory-doctor recommending where to move a memory entry' },
     links: [{ href: `${MEDIUM}/keep-your-ai-agents-memory-clean-and-organized-with-memory-doctor-a79f7174f257`, label: 'Read more about memory-doctor' }],
   },
   'agentify-project': {
     demo: { cast: '19-agentify-project', cols: 72, rows: 29, label: 'agentify-project auditing the setup and applying each step on approval' },
   },
   'compact-docs-writer': {
-    demo: { cast: '14-compact-doc', cols: 72, rows: 10, label: 'compact-docs-writer replacing a verbose line and reporting the word delta' },
+    demo: { cast: '14-compact-doc', cols: 72, rows: 10, label: 'compact-docs-writer suggesting a shorter line and showing the word count before and after' },
   },
   'compact-skill-creator': {
-    demo: { cast: '15-create-skill', cols: 72, rows: 11, label: 'compact-skill-creator asking the trigger type, then drafting the skill' },
+    demo: { cast: '15-create-skill', cols: 72, rows: 11, label: 'compact-skill-creator asking how the skill should be triggered, then drafting it' },
   },
   'self-improve': {
     demo: { cast: '06-self-improve', cols: 72, rows: 14, label: 'self-improve capturing a lesson as a doc diff' },
   },
   'use-conversational-language': {
     demo: { cast: '07-explain-refactor', cols: 72, rows: 16, label: 'use-conversational-language rewriting a refactor explanation' },
-    links: [{ href: `${MEDIUM}/how-to-use-ai-to-generate-texts-that-sound-like-a-human-would-actually-write-them-c7eef78e0b42`, label: 'Read more about the conversational voice' }],
+    links: [{ href: `${MEDIUM}/how-to-use-ai-to-generate-texts-that-sound-like-a-human-would-actually-write-them-c7eef78e0b42`, label: 'Read more about giving your agent a human voice' }],
   },
   'explain-in-simple-language': {
     demo: { cast: '26-explain-simple', cols: 72, rows: 14, label: 'explain-in-simple-language rewording an unclear answer' },

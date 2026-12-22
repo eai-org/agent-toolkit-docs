@@ -1,9 +1,16 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
 <p class="text-muted">
   A quick pass, locally in your terminal: you review, the agent assists. Give it a PR link or
-  a branch. It reads the same diff the platform shows, the PR intent and the project's
-  convention docs. Then it suggests comments in a human voice, in the same order as the diff,
-  so you can scroll the PR and the terminal side by side. It suggests a comment only when it
+  a branch. It reads the project's convention docs and the same diff the platform shows. If you give
+  it a PR link, it also reads the PR's description and linked issues. Then it suggests comments in a human voice,
+  in the same order as the diff, so you can scroll the PR and the terminal side by side. It suggests a comment only when it
   can point to concrete evidence: an actual failure, a convention it can cite, or a
   simplification it can prove. Zero comments is a valid outcome. <b>You</b> decide what to
   post.
+</p>
+<p class="text-muted">
+  Is the merge your call? <SkillLink name="maintainer-review" /> also checks every comment on the PR
+  and ends with a verdict.
 </p>

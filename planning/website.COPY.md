@@ -54,10 +54,10 @@ Demo window (traffic-light dots, two exchanges):
   `git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh`
   (The sticky nav's install button anchors here from every page; the standalone "Get it" section
   was dropped.)
-- Below it (muted sans 13px, max 600px, added 2026-10-10): On Claude Code it also adds a hook that
-  pulls the repo and reruns your install once a day, so your skills and rules stay up to date.
-  Turn it off with `./install.sh --no-auto-update`. (The command is an inline code chip, the final
-  period outside it.)
+- Below it (muted sans 13px, max 600px, added 2026-10-10): On Claude Code, the installer also adds a
+  hook that pulls the repo and reruns your install once a day, so your skills and rules stay up to
+  date. Turn it off with `./install.sh --no-auto-update`. (The command is an inline code chip, the
+  final period outside it.)
 - Below that, one mono line (added 2026-10-10, replaces the single 2026-07-27 link, Francesco's
   2026-10-10 decision): `Other ways to install:` muted, then four blue links, same tab:
   [agentwheel](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md) ·
@@ -80,7 +80,7 @@ Demo window (traffic-light dots, two exchanges):
 ## 2b. What's inside (blue)
 
 - Kicker: What's inside
-- Heading: Skills by group
+- Heading: Skills for everyday software engineering
 - Seven cards in a 2-col grid, one per group page; each card: kicker in the group hue, bold title,
   muted line, count bottom-left, blue `Open →`. The same cards, compact (kicker + title only),
   reappear two at a time in the "Keep going" footer of every group page (§14); there a title too
@@ -88,12 +88,12 @@ Demo window (traffic-light dots, two exchanges):
 
 | page | kicker (hue) | title | line |
 |---|---|---|---|
-| `/task-workflow` | Task workflow (green) | Refine-Plan-Act-Consolidate (RPAC) | Work on a ticket in four phases, whether it's a bug fix or a new feature. You review the requirements and the plan before any code is written. |
-| `/pr-review-assistants` | PR reviews (orange) | Let AI assist with your code reviews | Reviewing code has become the new bottleneck. Triage the feedback you receive and prepare the reviews you give, while you stay in full control. |
+| `/task-workflow` | Task workflow (green) | Refine-Plan-Act-Consolidate (RPAC) | Take a bug fix or a new feature from ticket to reviewed code in four phases, and catch misunderstandings before any code is written. |
+| `/pr-review-assistants` | PR reviews (orange) | Let AI speed up both sides of your code reviews | Code review is the new bottleneck. Your agent helps you triage the feedback you receive and prepare the reviews you give, while you stay in full control. |
 | `/fresh-eyes-review` | Fresh eyes review (pink) | Make self-reviews more effective | An agent finds little wrong with its own work. A sub-agent with a clean context sees the change, never the reasoning behind it, and finds much more. |
 | `/context-hygiene` | Context & memory (blue) | Keep your context sharp | Check what auto-loads into every session before you even type, and optimize it. Clean up your agent's memory and give your project a lean setup. |
 | `/skills-docs-authoring` | Skill & doc authoring (purple) | Get the best out of your AI agents | Write compact, effective skills and governing docs, and let your agents learn from their own mistakes, so they get smarter over time. |
-| `/talking-to-humans` | Talking to humans (blue) | Generate natural, easy-to-read text | Your agent drafts PR comments and commit messages as if you typed them, and gives explanations you understand on the first read. |
+| `/talking-to-humans` | Talking to humans (blue) | Make your agent write like a human | Your agent drafts PR comments and commit messages that read as if you typed them, and gives explanations you understand on the first read. |
 | `/productivity` | Productivity (orange) | Use your agent for more than code | Stress-test a plan or an idea question by question, brief the next session with a single prompt, and study a new topic in short lessons. |
 
 Under the grid (muted): Looking for one skill by name? [Every skill and rule →](`/skills/`)
@@ -108,15 +108,15 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
   `target="_blank"`:
   1. **Keep the context window sharp** Single-purpose skills: each loads only what its task needs.
      [why →](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-context-window-sharp-7255d83a8949)
-  2. **Offload to files, pick up fresh** Long sessions degrade, so every phase ends in a document:
-     a fresh session picks up where the last one stopped, or checks the work.
-     [how →](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427)
-  3. **Human in the loop** The agent recommends, you decide, and it explains things so you
-     understand them on the first read. Nothing runs behind your back.
+  2. **Offload to files, pick up fresh** Agents lose focus in long sessions, so each phase of a task
+     saves its result to a file that a fresh session can pick up or check. [how
+     →](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427)
+  3. **Human in the loop** The agent recommends, you decide. It explains each choice in plain words
+     and waits for your go-ahead.
   4. **Never guess** The agent reads the existing code first and asks you when in doubt.
-  5. **Agents learn from their own mistakes** Every correction, and every review finding you accept,
-     becomes a durable lesson.
-     [more →](https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd)
+  5. **Agents learn from their own mistakes** With your approval, corrections and accepted review
+     findings become lasting lessons in your skills and docs. [more
+     →](https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd)
   6. **Versatile by design** Any project, any stack, team or solo.
 - No footer link (no /core-concepts page; the Medium links cover further reading).
 
@@ -125,25 +125,26 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
 - Kicker: Philosophy
 - Heading: A toolkit, not a framework
 - Intro (muted): There are great frameworks that activate on their own, whatever you are doing.
-agent-toolkit deliberately works the other way:
+  agent-toolkit deliberately takes the opposite approach:
 - Two comparison panels (stack on mobile):
   - `auto-activating frameworks` (muted title): a whole methodology / the agent drives / fuller
-    context, less to remember
+    context, fewer commands to remember
   - `agent-toolkit` (green title): use only the parts you need / you drive, the agent assists /
-    lean context, predictable behavior
+    sharp context, predictable behavior
 - No trade-off quote.
 
 ## 5. Task workflow (green)
 
 - Heading: Refine-Plan-Act-Consolidate (RPAC)
 - Intro (muted, two paragraphs, bold as marked, file names mono; "RPAC pattern" is an inline link):
-  1. The **Task workflow** skills take you through a development task, such as a bug fix or a new
-     feature, from fetching the ticket to handing the finished code over to review.
+  1. These skills take you through a bug fix or a new feature, from fetching the ticket to handing
+     the finished code over for review.
   2. They are based on the [RPAC
      pattern](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427),
-     which saves the thinking separately from the code. If the agent misunderstands the ticket,
-     you catch it in **REQUIREMENTS.md**, before any code is written. And if the implementation
-     goes wrong, you throw it away and restart from **PLAN.md**, not from scratch.
+     which keeps the requirements and the plan in files, separate from the code. If the agent
+     misunderstands the ticket, you catch it in **REQUIREMENTS.md**, before any code is written. And
+     if the implementation goes wrong, you throw it away and restart from **PLAN.md**, not from
+     scratch.
 - Flow: five equal-size stage boxes (stretch grid, arrows between). The phase name links its
   phase section (`/task-workflow/#ticket`, `#refine`, `#plan`, `#act`, `#consolidate`), each
   command links its skill page. Bold marks: WHAT, HOW, file names and commands (file names and
@@ -155,40 +156,40 @@ agent-toolkit deliberately works the other way:
     **PLAN.md**. Optional: **/harden-artifact** checks it with fresh eyes
   - **Act** (orange): a fresh session executes the plan, writing code and running checks. Or task
     by task with **/split-plan-tasks**, then **/execute-plan-tasks**
-  - **Consolidate** (purple): **/self-review** checks the work with fresh eyes, then
-    **/handover** writes **HANDOVER.md**
+  - **Consolidate** (purple): **/self-review** checks the work with fresh eyes, then **/handover**
+    writes your PR description into **HANDOVER.md**
 - Phase sections (2026-10-13, rows since 2026-12-21; kicker in the stage hue + sans h2, then the
   rows of the phase's skills, each a name linking its skill page and its §16 line): Ticket / Start
-  from the ticket: fetch-ticket, attach-to-ticket · Refine / Agree on what to build:
-  refine-ticket, then the lead demo under the muted line `See /refine-ticket in action:` ·
-  Plan / Decide how to build it: create-implementation-plan, harden-artifact · Act / Build it,
-  muted line: Execute the whole plan with a plain prompt, or split it and run one task at a time.
-  Then the "Execute the plan" block (§14) and, under the muted label `Or one task at a time`,
-  split-plan-tasks and execute-plan-tasks · Consolidate / Review and hand over, muted line: Before
-  handing over, let a sub-agent with a clean context review the changes with /self-review. It
-  catches what the session that wrote the code misses. Inline link, same tab: [See the fresh eyes
-  review →](`/fresh-eyes-review/`). Then handover · Any time / Extra workflow skills, muted line:
-  Not part of the main flow, but useful when a task needs them. Then
-  create-manual-test-instructions, review-ticket, verify-understanding,
-  check-ticket-implementation, ensure-self-contained-doc. Then the plans-directory rule block
-  (§14). The Consolidate muted line carries `id="fresh-eyes-review"`, where the fresh-eyes-review
-  block was, so old links to that anchor still land.
+  from the ticket: fetch-ticket, attach-to-ticket · Refine / Agree on what to build: refine-ticket,
+  then the lead demo under the muted line `See /refine-ticket in action:` · Plan / Decide how to
+  build it: create-implementation-plan, harden-artifact · Act / Build it, muted line: Execute the
+  whole plan with a plain prompt, or split it into small tasks and review each one before the next
+  starts. Then the "Execute the plan" block (§14) and, under the muted label `Or one task at a
+  time`, split-plan-tasks and execute-plan-tasks · Consolidate / Review and hand over, muted line:
+  Before you hand the code over, run /self-review: a sub-agent with a clean context reviews the
+  changes and catches what the session that wrote them misses. Inline link, same tab: [See the fresh
+  eyes review →](`/fresh-eyes-review/`). Then handover · Any time / Extra workflow skills, muted
+  line: Not part of the main flow, but useful when a task needs them. Then
+  create-manual-test-instructions, review-ticket, verify-understanding, check-ticket-implementation,
+  ensure-self-contained-doc. Then the plans-directory rule block (§14). The Consolidate muted line
+  carries `id="fresh-eyes-review"`, where the fresh-eyes-review block was, so old links to that
+  anchor still land.
 - After the rule block (2026-12-21): Add-on / The workflow band (kicker muted), two muted
-  paragraphs: (1) The workflow band is a Claude Code add-on that shows the current task right
-  above the prompt. The first row lists the task's steps, like ticket, requirements, plan, split
-  and execute, each marked done, current or to do. A button at the end of the row runs the next
-  skill: in the picture below, **▶ Run plan** (mono) starts /create-implementation-plan. The
-  second row holds the numbers of the session, like cost, tokens, turns and time, with a Copy and
-  an Expand button. (2) It works only in Claude Code, version 2.1.319 or later, and installs only
-  with the [Claude Code
+  paragraphs: (1) The workflow band is a Claude Code add-on that shows the current task right above
+  the prompt. The first row lists the task's steps, like ticket, requirements, plan, split and
+  execute, each marked done, current or to do. A button at the end of the row runs the next skill:
+  in the picture below, **▶ Run plan** (mono) starts /create-implementation-plan. The second row
+  shows the session's numbers, like cost, tokens, turns and time, with a Copy and an Expand button.
+  (2) It works only in Claude Code, version 2.1.319 or later, and installs only with the [Claude
+  Code
   plugin](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace)
   (same tab), not with `./install.sh` or agentwheel. `/workflow-band off` hides it and
   `/workflow-band on` brings it back (each a code chip). Then the figure (`website.DESIGN.md`,
-  /task-workflow), aria-label: The workflow band: the RPAC steps with ticket and requirements
-  done, plan current, split and execute to do, and a Run plan button; under them $1.84 spent, last
-  turn $0.31, 182.4k tokens, 14 turns, 6m 12s, with Expand and Copy buttons. Then the credit (13px
-  muted): The cost, token and turn figures above are adapted from [ponytail's band](https://github.com/DietrichGebert/ponytail)
-  (`target="_blank"`).
+  /task-workflow), aria-label: The workflow band: the RPAC steps with ticket and requirements done,
+  plan current, split and execute to do, and a Run plan button; under them $1.84 spent, last turn
+  $0.31, 182.4k tokens, 14 turns, 6m 12s, with Expand and Copy buttons. Then the credit (13px
+  muted): The cost, token and turn counters are adapted from [ponytail's
+  band](https://github.com/DietrichGebert/ponytail) (`target="_blank"`).
 - Then the footer link.
 - Skill texts and demo scripts: §14.
 - Page `/task-workflow` — title `Task workflow · agent-toolkit`; meta description
@@ -229,20 +230,19 @@ another platform your agent has an MCP server or CLI for. Fetching is all it doe
   .agents/plans/1234-users/1234-users.PR-REVIEW.md
 ```
 
-- **refine-pr-review**, two paragraphs: (1) It starts from the **PR-REVIEW.md** that
-  /fetch-pr-review saved. For each comment the agent reads the code behind it, then recommends
-  what to do: address it, address part of it, or push back, with its reasons and a reply you can
-  post. You make the final call: the debatable comments come one at a time, the obvious ones as a
-  single batch to confirm. (2) You end up with two files.
-  **ANSWERS.md** has your replies, to paste once your fixes are in. **REQUIREMENTS.md** has the
-  changes you accepted: apply them right away when the fixes are small, or give the file to
+- **refine-pr-review**, two paragraphs: (1) Give it the **PR-REVIEW.md** that /fetch-pr-review
+  saved. If you give it a PR link instead, a sub-agent fetches the feedback first. For each comment
+  the agent reads the code behind it, then recommends what to do: address it, address part of it, or
+  push back, with its reasons and a reply you can post. You make the final call: the debatable
+  comments come one at a time, the obvious ones as a single batch to confirm. (2) You end up with
+  two files. **ANSWERS.md** has your replies, to paste once your fixes are in. **REQUIREMENTS.md**
+  has the changes you accepted: apply them right away when the fixes are small, or give the file to
   /create-implementation-plan when they need a plan. For a big set of changes it suggests a
-  /harden-artifact check on the requirements first. If a comment points to a recurring mistake, the
-  agent adds it as a lesson at the bottom of **ANSWERS.md**, ready for /self-improve, so your agent
-  doesn't repeat it on the next task. Your PR is never touched. Demo (two steps
-  with /clear between, extended 2026-08-06 to the output files and the hand-off line, and
-  2026-10-09 to the quoted comment, a muted reasoning line, partial recommended and the batch
-  confirmation):
+  /harden-artifact check on the requirements first. When a comment you accept points to a mistake
+  your agent could repeat, the skill suggests a lesson. The lessons you keep go at the bottom of
+  **ANSWERS.md**, ready for /self-improve. Your PR is never touched. Demo (two steps with /clear
+  between, extended 2026-08-06 to the output files and the hand-off line, and 2026-10-09 to the
+  quoted comment, a muted reasoning line, partial recommended and the batch confirmation):
 
 ```
 > /fetch-pr-review https://github.com/project/repo/pull/1234
@@ -261,21 +261,22 @@ another platform your agent has an MCP server or CLI for. Fetching is all it doe
 ⏺ 8 more look straightforward to address: confirm them all?
 > y
 ✻ Working through the remaining comments…
-⏺ Saved 1234-users.PR-REVIEW.ANSWERS.md: a drafted reply per comment
+⏺ Saved 1234-users.PR-REVIEW.ANSWERS.md: the drafted replies
 ⏺ Saved 1234-users.PR-REVIEW.REQUIREMENTS.md: the accepted changes
 ⏺ (muted) Next: /clear, then /create-implementation-plan
   1234-users.PR-REVIEW.REQUIREMENTS.md
 ```
 
-- **extract-pr-review-rules** (added 2026-12-21), two paragraphs: (1) Your reviewers keep asking
-  for the same things in their PR comments. Give this skill a repo URL and it downloads every
-  inline review comment of the repo's PRs. One sub-agent per reviewer reads that reviewer's
-  comments and keeps only the conventions that apply beyond the line they were written on, like
-  "never leave a TODO without a ticket". (2) You get all the rules in one list: strike the ones you
-  don't want and reword the others as you like. Rules your docs already state come struck out. /self-improve then writes the ones you keep into your project's docs,
-  each in the doc of its topic. Run it again later and it picks up from a checkpoint, so it only
-  reads the newer comments. On the platform that hosts the repo it only reads: it never comments,
-  replies or resolves anything there. Demo:
+- **extract-pr-review-rules** (added 2026-12-21), two paragraphs: (1) Your reviewers keep asking for
+  the same things in their PR comments. Give this skill a repo URL and it downloads every inline
+  review comment from the repo's PRs. One sub-agent per reviewer reads that reviewer's comments and
+  keeps only the conventions that apply beyond the line they were written on, like "never leave a
+  TODO without a ticket". (2) You get all the rules in one list: strike the ones you don't want and
+  reword the others as you like. Rules your docs already state are struck out for you. /self-improve
+  then suggests a place for each rule you keep, usually the project doc on its topic, and shows you
+  each change as a diff to approve. Run the skill again later and it picks up where it left off,
+  reading only the newer comments. It never posts a comment or resolves a thread on the platform
+  that hosts the repo. Demo:
 
 ```
 > /extract-pr-review-rules https://github.com/project/repo
@@ -298,14 +299,16 @@ another platform your agent has an MCP server or CLI for. Fetching is all it doe
 ⏺ 412 fetched · 4 rules extracted · 1 covered · 1 struck · 2 applied
 ```
 
-- **review-code-assistant**: A quick pass, locally in your terminal: you review, the agent
-  assists. Give it a PR link or a branch. It reads the same diff the platform shows, the PR intent
-  and the project's convention docs. Then it suggests comments in a human voice, in the same order
-  as the diff, so you can scroll the PR and the terminal side by side. It suggests a comment only
-  when it can point to concrete evidence: an actual failure, a convention it can cite, or a
-  simplification it can prove. Zero comments is a valid outcome. **You** decide what to post. Demo
-  (added 2026-08-06; heading line, expected-vs-actual explanation and the suggested comment as
-  three outputs since 2026-10-09; the suggested comment renders green, the human-voice color):
+- **review-code-assistant**, two paragraphs: (1) A quick pass, locally in your terminal: you review,
+  the agent assists. Give it a PR link or a branch. It reads the project's convention docs and the
+  same diff the platform shows. If you give it a PR link, it also reads the PR's description and
+  linked issues. Then it suggests comments in a human voice, in the same order as the diff, so you
+  can scroll the PR and the terminal side by side. It suggests a comment only when it can point to
+  concrete evidence: an actual failure, a convention it can cite, or a simplification it can prove.
+  Zero comments is a valid outcome. **You** decide what to post. (2) Is the merge your call?
+  /maintainer-review also checks every comment on the PR and ends with a verdict. Demo (added
+  2026-08-06; heading line, expected-vs-actual explanation and the suggested comment as three
+  outputs since 2026-10-09; the suggested comment renders green, the human-voice color):
 
 ```
 > /review-code-assistant https://github.com/project/repo/pull/5678
@@ -321,21 +324,21 @@ another platform your agent has an MCP server or CLI for. Fetching is all it doe
 ```
 
 - **maintainer-review** (added 2026-10-09), three paragraphs, the third: Your own PR? That is what
-  /self-review is for. The first two: (1) Give it a link to the PR and it reads everything
-  first: the description, every linked issue and PR, and every comment, bot comments included.
-  For each comment it checks two things: was it answered, and does it still apply to the latest
-  code. A claim like "fixed in the latest push" is something to verify, never a fact, whoever
-  wrote it. (2) Then it reviews the diff the same way
-  **/review-code-assistant** does, and lets a sub-agent with fresh eyes double check its own
-  findings before you see them. You get one verdict: does anything block the merge? Nothing gets
-  posted, approved or pushed until you say so, and you see the wording first. If you ask, it can
-  push a fix to the contributor's branch, without ever rewriting their history. Demo:
+  /self-review is for. The first two: (1) Give it a link to the PR and it reads everything first:
+  the description, every linked issue and PR, and every comment, bot comments included. For each
+  comment it checks two things: was it answered, and does it still apply to the latest code. It
+  never takes a claim like "fixed in the latest push" as fact, whoever wrote it: it checks the code
+  first. (2) Then it reviews the diff the same way /review-code-assistant does, and has a sub-agent
+  with fresh eyes double-check the findings before you see them. You get one verdict: whether the PR
+  can merge and, if not, what stands in the way. Nothing gets posted, approved or pushed until you
+  say so, and you see the wording first. If you ask, it can push a fix to the contributor's branch,
+  without ever rewriting their history. Demo:
 
 ```
 > /maintainer-review https://github.com/project/repo/pull/912
 ✻ Fetching the PR, 2 linked issues and 14 comments…
 ✻ Checking every comment against the latest push…
-✻ Reviewing the diff, then double checking with fresh eyes…
+✻ Reviewing the diff, then double-checking with fresh eyes…
 ⏺ Verdict: finding 1 blocks the merge
 ⏺ 1 · src/billing/invoice.ts:212 the discount is applied after
   rounding, so totals can be off by a cent (blocking)
@@ -414,22 +417,20 @@ only; do not reword it without asking.
 - **self-review** (new copy added 2026-10-10, not part of the user's 2026-08-15 wording above; no
   article link), four paragraphs, the fourth: Working through a plan task by task?
   /execute-plan-tasks suggests it whenever a group of tasks is ready to become a PR. The first
-  three: The sub-agent asks one question: would anything here block the merge? It also checks the
-  changes against your project's own docs (contributing guide, code style) and looks for leftovers
-  like debug prints and stray TODOs. Then the diagram (four boxes, `website.DESIGN.md`): **Your session**
-  You run /self-review on your branch. Your session sums up the goal of the change in a sentence
-  or two. → **Reviewer** A sub-agent with a clean context gets the branch and that summary, not
-  the plan. It reports what would block the merge. → **Your session** Back in your session, you
-  decide what to do with each finding: fix, dismiss or defer. You can discuss it first. →
-  **SELF-REVIEW.md** A short report with every finding and what you decided. You paste it into
-  the PR. / Then you go
-  through the findings one at a time, each with a recommended answer: fix it, dismiss it with a
-  reason a maintainer can follow, defer it to a follow-up, or just discuss it. A fix gets a new
-  round that checks the fix and what it touches, not the whole branch again. / The result is a
-  short **SELF-REVIEW.md** (mono) that you paste into the PR, so whoever reviews your PR sees
-  at a glance that the work was checked. Nothing is committed or pushed for you, and the PR
-  description itself is a job for /handover. Someone else's PR? That is what /maintainer-review is
-  for.
+  three: The sub-agent looks for anything that would block the merge. It also checks the changes
+  against your project's own docs (contributing guide, code style) and looks for leftovers like
+  debug prints and stray TODOs. Then the diagram (four boxes, `website.DESIGN.md`): **Your session**
+  You run /self-review on your branch. Your session sums up the goal of the change in a sentence or
+  two. → **Reviewer** A sub-agent with a clean context gets the branch and that summary, not the
+  plan. It reports what would block the merge. → **Your session** Back in your session, you decide
+  what to do with each finding: fix, dismiss or defer. You can discuss it first. →
+  **SELF-REVIEW.md** A short report with every finding and what you decided. You paste it into the
+  PR. / You go through the findings one at a time, each with a recommended answer. A finding you
+  dismiss needs a reason a maintainer can follow. The agent applies the fixes you choose, and a new
+  round then checks those fixes and what they touch, not the whole branch again. / The report shows
+  your reviewers at a glance how many findings came up and what you did with them. Nothing is
+  committed or pushed for you, and the PR description itself is a job for /handover. Someone else's
+  PR? That is what /maintainer-review is for.
 - Demo:
 
 ```
@@ -507,11 +508,12 @@ only; do not reword it without asking.
 - Heading: Keep your AI agent's context window sharp
 - Intro (muted, two paragraphs): (1) An agent's reasoning is sharpest in the first part of its
   context window and degrades well before the window is full, so load only what the session needs.
-  (2) Much of that first part is already used up at startup: governing docs, skill descriptions, MCP
-  servers and auto-memory all load before your first message. To keep that load small, run these
-  three skills from time to time. /context-checkup measures what loads and suggests trims.
-  /memory-doctor moves what your agent saved on its own to a place you control, or archives it.
-  /agentify-project gives your project a lean setup to start from.
+  (2) Much of that first part is often used up before you even type: governing docs like AGENTS.md,
+  skill descriptions, MCP servers and auto-memory all load at startup. To keep that load small, run
+  these three skills from time to time. /context-checkup measures what loads and suggests trims.
+  /memory-doctor moves what your agent saved in its memory to a place you control, or archives it.
+  /agentify-project gives your project a lean setup, where detail docs load only when a task needs
+  them.
 - Then the lead demo (context-checkup's, under `See /context-checkup in action:`) and
   the three skill rows. The texts below are the skill pages'.
 - **context-checkup**, two paragraphs: (1) Every session starts by loading your instruction files
@@ -523,12 +525,13 @@ only; do not reword it without asking.
   (`target="_blank"`): [Read more about keeping the context window sharp
   →](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-context-window-sharp-7255d83a8949)
 - **memory-doctor**, two paragraphs: (1) Your agent saves facts to its auto-memory on its own, and
-  they load into every session's context without you ever reviewing them. This skill empties that
-  memory block by block: it moves each entry to a place you control (a doc, a skill, a rule) or
-  archives it. You confirm every action. The aim is a memory that stays close to empty, so that you
-  decide what reaches your agent's context. (2) When an entry moves to a doc, a skill or a rule,
-  /self-improve writes it there, and you approve the change as a diff. Demo label `memory-doctor relocating a block`. Page link
-  (`target="_blank"`): [Read more about memory-doctor
+  they load into every session's context without you ever reviewing them. This skill goes through
+  them with you, one entry at a time, and recommends what to do with each: move it to a place you
+  control (a doc, a skill, a rule), archive it or keep it. Nothing changes without your
+  confirmation. The aim is a memory that stays close to empty, so that you decide what reaches your
+  agent's context. (2) When an entry moves to a doc, a skill or a rule, /self-improve writes it
+  there, and you approve the change as a diff. Demo label `memory-doctor recommending where to move
+  a memory entry`. Page link (`target="_blank"`): [Read more about memory-doctor
   →](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-memory-clean-and-organized-with-memory-doctor-a79f7174f257)
 - Demo:
 
@@ -550,7 +553,7 @@ only; do not reword it without asking.
 ```
 > /memory-doctor
 ✻ Scanning the project memory…
-⏺ 7 blocks found. Block 1: "always mock the clock in unit tests"
+⏺ 7 entries found. Entry 1: "always mock the clock in unit tests"
   belongs in docs/unit-testing-guidelines.md
   ❯ 1. Move it there (recommended)
     2. Archive it
@@ -559,15 +562,14 @@ only; do not reword it without asking.
 ```
 
 - **agentify-project** (added 2026-10-09, no article link), two paragraphs, the second: When it's
-  done, it suggests /memory-doctor to move what your agent saved on its own into the new docs, and
-  /context-checkup to measure what now loads at startup. The first: Your project may have no
-  agent setup yet, or one that is halfway there. This skill audits the current setup, then moves it step
-  by step to one shared, lean structure: a short AGENTS.md linking to detail docs that load only
-  when needed, a CLAUDE.md pointer only where Claude Code still needs one, skills every agent can
-  find, and the right gitignore entries. Run **/agentify-project audit** (mono) any time to see
-  where the setup has moved away from that structure. Each step waits for your approval, and it
-  never commits. Demo (runs the full mode; the real menu is multi-select, rendered single-select
-  with All):
+  done, it suggests /memory-doctor to move what your agent saved in its memory into the new docs,
+  and /context-checkup to measure what now loads at startup. The first: It works whether your
+  project has no agent setup yet or a half-finished one. The skill audits what you have, then moves
+  it step by step to one setup that every teammate's agent can share. The short AGENTS.md links to
+  detail docs that load only when needed, and a CLAUDE.md pointer is added only where Claude Code
+  still needs one. Each step waits for your approval, and the skill never commits. Run
+  **/agentify-project audit** at any time to check what no longer matches that setup. Demo (runs the
+  full mode; the real menu is multi-select, rendered single-select with All):
 
 ```
 > /agentify-project
@@ -589,34 +591,37 @@ only; do not reword it without asking.
 ⏺ (muted) Next: /memory-doctor, then /context-checkup
 ```
 
-- Page `/context-hygiene` — title `Context hygiene · agent-toolkit`; meta description `Keep your
-  AI agent's context window sharp: check what auto-loads before you even type, optimize it, and
-  give your project a lean agent setup.`; no footer link.
+- Page `/context-hygiene` — title `Context hygiene · agent-toolkit`; meta description `Keep your AI
+  agent's context window sharp: check what auto-loads before you even type, optimize it, clean up
+  your agent's memory and give your project a lean setup.`; no footer link.
 
 ## 9. Skill & doc authoring (purple)
 
 - Heading: Write compact skills and docs, and let your agents learn from their own mistakes
-- Intro (muted): Skills and governing docs like AGENTS.md load into the agent's context again and
-  again, and verbose ones get skimmed or ignored. /compact-docs-writer and /compact-skill-creator
-  keep them compact and effective, and /self-improve turns every correction into a lasting lesson.
+- Intro (muted): Skills and governing docs like AGENTS.md load into your agent's context again and
+  again, so every needless word costs tokens and attention. /compact-docs-writer and
+  /compact-skill-creator keep them compact and effective, and /self-improve turns your corrections
+  into lasting lessons.
 - Intro link, its own line under the intro (`target="_blank"`; same article as the
   "Agents learn from their own mistakes" pane in Principles, accepted overlap): [Read more about this approach to agentic skills →](https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd)
 - Then the lead demo (self-improve's, under `See /self-improve in action:`), the three
   skill rows and the rules subsection. The texts below are the skill pages'.
-- **compact-docs-writer**: A doc like AGENTS.md loads into every session, so every
-  extra word costs tokens each time. Give this skill a doc, or ask it for a new one. It shows you
-  the change as a diff, with the word count before and after measured from the files, so you can
-  check that nothing was lost. It applies the change only after your approval.
-- **compact-skill-creator**: It builds on compact-docs-writer and adds what only a skill needs. It
-keeps the description short, because that text loads in every session and costs the most. It decides
-how the skill gets triggered, and moves details into files that load only when the agent needs them.
-Before it shows you the draft, it checks that the skill does not contradict itself. Every edit to an
-existing skill also raises its version number.
-- **self-improve**, two paragraphs: (1) Run it when the agent made a mistake or did not behave the
-  way you want. It proposes the lesson as a diff to the skill, doc or check that should have
-  prevented it, and changes nothing until you approve. (2) Other skills
-  use it too: memory-doctor moves memory entries into the right doc with it, and refine-pr-review,
-  self-review and harden-artifact offer it when a review finding shows a lesson worth keeping.
+- **compact-docs-writer**: A doc like AGENTS.md loads into every session, so every extra word costs
+  tokens each time. Give this skill a doc your agents read again and again, or ask it for a new one.
+  It shows you the change as a diff, with the word count before and after, so you can check that
+  nothing was lost, and applies it only after your approval.
+- **compact-skill-creator**: Tell it what a new skill should do, or which skill to improve. It asks
+  you about whatever is still open, one question at a time, such as how the skill should be
+  triggered. It keeps the description short, because that text loads in every session and costs the
+  most, and moves details into files that load only when the agent needs them. The wording goes
+  through /compact-docs-writer. Before it shows you the draft, it checks that the skill does not
+  contradict itself, and it applies nothing until you approve.
+- **self-improve**, two paragraphs: (1) Run it when your agent makes a mistake or doesn't behave the
+  way you want. It finds the skill, doc or check (a lint rule, for example) that should have
+  prevented the mistake, or proposes a new one if none fits. Then it shows you the lesson as a diff,
+  and changes nothing until you approve. (2) Other skills use it too: /memory-doctor moves memory
+  entries into the right doc with it, and /refine-pr-review, /self-review and /harden-artifact offer
+  it when a review finding shows a lesson worth keeping.
 - compact-docs-writer demo (the rewrite renders as git diff lines: pink `-` on faint red
   background, green `+` on faint green):
 
@@ -626,7 +631,7 @@ existing skill also raises its version number.
 ⏺ Suggested rewrite for docs/onboarding.md (excerpt):
 - In order to run the tests, first install all of the dependencies.
 + Install the dependencies before running the tests.
-⏺ Nothing lost: 128 words down to 74, measured with wc -w. Apply?
+⏺ Every rule kept, 128 words down to 74, measured with wc -w. Apply?
 ```
 
 - compact-skill-creator demo:
@@ -659,28 +664,27 @@ existing skill also raises its version number.
   [Read the rule →] link to its file under `rules/` on GitHub:
   - **compact-governing-docs** every edit to a skill or governing doc goes through
     /compact-skill-creator or /compact-docs-writer first.
-  - **read-other-repos-governing-docs** governing docs load on their own only in the project
-    you're working in, so before the agent edits another repo, like the one your skills live in,
-    it reads and follows that repo's **AGENTS.md** (mono) or **CLAUDE.md** (mono).
-  - **self-contained-docs** planning docs, and prompts that hand work to a fresh session, carry
-    everything that session needs and nothing more. Prompts are written with /prepare-prompt.
+  - **read-other-repos-governing-docs** before the agent edits another repo, like the one your
+    skills live in, it reads and follows that repo's **AGENTS.md** (mono) or **CLAUDE.md** (mono),
+    since those load on their own only in the project you're working in.
+  - **self-contained-docs** planning docs and prompts written for a fresh session carry everything
+    that session needs and nothing more. Prompts are written with /prepare-prompt.
   - **self-improve-on-correction** when you correct the agent on something a skill or governing
     doc covers, it offers to capture the lesson with /self-improve.
-- Page `/skills-docs-authoring` — title `Skills & docs authoring · agent-toolkit`; meta
+- Page `/skills-docs-authoring` — title `Skill & doc authoring · agent-toolkit`; meta
   description `Write compact, effective skills and governing docs, and let your agents learn from
   their own mistakes, so they get smarter over time.`; no footer link (the article link moved
   into the intro).
 
 ## 10. Talking to humans (blue)
 
-- Heading: Generate texts that sound natural and are easy to read
-- Intro (muted, two paragraphs, reframed 2026-10-09): (1) The agent writes two kinds of text for
-  people. Some go out under your name, like a PR comment or a commit message, so they should sound
-  like you. The rest is the agent explaining things: to you in the session, or to a teammate who
-  reads its ticket review or test steps. Those should be clear on the first read, even for someone
-  who reads English as a second language. (2) There is one skill for each kind,
-  /use-conversational-language and /explain-in-simple-language, and opt-in rules that apply them
-  without you asking.
+- Heading: Make your agent's writing natural and easy to read
+- Intro (muted, two paragraphs, reframed 2026-10-09): (1) Your agent writes two kinds of text for
+  people. The first goes out under your name, like a PR comment or a commit message, and should read
+  as if you typed it. The second explains things, to you in the session or to a teammate who reads a
+  ticket review or test steps, and should be clear on the first read, even for someone who reads
+  English as a second language. (2) There is one skill for each kind, /use-conversational-language
+  and /explain-in-simple-language, and opt-in rules that apply them without you asking.
 - Page order (2026-12-21): each subsection closes on the row of its skill; the three rule blocks
   follow both, under the sans-serif h2 `Rules that apply both skills automatically` and the muted
   line: Three opt-in rules, installed separately from the skills. No demo on this page: the two
@@ -689,14 +693,14 @@ existing skill also raises its version number.
   Your agent drafts chat replies, PR comments and commit messages in seconds, and the content is
   usually right. The voice is what feels off: a chat reply doesn't need the polish of a README, yet
   everything comes out in the same formal prose, and readers spot it as AI straight away.
-- **use-conversational-language** tells the agent to write in simple, human language instead of
-  fancy AI prose full of — em dashes — and stock words like "leverage" or "seamless". It
-  adapts the voice to the kind of text (a PR comment, a chat reply, a commit message, a code
-  comment) and keeps the meaning of what you asked it to say. Second paragraph, before the demo: Other
-  skills use it too: /handover writes your PR description with it, and review skills like
-  /review-code-assistant and /refine-pr-review word the comments and replies they draft for you
-  with it. The skill page carries a second link after `Read the SKILL.md →` (`target="_blank"`):
-  [Read more about the conversational voice →](https://medium.com/engineering-in-the-age-of-ai/how-to-use-ai-to-generate-texts-that-sound-like-a-human-would-actually-write-them-c7eef78e0b42)
+- **use-conversational-language** With this skill the agent writes in simple, human language instead
+  of fancy AI prose full of — em dashes — and stock words like "leverage" or "seamless". It adapts
+  the voice to the kind of text, so a chat reply comes out more casual than a commit message, and
+  keeps the meaning of what you asked it to say. Second paragraph, before the demo: Other skills use
+  it too: /handover for your PR description, /review-code-assistant and /refine-pr-review for the
+  comments and replies they draft for you. The skill page carries a second link after `Read the
+  SKILL.md →` (`target="_blank"`): [Read more about giving your agent a human voice
+  →](https://medium.com/engineering-in-the-age-of-ai/how-to-use-ai-to-generate-texts-that-sound-like-a-human-would-actually-write-them-c7eef78e0b42)
 - **write-realistic-texts** opt-in rule that applies /use-conversational-language automatically
   whenever the agent
   writes something other people will read as if you wrote it, like a commit message, a PR
@@ -707,9 +711,9 @@ existing skill also raises its version number.
 - **no-nonsense-comments** (rule, added 2026-10-09, no demo) opt-in rule for code comments: the
   agent writes one only when a future reader who knows nothing about your session would still need
   it, for example to understand a trade-off the code can't show or an easily missed edge case. No
-  notes about the session ("as discussed", "now also handles X") and no lines that restate the
-  code. The comments it keeps go through /use-conversational-language, so they read like a
-  colleague wrote them.
+  notes about the session ("as discussed", "now also handles X") and no lines that restate the code.
+  The comments it does write go through /use-conversational-language, so they read as if a colleague
+  wrote them.
 - Demo (two exchanges, pink/green ⏺ like the hero):
 
 ```
@@ -722,22 +726,22 @@ existing skill also raises its version number.
 ⏺ (green) "extracted serializeUsers() to a shared service so we can reuse it in JIRA-1234"
 ```
 
-- Subsection `Explanations that are easy to follow` (sans-serif h2, hairline above), intro
-  (muted, two paragraphs): (1) The agent explains things to someone who did not see the files
-  and tool output it just read. It tends to write in its own shorthand, so an answer can be
-  correct and still hard to follow. (2) Not a native English speaker? A separate rule, which you
-  copy and fill in yourself, makes your agent talk to you in your own language, while everything it writes into the project stays in
-  English. Inline link (`target="_blank"`): [Get the use-my-mothertongue rule →](https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md)
-- **explain-in-simple-language** (added 2026-10-10) An agent tends to explain things in its own
-  shorthand, to someone who did not see the files and tool output it just read. With this skill it
-  names things concretely, uses plain words and puts one idea in each sentence. That also covers
-  documents a teammate reads, like a **TICKET-REVIEW.md** (mono) or test steps. Ask with
-  **/explain-in-simple-language** (mono), or let the agent use it on its own. It changes the wording
-  only, and the text stays as precise as it was. For texts that should also read as if a person
-  typed them, there is /use-conversational-language, which builds on this skill. Second paragraph,
-  before the demo: Other skills in the toolkit use it when it is installed, for example in the
-  questions /refine-ticket and /create-implementation-plan ask you, and in the TICKET-REVIEW.md
-  that /review-ticket writes.
+- Subsection `Explanations that are easy to follow` (sans-serif h2, hairline above), intro (muted,
+  two paragraphs): (1) Your agent has just read files and tool output you never saw, and it explains
+  things in its own shorthand, as if you had seen them too. So an answer can be correct and still
+  hard to follow. (2) Not a native English speaker? A separate rule, which you copy and fill in
+  yourself, makes your agent talk to you in your own language, while everything it writes into the
+  project stays in English. Inline link (`target="_blank"`): [Get the use-my-mothertongue rule
+  →](https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md)
+- **explain-in-simple-language** (added 2026-10-10) Put /explain-in-simple-language before your
+  question, or run it on its own when an answer is hard to follow. The agent then drops its own
+  shorthand, names things concretely, uses plain words and puts one idea in each sentence. Only the
+  wording changes: the text stays as precise as it was. The agent can also use the skill without
+  being asked, including for documents a teammate reads, like a **TICKET-REVIEW.md** or test steps.
+  For texts that should also read as if a person typed them, there is /use-conversational-language,
+  which builds on this skill. Second paragraph, before the demo: Other skills in the toolkit use it
+  when it is installed, for example in the questions /refine-ticket and /create-implementation-plan
+  ask you, and in the TICKET-REVIEW.md that /review-ticket writes.
 - Demo (before/after, pink/green ⏺ like the hero):
 
 ```
@@ -745,34 +749,35 @@ existing skill also raises its version number.
 ⏺ (pink) The class serves both directions, and the index only matters in one
   of them.
 > /explain-in-simple-language Why do we pass the index here?
-✻ Rewording for the first read…
+✻ Rewording it in simple language…
 ⏺ (green) The class does two jobs: reading the file the user uploads and
   writing the one they download. The index only matters for the reading
   job.
 ```
 
 - **write-simple-explanations** (rule, added 2026-10-10, no demo) Opt-in rule that applies
-  /explain-in-simple-language every time the agent asks you something, explains a decision, how
-  something works or why something failed, gives you a recap, or writes a document a person reads,
-  like a ticket review or test steps. It also applies when you ask for an explanation or say you
-  didn't understand. Short status lines ("done, tests pass") and documents written for other
-  agents, like plans, stay as they are. The one exception is a question in them addressed to you. Questions and
-  messages to you need no go-ahead.
-- Page `/talking-to-humans` — title `Talking to humans · agent-toolkit`; meta description
-  `Make your AI agents write texts that read as if you typed them, and explanations people
-  understand on the first read, even in a second language.`; `/conversational-language` redirects
-  here (Astro redirect stub); no page-level footer link (the voice article is a link on the
-  use-conversational-language skill page).
+  /explain-in-simple-language every time the agent asks you something, explains something (a
+  decision, how code works, why a test failed), gives you a recap, or writes a document a person
+  reads, like a ticket review or test steps. It also applies when you ask for an explanation or say
+  you didn't understand. Short status lines ("done, tests pass") and documents written for other
+  agents, like plans, stay as they are, except for any question in them that is meant for you.
+- Page `/talking-to-humans` — title `Talking to humans · agent-toolkit`; meta description `Make your
+  AI agents write texts that read as if you typed them, and explanations that are clear on the first
+  read, even for non-native speakers.`; `/conversational-language` redirects here (Astro redirect
+  stub); no page-level footer link (the voice article is a link on the use-conversational-language
+  skill page).
 
 ## 11. Opinionated rules (pink)
 
 - Kicker: Opinionated rules
 - No heading, no demo (deliberately short).
-- Intro (muted): Rules apply in every session, so they are opt-in: get them all with
-  `./install-opinionated-rules.sh` or pick only the ones you want. Examples:
-- **git-read-only-by-default** no commits, pushes or resets unless you asked for them
+- Intro (muted): A skill loads only when it's needed, while a rule applies in every session. That is
+  why the rules are opt-in: get them all with `./install-opinionated-rules.sh` or pick only the ones
+  you want. Examples:
+- **git-read-only-by-default** no commits, pushes or resets unless you explicitly ask for them
 - **no-ai-attribution** no AI co-author, session link or "generated with" footer in your commits and pull requests
-- **no-nonsense-comments** only comments a future reader with zero context still needs
+- **no-nonsense-comments** only the code comments a future reader needs, none that restate the code
+  or mention your session
 - After the bullets (muted, added 2026-10-09): Not a native English speaker? One more rule makes
   your agent talk to you in your own language, while everything it writes into the project
   stays in English. Link (`target="_blank"`): [Get the use-my-mothertongue rule →](https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md)
@@ -782,7 +787,7 @@ existing skill also raises its version number.
 
 - Kicker: Share your feedback
 - No heading.
-- Line (muted): Got an issue or an idea? Please report it on GitHub.
+- Line (muted): Got an issue or an idea? Tell us on GitHub.
 - Link (mono blue, to the repo's GitHub issues): Open an issue →
 
 ## 13. Footer
@@ -806,20 +811,19 @@ the page-level article link where §5-§10 defines one, then the closing "Keep g
 
 - Page titles (2026-08-01, "Task workflow skills" is Francesco's wording, the rest drafted):
   Task workflow skills · PR review assistants · Fresh eyes review · Context hygiene skills ·
-  Skills & docs authoring · Talking to humans · Productivity skills.
+  Skill & doc authoring · Talking to humans · Productivity skills.
 - Leading skills: /task-workflow refine-ticket · /pr-review-assistants refine-pr-review ·
   /fresh-eyes-review fresh-eyes-review · /context-hygiene context-checkup ·
   /skills-docs-authoring self-improve. None on /talking-to-humans and /productivity.
 - /task-workflow, under the flow strip: Each phase runs in a fresh session and hands a file to the
   next one, so the context stays sharp.
-- Page `/productivity` (2026-12-21) — title `Productivity · agent-toolkit`; meta description
-  `Use your agent for more than code: stress-test a plan or an idea, hand your work to a fresh
-  session, and learn a new topic one short lesson at a time.`; h1 `Productivity skills`, h2
-  `Brainstorm, hand off and learn`; intro (muted):
-  These three skills fit any session, whatever you are working on. /grill-me stress-tests your
-  plan or idea, /prepare-prompt tells a fresh session what it needs to continue your work, and
-  /generate-lessons helps you learn something new, lesson by lesson. Then the three rows. No
-  demo, no rules, no footer link.
+- Page `/productivity` (2026-12-21) — title `Productivity · agent-toolkit`; meta description `Use
+  your agent for more than code: stress-test a plan or an idea, hand your work to a fresh session,
+  and learn a new topic one short lesson at a time.`; h1 `Productivity skills`, h2 `Brainstorm, hand
+  off and learn`; intro (muted): These three skills fit any session, whatever you are working on.
+  /grill-me stress-tests your plan or idea, /prepare-prompt writes the prompt a fresh session needs
+  to pick up your work, and /generate-lessons teaches you a new topic, one short lesson at a time.
+  Then the three rows. No demo, no rules, no footer link.
 
 Skill pages, `/skills/<name>/`, one per toolkit skill — title `<name> · agent-toolkit`; meta
 description: the skill's §16 line as a sentence (capital first letter, final period, its
@@ -852,13 +856,12 @@ are in §6-§10. The /task-workflow entries date from the 2026-08-02 RPAC revamp
 sentences on what runs before and after it on 2026-12-21. The closing `Next:` line of a demo
 renders muted.
 
-- fetch-ticket: Every task starts with a ticket. Once the ticket is a local file, no later session
-  has to fetch it again. For a private tracker, your agent needs its MCP server connected first, or
-  the **gh** (mono) CLI for GitHub. No tracker? Write the **TICKET.md** by hand, and the next skills
-  work with it the same way. If the skill can't download an attachment, it flags it, so you can add
-  it with /attach-to-ticket.
-  Second paragraph: When the file is saved, it prints the /refine-ticket command that starts the
-  next phase in a fresh session. Demo:
+- fetch-ticket: Once the ticket is a local file, no later session has to fetch it again. For a
+  private tracker, connect its MCP server to your agent first (for GitHub, the **gh** CLI works
+  too). No tracker? Write the **TICKET.md** by hand, and the next skills work with it the same way.
+  If an attachment can't be downloaded, the skill warns you, and you can add the file yourself with
+  /attach-to-ticket. Second paragraph: Once the ticket is saved, the skill prints the /refine-ticket
+  command to run in a fresh session. Demo:
 
 ```
 > /fetch-ticket https://yourproject.atlassian.net/browse/XX-1234
@@ -868,12 +871,13 @@ renders muted.
 ```
 
 - attach-to-ticket (added 2026-10-09, demo 2026-12-21), two paragraphs: (1) Some attachments never
-  make it into the **TICKET.md** that /fetch-ticket downloads: a screenshot from a chat, a file
-  behind a login. Paste it, or give its path or link, and the agent saves it next to **TICKET.md**
-  and adds it to the ticket file with a short caption, so the next session sees it too. If you give
-  no description, it suggests a caption and asks you to confirm it. It also checks with you which
-  file fills an attachment the fetch could not download. It only changes your local files: your
-  tracker stays untouched. (2) If the ticket has no **REQUIREMENTS.md** yet, it ends with the
+  make it into the **TICKET.md** that /fetch-ticket saves: a screenshot from a chat, a file behind a
+  login. Paste the image, give the path to a file, or give a link that opens without a login. The
+  agent saves the file next to **TICKET.md** and references it there with a short caption, so the
+  next session finds it too. If you give no description, it suggests a caption and asks you to
+  confirm it. If the ticket lists an attachment that could not be downloaded and your file seems to
+  be that one, the agent asks you to confirm it. It only changes your local files: your tracker
+  stays untouched. (2) If the ticket has no **REQUIREMENTS.md** yet, the skill ends with the
   /refine-ticket command to run in a fresh session. Demo:
 
 ```
@@ -889,15 +893,15 @@ renders muted.
 ⏺ (muted) Next: /clear, then /refine-ticket 1234-users.TICKET.md
 ```
 
-- refine-ticket, three paragraphs: (1) The agent reads the ticket and the code, then interviews you
-about whatever neither one settles, one question at a time, each with a recommended answer. Anything
-it cannot find out by reading, it asks you instead of guessing. No ticket yet? Give it a raw idea and it
-  first asks you about the goal and the scope. (2) It works on the **TICKET.md** that
-  /fetch-ticket saved. If you ran /review-ticket first, and perhaps a /verify-understanding chat
-  after it, the agent also reads the **TICKET-REVIEW.md** and begins by checking whether the
-  questions in it have been answered. (3) When the requirements are ready, you get the commands for what can follow:
-  /harden-artifact to have a fresh session check them, /create-implementation-plan to plan the
-  work, or /create-manual-test-instructions to write the test steps for QA. Demo:
+- refine-ticket, three paragraphs: (1) The agent reads the ticket and the code. It never guesses
+  what they leave open: it asks you, one question at a time, each with a recommended answer. (2)
+  Give it the **TICKET.md** that /fetch-ticket saved, or a ticket URL, which it fetches first. No
+  ticket yet? A raw idea works too: the agent starts by asking you about the goal and the scope. If
+  you ran /review-ticket before, it also reads the **TICKET-REVIEW.md** and checks with you whether
+  its questions have been answered. (3) When the requirements are ready, you get the command for
+  each possible next step: /harden-artifact to have a fresh session check them,
+  /create-implementation-plan to plan the work, or /create-manual-test-instructions to write the
+  test steps for QA. Demo:
 
 ```
 > /refine-ticket 1234-users.TICKET.md
@@ -910,14 +914,13 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ⏺ Next: /clear, then /create-implementation-plan 1234-users.REQUIREMENTS.md
 ```
 
-- create-implementation-plan, two paragraphs: (1) The agent studies the code first. What the code
-  can't settle it asks you, one question at a time, each with a recommended answer. The
+- create-implementation-plan, two paragraphs: (1) The agent studies the code first and asks you only
+  what the code can't settle, one question at a time, each with a recommended answer. The
   **PLAN.md** it writes is self-contained, so a fresh session can execute it without opening the
-  requirements or the ticket. (2) It
-  plans from the **REQUIREMENTS.md** that /refine-ticket wrote. When the plan is saved, you get
-  the prompt that executes it, plus two optional commands: /split-plan-tasks to break it into
-  small tasks first, or /harden-artifact to have a fresh session check it before anything is
-  built. Demo:
+  requirements or the ticket. (2) It plans from the **REQUIREMENTS.md** that /refine-ticket wrote.
+  When the plan is saved, you get the prompt that executes it, plus two optional commands:
+  /split-plan-tasks to break it into small tasks first, or /harden-artifact to have a fresh session
+  check it before anything is built. Demo:
 
 ```
 > /create-implementation-plan 1234-users.REQUIREMENTS.md
@@ -930,25 +933,25 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ⏺ Next: /clear, then "Execute 1234-users.PLAN.md" or /split-plan-tasks 1234-users.PLAN.md
 ```
 
-- harden-artifact (added 2026-10-10; links: the default Read the SKILL.md → to GitHub, plus How
-  the fresh eyes review works → to /fresh-eyes-review/, same tab), three paragraphs: (1) An
-  optional check between a document and the phase that builds on it, useful when a task is complex
-  or you want to be extra sure. Run it on a
-  **REQUIREMENTS.md** or a **PLAN.md** in a fresh session, not the one that wrote it: a sub-agent
-  with a clean context checks it against the ticket, the code and the related tickets, and your
-  session tries to disprove each finding. You decide what to do with the ones that survive, one at
-  a time, each with a recommendation: fix, dismiss or defer. Then the diagram (five boxes,
-  `website.DESIGN.md`): **The document** A REQUIREMENTS.md or a PLAN.md, with its ticket and the
-  code. → **Fresh reviewer** A sub-agent with a clean context checks the document against the
-  ticket, the code and the related tickets. → **Your session** It tries to disprove each finding.
-  Only the ones it could not disprove reach you. → **You** You decide what to do with each finding
-  that survives: fix, dismiss or defer. → **Next phase** The fixed document, and the command that
-  starts the next phase. (2) When the document is ready, you get the commands for the next phase.
-  After requirements: /create-implementation-plan or /create-manual-test-instructions. After a plan:
-  /split-plan-tasks, or /execute-plan-tasks when the plan is already split into tasks.
-  /refine-ticket, /create-implementation-plan and /refine-pr-review all offer it when they finish.
-  (3) It checks that what the document says is true. Whether a fresh session can work from the
-  document without asking is a different check, done by /ensure-self-contained-doc. Demo:
+- harden-artifact (added 2026-10-10; links: the default Read the SKILL.md → to GitHub, plus How the
+  fresh eyes review works → to /fresh-eyes-review/, same tab), three paragraphs: (1) Run this
+  optional check on a **REQUIREMENTS.md** or a **PLAN.md** before the next phase builds on it, when
+  a task is complex or you want to be extra sure. Start it in a fresh session, not in the one that
+  wrote the document. A sub-agent looks for mistakes, and the fresh session tries to disprove each
+  finding, so you decide only on the ones that hold up, one at a time, each with a recommendation.
+  Then the diagram (five boxes, `website.DESIGN.md`): **The document** A REQUIREMENTS.md or a
+  PLAN.md, with its ticket and the code. → **Fresh reviewer** A sub-agent with a clean context
+  checks the document against the ticket, the code and the related tickets. → **Your session** It
+  tries to disprove each finding. Only the ones it could not disprove reach you. → **You** You
+  decide what to do with each finding that survives: fix, dismiss or defer. → **Next phase** The
+  fixed document, and the command that starts the next phase. (2) When the document is ready, you
+  get the commands for the next phase. For a **REQUIREMENTS.md**: /create-implementation-plan and
+  /create-manual-test-instructions. For a **PLAN.md**: /split-plan-tasks, or a prompt that executes
+  the whole plan. If the plan is already split into tasks and no fix changed it, you get
+  /execute-plan-tasks. /refine-ticket, /create-implementation-plan and /refine-pr-review all offer
+  this check when they finish. (3) If the session that wrote the document is still open, run
+  /ensure-self-contained-doc there first. It fills in what the next session needs and asks you what
+  it does not know, but it doesn't check whether the document's claims are true. Demo:
 
 ```
 > /harden-artifact 1234-users.PLAN.md
@@ -969,14 +972,14 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ```
 
 - split-plan-tasks (added 2026-10-13), two paragraphs, the second: It finishes by printing the
-/execute-plan-tasks command to run in a fresh session. The first: A plan executed in one go leaves
+  /execute-plan-tasks command to run in a fresh session. The first: A plan executed in one go leaves
   you with one large diff to review, and a structural mistake shows up only after everything is
-  built. Give this skill the **PLAN.md** that
-  /create-implementation-plan wrote and it splits the steps into small tasks. After each task the
-  project still builds and its tests pass. The tasks come in groups, and each group makes one PR.
-  The first group gives you something to click or run as early as the plan allows. You approve the
-  split, then it adds the task list to the end of the plan, with a done check and a suggested
-  commit subject for each task. The plan's own text stays as it was. Demo:
+  built. Give this skill the **PLAN.md** that /create-implementation-plan wrote and it splits the
+  steps into small tasks. After each task the project still builds and its tests pass. The tasks
+  come in groups, and each group makes one PR. Where the plan allows it, the first group already
+  gives you something to click or run. Once you approve the split, the skill adds the tasks to the
+  end of the plan, each with a check that confirms it is done and a suggested commit subject. The
+  plan's own text stays as it was. Demo:
 
 ```
 > /split-plan-tasks 1234-users.PLAN.md
@@ -1002,40 +1005,39 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ⏺ All 6 steps done. Lint, tests and build passing.
 ```
 
-- execute-plan-tasks (added 2026-10-13), two paragraphs: (1) Run it on a plan that
-  /split-plan-tasks broke into tasks, in a fresh session for each task. The session
-  does that task and nothing beyond it, and runs the task's own done check as well as your
-  project's checks. Then you review and commit: it never commits or pushes. If it had to deviate
-  from the plan on the way, it writes the deviation and the reason into a **DECISIONS.md** next to
-  the plan. Then the diagram (four boxes, `website.DESIGN.md`): **PLAN.md** The checklist of tasks
-  that /split-plan-tasks added to the plan. → **Fresh session** It does one task, runs the checks
-  and ticks the task off. Then it stops. → **You** You review the change and commit it. → **Next
-  fresh session** It takes the next unticked task. (2) When a task is done, it prints the command
-  for the next one. When it finishes a group of tasks, which makes one PR, it says so and suggests
-  /self-review first. If the task's approach fails a second time, it stops and recommends going
-  back to the plan: /create-implementation-plan to plan again from the requirements, or
-  /harden-artifact to have a fresh session check the plan. Demo:
+- execute-plan-tasks (added 2026-10-13), two paragraphs: (1) Run it on a plan that /split-plan-tasks
+  broke into tasks, in a fresh session for each task. The session does that task and nothing beyond
+  it, then runs the check the plan gives for it and your project's own checks. Then you review and
+  commit: the agent never commits or pushes. If it has to make a small deviation from the plan, it
+  writes down what changed and why in a **DECISIONS.md** next to the plan. Then the diagram (four
+  boxes, `website.DESIGN.md`): **PLAN.md** The checklist of tasks that /split-plan-tasks added to
+  the plan. → **Fresh session** It does one task, runs the checks and ticks the task off. Then it
+  stops. → **You** You review the change and commit it. → **Next fresh session** It takes the next
+  unticked task. (2) When a task is done, you get the command for the next one. A finished group of
+  tasks makes one PR, so the skill suggests running /self-review before the next group starts. If a
+  task's approach fails twice, or the task needs a bigger change than the plan describes, the agent
+  stops and recommends going back to the plan: /create-implementation-plan to plan again from the
+  requirements, or /harden-artifact to have a fresh session check the plan. Demo:
 
 ```
 > /execute-plan-tasks 1234-users.PLAN.md
 ⏺ Task 1.1: add the export endpoint. Steps 2 and 3, satisfies AC-1
 ✻ Implementing the endpoint…
-✻ Running the done check, lint and tests…
+✻ Running the task's check, lint and tests…
 ⏺ Ticked 1.1 in 1234-users.PLAN.md. Changed export.controller.ts and
   export.service.ts
 ⏺ Commit once reviewed: feat(users): add the CSV export endpoint
 ⏺ (muted) Next: /clear, then /execute-plan-tasks 1234-users.PLAN.md 1.2
 ```
 
-- handover: A reviewer who sees only the diff has to reconstruct the reasoning behind it. Give this
-  skill a ticket id, or nothing for the current task, and it finds the task's planning files. It
-  collects the decisions made along the way, in the ticket, the planning files and the session
-  itself, and compares the plan with the actual diff. It never makes up a reason: when nothing
-  explains a deviation from the plan, it asks you once, and flags it for the reviewer if there is
-  still no answer. Then it writes a **HANDOVER.md**: a PR title and a description ready to paste,
-  with the decisions worth knowing, where to look and what is still open. If your repo has a PR
-  template, it fills that in instead, and ticks only the boxes it can back up. Page link
-  (`target="_blank"`): [Read more about handover
+- handover, two paragraphs: (1) A reviewer who sees only the diff has to reconstruct the reasoning
+  behind it. Give this skill a ticket id, or nothing for the current task. It collects the decisions
+  made along the way from the ticket, the planning files and the session itself, and compares the
+  plan with the actual diff. It never makes up a reason: when nothing explains a deviation from the
+  plan, it asks you once, and if there is still no answer, it flags the gap for the reviewer. (2)
+  The result is a **HANDOVER.md** with the PR title and the description, which also says what is
+  still open. If your repo has a PR template, the description follows it, and the skill ticks only
+  the boxes it can back up. Page link (`target="_blank"`): [Read more about handover
   →](https://medium.com/engineering-in-the-age-of-ai/the-missing-step-in-agentic-coding-the-handover-d1963c3d2c1d).
   Demo:
 
@@ -1043,16 +1045,16 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 > /handover 1234
 ✻ Reading the task's planning files, the related ticket and the diff…
 ⏺ Found the ticket, requirements and plan for 1234-users
-⏺ One thing the plan doesn't cover: the retry in exporter.ts:88
-  ❯ 1. Ask me why it's there (recommended)
-    2. Flag it as unexplained
+⏺ The plan doesn't cover the retry in exporter.ts:88. Why is it there?
+  ❯ 1. I'll explain it (recommended)
+    2. I don't know, flag it for the reviewer
 > 2
 ⏺ Saved 1234-users.HANDOVER.md, ready to paste as your PR description
 ```
 
 - create-manual-test-instructions ("Optional last step:" prefix dropped): Run it when you want to
   test your own change by hand, or when QA needs the test steps. The **MANUAL-TEST.md** it writes is
-  short and says what changed, how to reach the affected area, the behavior before and after, and
+  short and covers what changed, how to reach the affected area, the behavior before and after, and
   what to verify, edge cases included. Demo:
 
 ```
@@ -1062,18 +1064,16 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
   can follow it
 ```
 
-- review-ticket, two paragraphs, the second: Want to be sure you understood the feature before you
-  build it? Run /verify-understanding on the review. And when the code already seems to do what the
-  ticket asks, the review suggests /check-ticket-implementation as the next step. The first: Run it
-  before a refinement meeting with your team, or just before you start on a ticket. It compares the
-  ticket with the codebase and tells you whether the ticket is ready to be picked up. It also lists
-  the questions worth putting to whoever owns the requirements. Before a question makes the list,
-  the skill looks for its answer in the code, the tracker, the designs and the docs, and drops the
-  question when it finds one. If a gap is for another team or another repo to fix, you get a message
-  ready to send to its owner. It all goes into a **TICKET-REVIEW.md** next to the ticket, along with
-  a walkthrough of the feature in the voice of a senior developer briefing a colleague.
-  /refine-ticket picks that file up later and starts from whether those questions got an answer.
-  Demo:
+- review-ticket, two paragraphs, the second: To check that you understood the feature before you
+  build it, run /verify-understanding on the review. /refine-ticket reads the review too, and first
+  checks with you whether its questions have been answered. When the code already seems to do what
+  the ticket asks, the review suggests /check-ticket-implementation as the next step. The first: Run
+  it before a refinement meeting with your team, or just before you start on a ticket. It compares
+  the ticket with the codebase, then writes a walkthrough of the feature in the voice of a senior
+  developer briefing a colleague. It lists only the questions worth taking to whoever owns the
+  requirements: small details that are easy to change later are left out, and so is any question the
+  skill can answer itself from the code, the tracker, the designs or the docs. If a gap belongs to
+  another team or another repo, you get a message ready to send to its owner. Demo:
 
 ```
 > /review-ticket 1234-users.TICKET.md
@@ -1087,37 +1087,34 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 
 - verify-understanding (added 2026-10-09), two paragraphs: (1) Most skills in the toolkit write
   files for the next agent session. This one is for you. Run it on the **TICKET-REVIEW.md** that
-  /review-ticket wrote, right after the review or days later just before you start coding. It asks
+  /review-ticket wrote, right after the review, or days later, just before you start coding. It asks
   you to explain the feature in your own words: who uses it, what they see and do, why it exists,
-  and what each ticket adds. Then it asks about one weak spot at a time and corrects you, using
-  only the review and the tickets. When they don't settle a point, it says so and does not make up
-  an answer. It is like the last chat with your product owner before development starts. (2) It
-  writes no files: the conversation is the point. At the end it gives you the /refine-ticket
-  command for each ticket. Demo:
+  and what each ticket adds. Then it asks about one weak spot at a time and corrects you, using only
+  the review and the tickets. When they don't settle a point, it says so instead of making up an
+  answer. Think of it as the last chat with your product owner before development starts. (2) It
+  writes no files. At the end it gives you the /refine-ticket command for each ticket. Demo:
 
 ```
 > /verify-understanding 1234-users.TICKET-REVIEW.md
 ⏺ Tell me about this feature in your own words: who uses it, what they
   do with it, and why it exists.
 > Admins export the user list so support can find inactive accounts
-⏺ Almost. The review says finance uses the export for license billing,
-  not support. So who needs it to be right every month?
-> Finance, so deleted users must not show up in it
+⏺ Almost. The review says the export is there to bill licenses every
+  month, not for support. So who relies on it?
+> Finance. They bill per user, so deleted users must not show up in it
 ⏺ Right, that covers who uses it and why. Still open: the review
   doesn't say whether users deleted mid-month count for that month's
   bill. Ask your product owner before you start.
 ⏺ (muted) Next: /refine-ticket 1234-users.TICKET.md
 ```
 
-- check-ticket-implementation (added 2026-08-07), two paragraphs: (1) Useful when you pick up a
+- check-ticket-implementation (added 2026-08-07), two paragraphs: (1) Run it when you pick up a
   branch someone else started, or before you call a ticket finished. It splits the ticket into
   individual requirements and checks each one against the code. Each requirement gets its own
-  verdict (done, partially done, not done, or not verifiable from the code) with a short note and
-  the **file:line** where it was checked. (2) The report
-  goes into a **TICKET-STATUS.md**. It starts with the count of each verdict and the requirements
-  that need attention. Give it a ticket link and it fetches the ticket first, with /fetch-ticket.
-  Apart from that, the report is the only file it writes: your code and the ticket stay untouched.
-  Demo:
+  verdict, with a short note and the **file:line** where it was checked. (2) The report goes into a
+  **TICKET-STATUS.md**. It starts with the count of each verdict and the requirements that need
+  attention. Give it a ticket link and it fetches the ticket first, with /fetch-ticket. Apart from
+  that, the report is the only file it writes: your code and the ticket stay untouched. Demo:
 
 ```
 > /check-ticket-implementation 1234-users.TICKET.md
@@ -1131,59 +1128,55 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 - **plans-directory** (rule on /task-workflow, added 2026-10-10, no demo), after the Extra workflow
   skills rows and before the workflow band section: Opt-in rule that makes every session save its
   planning documents to the same place: one folder per task in the project's planning directory,
-  **.agents/plans/** (mono) by default, with file names that say what each file is. Most skills
-  that save a planning file, such as /fetch-ticket, /refine-ticket and /handover, already work this
-  way: **1234-users.TICKET.md** (mono) and **1234-users.HANDOVER.md** (mono) both go into
-  **.agents/plans/1234-users/** (mono). With the rule installed, the agent does the same for
-  any other planning document it writes, like a design note or an investigation. If your project
-  already has a planning directory of its own, the agent uses that one.
-  `./install-opinionated-rules.sh` installs it along with all the other rules, or you can pick
-  only the ones you want.
-- ensure-self-contained-doc (added 2026-11-23, demo 2026-12-21), two paragraphs: (1) Wrote a
-  **REQUIREMENTS.md**, a **PLAN.md**, a brief or a saved prompt for a fresh session? Before you
-  close the session that wrote it, run **/ensure-self-contained-doc** (mono) on it. A sub-agent
-  with a clean context plans the work from the document and your project, as the next session would.
-  The sub-agent can't open the ticket or notes the document was written from, unless the document
-  links to them, and it reports what it had to ask or guess. Your session still knows the answers,
-  so it fills in only what the next session needs and asks you what it does not know, one question at a time.
-  Then the diagram (four boxes, `website.DESIGN.md`): **Writing session** The session that wrote
-  the document. It still knows everything the document was written from. → **Fresh reader** A
-  sub-agent plans the work from the document. It cannot open the ticket or the notes behind it,
-  unless the document links to them. →
-  **Its report** What it had to ask, what it had to guess, and where the document contradicts
-  itself. → **Writing session** It fills in only what the next session needs, and asks you what it
-  does not know. (2) It never checks whether the document's claims are true. That takes a session
-  that didn't write it, and /harden-artifact does it for a **REQUIREMENTS.md** or **PLAN.md**. Demo:
+  **.agents/plans/** (mono) by default, with file names that say what each file is. Most skills that
+  save a planning file, such as /fetch-ticket, /refine-ticket and /handover, already work this way:
+  **1234-users.TICKET.md** (mono) and **1234-users.HANDOVER.md** (mono) both go into
+  **.agents/plans/1234-users/** (mono). With the rule installed, the agent does the same for any
+  other planning document it writes, like a design note or an investigation. If your project already
+  has a planning directory of its own, the agent uses that one. `./install-opinionated-rules.sh`
+  installs this rule along with all the others, or you can pick only the ones you want.
+- ensure-self-contained-doc (added 2026-11-23, demo 2026-12-21), two paragraphs: (1) Run
+  /ensure-self-contained-doc on a **REQUIREMENTS.md**, a **PLAN.md**, a brief or a saved prompt
+  before you close the session that wrote it: that session still knows what the document leaves out,
+  and the next one won't. Then the diagram (four boxes, `website.DESIGN.md`): **Writing session**
+  The session that wrote the document. It still knows everything the document was written from. →
+  **Fresh reader** A sub-agent plans the work from the document and your project. It cannot open the
+  ticket or the notes behind it, unless the document links to them. → **Its report** What it had to
+  ask, what it had to guess, and where the document contradicts itself. → **Writing session** It
+  fills in only what the next session needs, and asks you what it does not know. (2) The skill never
+  checks whether the document's claims are true. For a **REQUIREMENTS.md** or **PLAN.md**, that is
+  the job of /harden-artifact, which you run in a session that didn't write the document. Demo:
 
 ```
 > /ensure-self-contained-doc 1234-users.PLAN.md
 ⏺ (muted) Next session: "Execute the plan 1234-users.PLAN.md", without
   1234-users.TICKET.md and 1234-users.REQUIREMENTS.md
-✻ A fresh reader plans the work from the plan alone…
+✻ A fresh reader plans the work from this file and the project…
 ⏺ 2 questions, no contradictions, no assumptions
-⏺ Added to Step 3: deleted users are the rows with deleted_at set
+⏺ Added to Step 3: one row per user, even with several licenses
 ⏺ Who sees the export button?
   ❯ 1. Admins only, like the rest of the users page (recommended)
     2. Admins and support
 > 1
 ✻ Round 2: a new reader on the updated plan…
 ⏺ 2 rounds ran, the second changed nothing.
-⏺ Added · "Which users count as deleted?" → Step 3: "Deleted users are
-  the rows with deleted_at set."
+⏺ Added · "One row per user or per license?" → Step 3: "One row per
+  user, even with several licenses."
 ⏺ Yours · "Who sees the export button?" → Step 4: "Only admins see the
   export button."
 ```
 
 - grill-me (Productivity; added 2026-10-09, demo 2026-12-21; page link `target="_blank"`: [See the
-  original by Matt Pocock →](https://github.com/mattpocock/skills)): The same interview that
-  /refine-ticket and /create-implementation-plan run, as a skill of its own. Say **grill me**
-  (mono) to stress-test a plan, design or idea before you build on it. The agent looks up the
-  facts in the code and asks you only for the decisions. At the end you get a short list of the
-  settled decisions to paste into your plan or ticket. If you want a **REQUIREMENTS.md** instead,
-  use /refine-ticket. Second paragraph (credit): This skill was originally created by [Matt
+  original by Matt Pocock →](https://github.com/mattpocock/skills)), three paragraphs: (1) Say
+  **grill me** to stress-test a plan, a design or an idea before you build on it. The agent looks up
+  the facts in the code and asks you only for the decisions. At the end you get a short list of the
+  settled decisions to paste into your plan or ticket. (2) To get a file instead, use
+  /refine-ticket: it runs the same interview on a ticket or a raw idea and saves a
+  **REQUIREMENTS.md**. /create-implementation-plan then does the same for the technical decisions
+  and saves a **PLAN.md**. (3, credit) This skill was originally created by [Matt
   Pocock](https://github.com/mattpocock) (`target="_blank"`). We adapted it slightly for this
-  toolkit: it words its questions with /explain-in-simple-language, so they are easy
-  to follow. Demo:
+  toolkit: the agent words its questions with /explain-in-simple-language when that skill is
+  installed, so they are easy to follow. Demo:
 
 ```
 > grill me: a nightly job that emails a CSV export of all users
@@ -1200,14 +1193,13 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ⏺ · No new users: still emailed, so a missing email means a broken job
 ```
 
-- prepare-prompt (Productivity; added 2026-10-09, demo 2026-12-21): /refine-ticket,
-  /create-implementation-plan, /harden-artifact and other skills on the [task
-  workflow](`/task-workflow/`) page each end with a ready command for the next session. For anything
-  else, this skill writes the prompt you paste into a fresh session to continue the work, check
-  it, or pick up what was left open. It keeps only what the next session can't find on its own,
-  points to files instead of pasting them, and checks every path and command it prints. When the
-  next session is meant to check the work, the prompt leaves out this session's own conclusions,
-  so they can't influence the check. Demo:
+- prepare-prompt (Productivity; added 2026-10-09, demo 2026-12-21), two paragraphs: (1) Run it when
+  you want a fresh session to continue your work, check it, or pick up what was left open. The
+  prompt points to files instead of pasting them, and the skill checks every path and command in it.
+  When the next session is meant to check the work, the prompt leaves out your current session's own
+  conclusions, so they can't influence the check. (2) You don't need it between the phases of the
+  [task workflow](`/task-workflow/`): skills like /refine-ticket, /create-implementation-plan and
+  /harden-artifact already end with a ready command for the next session. Demo:
 
 ```
 > /prepare-prompt a fresh session should check the export fix
@@ -1220,12 +1212,16 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
   ```
 ```
 
-- generate-lessons (Productivity; added 2026-12-21; page link `target="_blank"`:
-  [See the original by Matt Pocock →](https://github.com/mattpocock/skills)), three paragraphs:
-  (1) It first asks why you want to learn the topic and keeps your answer in a **MISSION.md**, so every lesson serves your goal. Then it collects trusted sources to teach from, so the lessons don't depend on what the model happens to remember. (2) Each run writes one short HTML lesson, with diagrams and a quiz. The lessons are saved in a workspace folder that also keeps your notes and a record of what you learned, so the next lesson starts from what you already know. (3, credit) This skill is adapted from the
-  **teach** (mono) skill by [Matt Pocock](https://github.com/mattpocock) (`target="_blank"`).
-  Every text it writes, in the lessons and in chat, follows /explain-in-simple-language, so the
-  lessons stay easy to follow. Demo:
+- generate-lessons (Productivity; added 2026-12-21; page link `target="_blank"`: [See the original
+  by Matt Pocock →](https://github.com/mattpocock/skills)), three paragraphs: (1) It first asks why
+  you want to learn the topic and keeps your answer in a **MISSION.md**, so every lesson serves your
+  goal. Then it collects trusted sources to teach from, so the lessons don't depend on what the
+  model happens to remember. (2) Each run writes one lesson and saves it in a workspace folder. The
+  folder also keeps your preferences and a record of what you learned, so the next lesson starts
+  from what you already know. (3, credit) This skill is adapted from the **teach** (mono) skill by
+  [Matt Pocock](https://github.com/mattpocock) (`target="_blank"`). It applies
+  /explain-in-simple-language to everything it writes, in the lessons and in chat, so you understand
+  it on the first read. Demo:
 
 ```
 > /generate-lessons reading Postgres query plans
@@ -1237,13 +1233,19 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 ⏺ Saved MISSION.md and RESOURCES.md, led by the Postgres docs on
   EXPLAIN
 ✻ Writing the first lesson, with a diagram and a quiz…
-⏺ To open it: open lessons/0001-read-a-query-plan.html
-⏺ 3 lessons planned. The start page's short path takes 6 minutes
+⏺ Lesson 1 is ready: open lessons/0001-read-a-query-plan.html
+⏺ 3 lessons planned. The overview page and the summary of lesson 1 take
+  6 minutes
 ```
 
-- run-nx-checks (no category; added 2026-12-21), two paragraphs: (1) Your uncommitted edits count as part of the change. If the change affects too many projects, the skill skips type-checking, tests and the build, and lists those projects so you can run it again on a single one. (2) It fixes only the failures that need no decision from you, like a lint auto-fix or a missing import, and runs the step again. A test that
-  may have found a real bug stays as it is. The final report names every target, every failure
-  it left and every file it changed. Demo:
+- run-nx-checks (no category; added 2026-12-21), two paragraphs: (1) Run it before you commit, or
+  ask for it in the prompt that executes your plan. Your uncommitted edits count as part of the
+  change. If the change affects too many projects, the skill skips type-checking, tests and the
+  build, and lists those projects so you can run it again on a single one. (2) It fixes only the
+  failures that need no decision from you, like an auto-fixable lint error or a missing import, then
+  runs the step again. A failing test that may have found a real bug stays as it is, so you can
+  decide what to do. The final report covers every target, every failure it left open and every file
+  it changed. Demo:
 
 ```
 > /run-nx-checks
@@ -1267,9 +1269,9 @@ it cannot find out by reading, it asks you instead of guessing. No ticket yet? G
 - Page `/about` — title `About us · agent-toolkit`; meta description `agent-toolkit is made by
   Engineering in the Age of AI: free, MIT-licensed skills and rules, each used, tested and
   refined in real-world projects.` Reached only via the nav (§0).
-- h1 `About us`, h2 `Engineering in the Age of AI`; intro (muted): Engineering in the Age of AI
-  is a publication and community exploring the craft of software engineering as AI joins the
-  team. agent-toolkit is the part we practice daily: every skill and rule is used, tested and
+- h1 `About us`, h2 `Engineering in the Age of AI`; intro (muted): Engineering in the Age of AI is a
+  publication and community exploring the craft of software engineering as AI joins the team.
+  agent-toolkit is how we put that craft into practice: every skill and rule is used, tested and
   refined in real-world projects.
 - Three channel cards (§2b card look, external links, `target="_blank"`, 3-col on desktop);
   the action is the card's mono blue bottom line:
@@ -1298,53 +1300,53 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
 
 | skill | line | meta |
 |---|---|---|
-| agentify-project | gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and the right gitignore entries, and you can run it again as an audit | gives a project a lean, agent-neutral setup and doubles as an audit when you run it again |
-| attach-to-ticket | adds a screenshot or file to a fetched ticket, for example an attachment /fetch-ticket could not download: saved next to the ticket file and referenced from it | saves a screenshot or file you paste next to the ticket file and references it there |
+| agentify-project | gets your project ready for AI agents, whichever ones your team uses: a short AGENTS.md index, shared skills and the right gitignore entries, in a lean setup you can audit at any time | gets your project ready for AI agents, with one lean setup the whole team can share |
+| attach-to-ticket | saves a screenshot or file next to a fetched TICKET.md and references it there, or fills in an attachment /fetch-ticket could not download | saves a screenshot or file next to a fetched TICKET.md and references it there |
 | check-ticket-implementation | checks how much of a ticket is already built, marking each requirement done, partial, not done or not verifiable in a TICKET-STATUS.md | checks how much of a ticket is already built and marks each requirement in a TICKET-STATUS.md |
 | compact-docs-writer | writes or rewrites a doc in as few words as possible, without losing any rule or intent |  |
 | compact-skill-creator | creates or edits skills, keeping them lean and effective |  |
-| context-checkup | audits what auto-loads into your context window before you even type and suggests reversible trims |  |
+| context-checkup | audits what auto-loads into your context window before you even type, and suggests reversible trims |  |
 | create-implementation-plan | defines the HOW: settles the technical decisions with you and writes a PLAN.md a fresh session can execute | settles the technical decisions with you and writes a PLAN.md a fresh session can execute |
 | create-manual-test-instructions | turns a ticket, its requirements or a code change into a MANUAL-TEST.md that someone who did not write the change can follow | turns a ticket, its requirements or a code change into a MANUAL-TEST.md a tester can follow |
-| ensure-self-contained-doc | makes sure a document you wrote for a fresh session stands on its own: a sub-agent with a clean context plans the work from it, and the session that wrote it fills the gaps it reports | makes sure a document you wrote for a fresh session stands on its own |
+| ensure-self-contained-doc | makes sure a document written for a fresh session stands on its own: a sub-agent with a clean context plans the work from it and reports what is missing, and the session that wrote it fills the gaps | makes sure a document you wrote for a fresh session stands on its own |
 | execute-plan-tasks | implements one task of the PLAN.md checklist, runs your project's checks, ticks the task off and stops, so you can review and correct each change before the next task starts | implements one task of the PLAN.md checklist, then stops so you can review and correct the change |
-| explain-in-simple-language | rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read | rewords answers, recaps and documents so they are understood on the first read |
-| extract-pr-review-rules | lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and saves the ones you keep in your project's docs with /self-improve | collects the conventions your reviewers enforce in PR comments and saves the ones you keep in your docs |
-| fetch-pr-review | collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on |  |
-| fetch-ticket | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a local TICKET.md, with its attachments |
-| fresh-eyes-review | a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses | has a sub-agent with a clean context review a changeset and report back what the session that wrote it misses |
+| explain-in-simple-language | makes your agent explain things in plain words, so its answers, questions and documents are clear on the first read | makes your agent explain things in plain words, so you understand them on the first read |
+| extract-pr-review-rules | lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and uses /self-improve to add the ones you approve to your project's docs | collects the conventions reviewers enforce in PR comments and adds the ones you approve to your docs |
+| fetch-pr-review | collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to triage with /refine-pr-review |  |
+| fetch-ticket | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of linked tickets | downloads a ticket from Jira, GitHub, Azure DevOps or similar into a local TICKET.md, with its attachments |
+| fresh-eyes-review | a sub-agent with a clean context reviews a change and catches what the session that wrote it misses | has a sub-agent with a clean context review a change and catch what the session that wrote it misses |
 | generate-lessons | teaches you a new topic over many sessions: short HTML lessons in simple language, with diagrams and quizzes, saved in a workspace that keeps your goal and what you learned | teaches you a new topic over many sessions with short HTML lessons in simple language |
 | grill-me | interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every open point is settled | interviews you about any plan, design or idea, one question at a time, until every open point is settled |
 | handover | packages a finished change as a PR description ready to paste: what it does and why, the decisions worth knowing, where to look | packages a finished change as a PR description ready to paste, so reviewers get the decisions behind the diff |
 | harden-artifact | checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide what to do with each finding that holds up | checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session |
-| maintainer-review | reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead | reviews someone else's PR as the maintainer deciding whether it merges |
+| maintainer-review | reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead | reviews someone else's PR as the maintainer deciding whether it merges, posting nothing without your go-ahead |
 | memory-doctor | cleans up the memory your agent keeps accumulating on its own, moving each entry to a place you control or archiving it | cleans up your agent's memory, moving each entry to a place you control or archiving it |
-| prepare-prompt | writes the prompt that hands this session's work to a fresh session, with only what that session can't find on its own | writes the prompt that hands this session's work to a fresh session |
+| prepare-prompt | writes the prompt you paste into a fresh session to hand your work over, with only what that session can't find on its own | writes the prompt you paste into a fresh session to hand your work over |
 | refine-pr-review | triages the feedback on your PR with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md | triages the feedback on your PR with you, comment by comment, drafting the replies |
 | refine-ticket | defines the WHAT: checks the ticket, or a raw idea, against the codebase, settles the open decisions with you and saves a REQUIREMENTS.md | checks a ticket or a raw idea against the code, settles the open decisions with you and saves a REQUIREMENTS.md |
 | review-code-assistant | prepares your review of a PR or branch: evidence-backed comments with file and line, nothing posted |  |
-| review-ticket | triages a ticket or a ticket set before anyone picks it up: a verdict, a feature walkthrough and the questions worth raising, saved in a TICKET-REVIEW.md | triages a ticket or a ticket set before anyone picks it up and saves the questions worth raising |
+| review-ticket | tells you whether a ticket or a set of related tickets is ready to be picked up, and saves a feature walkthrough and the questions worth raising in a TICKET-REVIEW.md | tells you whether a ticket is ready to be picked up and lists the questions worth raising |
 | run-nx-checks | formats, lints, type-checks, tests and builds the projects your change affects, fixes the failures that need no decision from you and reports the rest. Not on Nx? Leave it out with `./install.sh --exclude run-nx-checks` (chip: Nx workspaces only) | formats, lints, type-checks, tests and builds the Nx projects your change affects and fixes the clear-cut failures |
 | self-improve | makes your agents learn from their own mistakes, saving each lesson in the skill, doc or check where it belongs |  |
-| self-review | gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, you decide what to do with each finding, and a short SELF-REVIEW.md goes into the PR | gets your branch merge-ready before you ask for a review, with a sub-agent that has a clean context |
+| self-review | gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, then you decide what to do with each finding and get a short SELF-REVIEW.md to paste into the PR | gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it first |
 | split-plan-tasks | breaks a PLAN.md into small tasks you can review and commit on their own, grouped into PRs, and adds them to the plan as a checklist once you approve | breaks an implementation plan into small tasks you can review and commit on their own, grouped into PRs |
 | use-conversational-language | gives your agent a human voice for PR comments, chat replies, commit messages and code comments, so they read as if you typed them | gives your agent a human voice, so PR comments and commit messages read as if you typed them |
-| verify-understanding | a teach-back chat over a TICKET-REVIEW.md: you explain the feature in your own words, the agent probes and corrects | runs a teach-back chat over a TICKET-REVIEW.md: you explain the feature, the agent probes and corrects |
+| verify-understanding | checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you from the TICKET-REVIEW.md | has you explain a feature in your own words and corrects you before you build it |
 
 Rule lines:
 
 | rule | line |
 |---|---|
 | compact-governing-docs | every edit to a skill or governing doc goes through /compact-skill-creator or /compact-docs-writer first |
-| git-read-only-by-default | no commits, pushes or resets unless you asked for them |
+| git-read-only-by-default | no commits, pushes or resets unless you explicitly ask for them |
 | no-ai-attribution | no AI co-author, session link or "generated with" footer in your commits and pull requests |
-| no-nonsense-comments | only comments a future reader with zero context still needs |
+| no-nonsense-comments | only the code comments a future reader needs, none that restate the code or mention your session |
 | plans-directory | every session saves its planning documents to the same place: one folder per task in the project's planning directory, .agents/plans/ by default |
 | read-other-repos-governing-docs | before the agent edits another repo, it reads and follows that repo's AGENTS.md or CLAUDE.md, since those load on their own only in the project you're working in |
-| self-contained-docs | planning docs, and prompts that hand work to a fresh session, carry everything that session needs and nothing more |
+| self-contained-docs | planning docs and prompts written for a fresh session carry everything that session needs and nothing more |
 | self-improve-on-correction | when you correct the agent on something a skill or governing doc covers, it offers to capture the lesson with /self-improve |
-| write-realistic-texts | applies use-conversational-language to texts other people read, and shows you the wording before anything is posted |
-| write-simple-explanations | applies explain-in-simple-language whenever the agent asks you something, explains, recaps or writes a document a person reads |
+| write-realistic-texts | applies /use-conversational-language to texts that should read as if you typed them, like PR comments and commit messages, and shows you the wording before anything is posted |
+| write-simple-explanations | applies /explain-in-simple-language whenever the agent asks you a question, explains something, gives you a recap or writes a document people read, like a ticket review or test steps |
 | use-my-mothertongue | a rule you copy and fill in yourself: your agent talks to you in your own language, while everything it writes into the project stays in English |
 
 ## 17. 404 page (2026-12-21)

@@ -52,7 +52,7 @@ const categoryPages = [
     slug: 'context-hygiene',
     title: 'Context hygiene · agent-toolkit',
     description:
-      "Keep your AI agent's context window sharp: check what auto-loads before you even type, optimize it, and give your project a lean agent setup.",
+      "Keep your AI agent's context window sharp: check what auto-loads before you even type, optimize it, clean up your agent's memory and give your project a lean setup.",
     pageTitle: 'Context hygiene skills',
     heading: 'Keep your AI agent&#39;s context window sharp',
     casts: ['05-context-checkup.cast'],
@@ -60,10 +60,10 @@ const categoryPages = [
   },
   {
     slug: 'skills-docs-authoring',
-    title: 'Skills &amp; docs authoring · agent-toolkit',
+    title: 'Skill &amp; doc authoring · agent-toolkit',
     description:
       'Write compact, effective skills and governing docs, and let your agents learn from their own mistakes, so they get smarter over time.',
-    pageTitle: 'Skills &amp; docs authoring',
+    pageTitle: 'Skill &amp; doc authoring',
     heading: 'Write compact skills and docs, and let your agents learn from their own mistakes',
     casts: ['06-self-improve.cast'],
     links: [`${MEDIUM}/my-approach-to-agentic-skills-e08dc6c0d1cd`],
@@ -72,9 +72,9 @@ const categoryPages = [
     slug: 'talking-to-humans',
     title: 'Talking to humans · agent-toolkit',
     description:
-      'Make your AI agents write texts that read as if you typed them, and explanations people understand on the first read, even in a second language.',
+      'Make your AI agents write texts that read as if you typed them, and explanations that are clear on the first read, even for non-native speakers.',
     pageTitle: 'Talking to humans',
-    heading: 'Generate texts that sound natural and are easy to read',
+    heading: 'Make your agent&#39;s writing natural and easy to read',
     casts: [],
     links: [MOTHERTONGUE_DOC],
   },

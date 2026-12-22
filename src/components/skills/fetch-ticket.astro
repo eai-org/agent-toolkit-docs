@@ -2,13 +2,12 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Every task starts with a ticket. Once the ticket is a local file, no later session has to
-  fetch it again. For a private tracker, your agent needs its MCP server connected first, or the
-  <b class="sk">gh</b> CLI for GitHub. No tracker? Write the <b class="sk">TICKET.md</b> by hand,
-  and the next skills work with it the same way. If the skill can't download an attachment, it
-  flags it, so you can add it with <SkillLink name="attach-to-ticket" />.
+  Once the ticket is a local file, no later session has to fetch it again. For a private tracker, connect its MCP server to your agent first (for GitHub, the
+  <b class="sk">gh</b> CLI works too). No tracker? Write the <b class="sk">TICKET.md</b> by hand,
+  and the next skills work with it the same way. If an attachment can't be downloaded, the skill
+  warns you, and you can add the file yourself with <SkillLink name="attach-to-ticket" />.
 </p>
 <p class="text-muted">
-  When the file is saved, it prints the <SkillLink name="refine-ticket" /> command that starts
-  the next phase in a fresh session.
+  Once the ticket is saved, the skill prints the <SkillLink name="refine-ticket" /> command to run
+  in a fresh session.
 </p>

@@ -1,10 +1,12 @@
 <p class="text-muted">
-  Your uncommitted edits count as part of the change. If the change affects too many projects, the
+  Run it before you commit, or ask for it in the prompt that executes your plan. Your uncommitted
+  edits count as part of the change. If the change affects too many projects, the
   skill skips type-checking, tests and the build, and lists those projects so you can run it again
   on a single one.
 </p>
 <p class="text-muted">
-  It fixes only the failures that need no decision from you, like a lint auto-fix or a missing
-  import, and runs the step again. A test that may have found a real bug stays as it is. The
-  final report names every target, every failure it left and every file it changed.
+  It fixes only the failures that need no decision from you, like an auto-fixable lint error
+  or a missing import, then runs the step again. A failing test that may have found a real bug
+  stays as it is, so you can decide what to do. The final report covers every target, every
+  failure it left open and every file it changed.
 </p>

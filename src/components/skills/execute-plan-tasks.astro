@@ -10,16 +10,17 @@ const steps = [
 ---
 <p class="text-muted">
   Run it on a plan that <SkillLink name="split-plan-tasks" /> broke into tasks, in a fresh
-  session for each task. The session does that task and nothing beyond it, and runs the
-  task's own done check as well as your project's checks. Then you review and commit: it never
-  commits or pushes. If it had to deviate from the plan on the way, it writes the deviation
-  and the reason into a <b class="sk">DECISIONS.md</b> next to the plan.
+  session for each task. The session does that task and nothing beyond it, then runs the check the
+  plan gives for it and your project's own checks. Then you review and commit: the agent never
+  commits or pushes. If it has to make a small deviation from the plan, it writes down what changed
+  and why in a <b class="sk">DECISIONS.md</b> next to the plan.
 </p>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  When a task is done, it prints the command for the next one. When it finishes a group of tasks,
-  which makes one PR, it says so and suggests <SkillLink name="self-review" /> first. If the
-  task's approach fails a second time, it stops and recommends going back to the plan:
+  When a task is done, you get the command for the next one. A finished group of tasks makes one PR,
+  so the skill suggests running <SkillLink name="self-review" /> before the next group starts. If a
+  task's approach fails twice, or the task needs a bigger change than the plan describes, the
+  agent stops and recommends going back to the plan:
   <SkillLink name="create-implementation-plan" /> to plan again from the requirements, or
   <SkillLink name="harden-artifact" /> to have a fresh session check the plan.
 </p>

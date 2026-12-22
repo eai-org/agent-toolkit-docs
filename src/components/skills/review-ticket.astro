@@ -3,19 +3,17 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   Run it before a refinement meeting with your team, or just before you start on a ticket. It
-  compares the ticket with the codebase and tells you whether the ticket is ready to be picked up.
-  It also lists the questions worth putting to whoever owns the requirements. Before a question
-  makes the list, the skill looks for its answer in the code, the tracker, the designs and the docs,
-  and drops the question when it finds one. If a gap is for another team or
-  another repo to fix, you get a message ready to send to its owner. It all goes into a
-  <b class="sk">TICKET-REVIEW.md</b> next to the ticket, along with a walkthrough of the feature in
-  the voice of a senior developer briefing a colleague.
-  <SkillLink name="refine-ticket" /> picks that file up later and starts from whether those
-  questions got an answer.
+  compares the ticket with the codebase, then writes a walkthrough of the feature in the voice of a
+  senior developer briefing a colleague. It lists only the questions worth taking to
+  whoever owns the requirements: small details that are easy to change later are left out, and so is
+  any question the skill can answer itself from the code, the tracker, the designs or the docs. If a
+  gap belongs to another team or another
+  repo, you get a message ready to send to its owner.
 </p>
 <p class="text-muted">
-  Want to be sure you understood the feature before you build it? Run
-  <SkillLink name="verify-understanding" /> on the review. And when the code already seems to do
-  what the ticket asks, the review suggests <SkillLink name="check-ticket-implementation" /> as the
-  next step.
+  To check that you understood the feature before you build it, run
+  <SkillLink name="verify-understanding" /> on the review. <SkillLink name="refine-ticket" /> reads
+  the review too, and first checks with you whether its questions have been answered. When the code
+  already seems to do what the ticket asks, the review suggests
+  <SkillLink name="check-ticket-implementation" /> as the next step.
 </p>

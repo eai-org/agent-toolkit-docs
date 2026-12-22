@@ -51,11 +51,11 @@ d('homepage', () => {
   const ORDER = [
     'a star on GitHub',
     'Different projects, same repetitive tasks',
-    'Skills by group',
+    'Skills for everyday software engineering',
     'Core ideas behind every skill',
     'A toolkit, not a framework',
     'Opinionated rules',
-    'Got an issue or an idea? Please report it on GitHub.',
+    'Got an issue or an idea? Tell us on GitHub.',
     'agent-toolkit · MIT',
   ];
 

@@ -7,6 +7,6 @@ events:
     color: pink
   - input: Why do we pass the index here?
     skill: /explain-in-simple-language
-  - spinner: Rewording for the first read…
+  - spinner: Rewording it in simple language…
   - output: 'The class does two jobs: reading the file the user uploads and writing the one they download. The index only matters for the reading job.'
     color: green

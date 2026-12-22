@@ -11,7 +11,7 @@ const { skills } = GROUPS.find((g) => g.slug === 'context-hygiene')!;
 ---
 <Base
   title="Context hygiene · agent-toolkit"
-  description="Keep your AI agent's context window sharp: check what auto-loads before you even type, optimize it, and give your project a lean agent setup."
+  description="Keep your AI agent's context window sharp: check what auto-loads before you even type, optimize it, clean up your agent's memory and give your project a lean setup."
   back
 >
   <PageHeader title="Context hygiene skills" heading="Keep your AI agent's context window sharp">
@@ -20,12 +20,12 @@ const { skills } = GROUPS.find((g) => g.slug === 'context-hygiene')!;
       before the window is full, so load only what the session needs.
     </p>
     <p class="text-muted">
-      Much of that first part is already used up at startup: governing docs, skill descriptions,
-      MCP servers and auto-memory all load before your first message. To keep that load small,
+      Much of that first part is often used up before you even type: governing docs like AGENTS.md,
+      skill descriptions, MCP servers and auto-memory all load at startup. To keep that load small,
       run these three skills from time to time. <SkillLink name="context-checkup" /> measures what
-      loads and suggests trims. <SkillLink name="memory-doctor" /> moves what your agent saved on
-      its own to a place you control, or archives it. <SkillLink name="agentify-project" /> gives
-      your project a lean setup to start from.
+      loads and suggests trims. <SkillLink name="memory-doctor" /> moves what your agent saved in
+      its memory to a place you control, or archives it. <SkillLink name="agentify-project" /> gives
+      your project a lean setup, where detail docs load only when a task needs them.
     </p>
   </PageHeader>
   <LeadDemo skill="context-checkup" />

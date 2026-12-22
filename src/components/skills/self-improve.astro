@@ -2,13 +2,13 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Run it when the agent made a mistake or did not behave the way you want. It proposes the lesson as
-  a diff to the skill, doc or check that should have prevented it, and changes nothing until you
-  approve.
+  Run it when your agent makes a mistake or doesn't behave the way you want. It finds the skill, doc
+  or check (a lint rule, for example) that should have prevented the mistake, or proposes a new one
+  if none fits. Then it shows you the lesson as a diff, and changes nothing until you approve.
 </p>
 <p class="text-muted">
-  Other skills use it too: <SkillLink name="memory-doctor" bare /> moves memory entries into the
-  right doc with it, and <SkillLink name="refine-pr-review" bare />,
-  <SkillLink name="self-review" bare /> and <SkillLink name="harden-artifact" bare /> offer it
+  Other skills use it too: <SkillLink name="memory-doctor" /> moves memory entries into the
+  right doc with it, and <SkillLink name="refine-pr-review" />,
+  <SkillLink name="self-review" /> and <SkillLink name="harden-artifact" /> offer it
   when a review finding shows a lesson worth keeping.
 </p>

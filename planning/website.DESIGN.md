@@ -91,8 +91,8 @@ demos live on the skill pages. Block order:
    code chip → mono line "Other ways to install:" with agentwheel, skills.sh, Claude Code plugin
    and README links → star line (orange ★, link to the repo).
 2. The problem (pink): "Different projects, same repetitive tasks", 3 bullets, quote panel.
-3. What's inside (blue, anchor `#whats-inside`): "Skills by group", seven group cards
-   in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
+3. What's inside (blue, anchor `#whats-inside`): "Skills for everyday software engineering",
+   seven group cards in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
 4. Principles (green): six panes in a 2-col grid, three inline Medium links, no footer link.
 5. Philosophy (green): "A toolkit, not a framework", comparison panels, no quote.
 6. Opinionated rules (pink, short: no heading, no demo, a muted use-my-mothertongue line with
@@ -358,8 +358,8 @@ five leading skills (2, 3, 4, 5, 6) also play on their category page. Scripts ar
     four lines pointing at the branch and the requirements (added 2026-12-21) —
     /skills/prepare-prompt.
 33. generate-lessons on Postgres query plans: the mission and prior-knowledge questions, the
-    MISSION.md and RESOURCES.md save, the first lesson, the report (open command, start page
-    short path) (added 2026-12-21) — /skills/generate-lessons.
+    MISSION.md and RESOURCES.md save, the first lesson, the report (open command, minutes of the
+    overview page and the lesson summary) (added 2026-12-21) — /skills/generate-lessons.
 34. run-nx-checks with no argument: the base, each target clean, one test failure left with its
     reason, the changed files (added 2026-12-21) — /skills/run-nx-checks.
 

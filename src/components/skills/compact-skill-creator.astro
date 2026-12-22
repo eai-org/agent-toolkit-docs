@@ -2,9 +2,10 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  It builds on <SkillLink name="compact-docs-writer" bare /> and adds what only a skill needs. It
-  keeps the description short, because that text loads in every session and costs the most. It
-  decides how the skill gets triggered, and moves details into files that load only when the agent
-  needs them. Before it shows you the draft, it checks that the skill does not contradict itself.
-  Every edit to an existing skill also raises its version number.
+  Tell it what a new skill should do, or which skill to improve. It asks you about whatever is
+  still open, one question at a time, such as how the skill should be triggered. It keeps the
+  description short, because that text loads in every session and costs the most, and moves details
+  into files that load only when the agent needs them. The wording goes through
+  <SkillLink name="compact-docs-writer" />. Before it shows you the draft, it checks that the skill
+  does not contradict itself, and it applies nothing until you approve.
 </p>

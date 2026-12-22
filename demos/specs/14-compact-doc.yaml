@@ -10,4 +10,4 @@ events:
     diff: true
   - output: '+ Install the dependencies before running the tests.'
     diff: true
-  - output: 'Nothing lost: 128 words down to 74, measured with wc -w. Apply?'
+  - output: 'Every rule kept, 128 words down to 74, measured with wc -w. Apply?'

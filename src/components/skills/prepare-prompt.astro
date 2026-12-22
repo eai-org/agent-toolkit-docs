@@ -3,13 +3,14 @@ import SkillLink from '../SkillLink.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <p class="text-muted">
-  <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" />,
-  <SkillLink name="harden-artifact" /> and other skills on the
-  <a class="sk-link" href={`${base}/task-workflow/`}>task workflow</a> page each end with a ready
-  command for the next session. For anything else, this skill writes the prompt you paste into a
-  fresh session to continue the work, check it, or pick up what was left
-  open. It keeps only what the next session can't find on its own, points to
-  files instead of pasting them, and checks every path and command it prints. When the next
-  session is meant to check the work, the prompt leaves out this session's own conclusions, so they
-  can't influence the check.
+  Run it when you want a fresh session to continue your work, check it, or pick up what was left
+  open. The prompt points to files instead of pasting them, and the skill checks every path and
+  command in it. When the next session is meant to check the work, the prompt leaves out your
+  current session's own conclusions, so they can't influence the check.
+</p>
+<p class="text-muted">
+  You don't need it between the phases of the
+  <a class="sk-link" href={`${base}/task-workflow/`}>task workflow</a>: skills like
+  <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" /> and
+  <SkillLink name="harden-artifact" /> already end with a ready command for the next session.
 </p>

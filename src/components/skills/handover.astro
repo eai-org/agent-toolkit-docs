@@ -1,10 +1,12 @@
 <p class="text-muted">
   A reviewer who sees only the diff has to reconstruct the reasoning behind it. Give this skill a
-  ticket id, or nothing for the current task, and it finds the task's planning files. It collects
-  the decisions made along the way, in the ticket, the planning files and the session itself, and
-  compares the plan with the actual diff. It never makes up a reason: when nothing explains a
-  deviation from the plan, it asks you once, and flags it for the reviewer if there is still no
-  answer. Then it writes a <b class="sk">HANDOVER.md</b>: a PR title and a description ready to
-  paste, with the decisions worth knowing, where to look and what is still open. If your repo has
-  a PR template, it fills that in instead, and ticks only the boxes it can back up.
+  ticket id, or nothing for the current task. It collects the decisions made along the way from the
+  ticket, the planning files and the session itself, and compares the plan with the actual diff. It
+  never makes up a reason: when nothing explains a deviation from the plan, it asks you once, and if
+  there is still no answer, it flags the gap for the reviewer.
+</p>
+<p class="text-muted">
+  The result is a <b class="sk">HANDOVER.md</b> with the PR title and the description, which also
+  says what is still open. If your repo has a PR template, the description follows it, and the skill
+  ticks only the boxes it can back up.
 </p>
