@@ -1,0 +1,15 @@
+---
+import DemoPlayer from './DemoPlayer.astro';
+import SkillLink from './SkillLink.astro';
+import { SKILL_PAGES } from '../data/skill-pages';
+interface Props { skill: string }
+const { skill } = Astro.props;
+const demo = SKILL_PAGES[skill]?.demo;
+if (!demo) throw new Error(`no demo in SKILL_PAGES for ${skill}`);
+---
+<section class="px-6">
+  <div class="max-w-page mx-auto border-t border-border py-10">
+    <p class="text-muted mb-4">See <SkillLink name={skill} /> in action:</p>
+    <DemoPlayer {...demo} />
+  </div>
+</section>

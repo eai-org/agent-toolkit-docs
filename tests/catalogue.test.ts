@@ -6,6 +6,7 @@ import {
   SNIPPET,
   fingerprint,
   sanitizeDescription,
+  skillDescription,
 } from '../src/data/catalogue';
 import { readToolkit, toolkitDir, toolkitExpected } from '../src/lib/toolkit';
 
@@ -38,6 +39,32 @@ describe('line rules', () => {
       expect(line, name).not.toContain(' - ');
     }
   });
+
+  test('every meta follows the same rules', () => {
+    for (const [name, { meta }] of Object.entries(CATALOGUE_LINES)) {
+      if (meta === undefined) continue;
+      expect(meta, name).toMatch(/^[a-z]/);
+      expect(meta, name).not.toMatch(/\.$/);
+      expect(meta, name).not.toMatch(/[—–‘’]/);
+      expect(meta, name).not.toContain(' - ');
+    }
+  });
+});
+
+describe('skill description', () => {
+  test('completes the sentence with the meta, else the line', () => {
+    expect(skillDescription('fetch-ticket', 'x')).toBe(
+      `fetch-ticket is an agent-toolkit skill that ${CATALOGUE_LINES['fetch-ticket'].meta ?? CATALOGUE_LINES['fetch-ticket'].line}.`,
+    );
+  });
+
+  test.each([
+    ['Make a project agent-ready — fast. Re-runnable.', 'zz is an agent-toolkit skill: make a project agent-ready, fast.'],
+    ['QA tests for a PR. Invoke manually only.', 'zz is an agent-toolkit skill: QA tests for a PR.'],
+    ['Run nx checks on e.g. affected projects', 'zz is an agent-toolkit skill: run nx checks on e.g. affected projects.'],
+  ])('a skill with no entry gets the first sentence of %s', (description, expected) => {
+    expect(skillDescription('zz', description)).toBe(expected);
+  });
 });
 
 const toolkitDescribe = toolkitExpected() ? describe : describe.skip;
@@ -56,6 +83,12 @@ toolkitDescribe('catalogue against the toolkit', () => {
 
   test('the mothertongue snippet doc exists', () => {
     expect(existsSync(join(toolkitDir, SNIPPET.path)), SNIPPET.path).toBe(true);
+  });
+
+  test('every skill entry makes a sentence of at most 160 characters', () => {
+    for (const { name, description } of readToolkit().skills.filter((s) => CATALOGUE_LINES[s.name])) {
+      expect(skillDescription(name, description).length, name).toBeLessThanOrEqual(160);
+    }
   });
 
   test('reports lines written against an older description', () => {

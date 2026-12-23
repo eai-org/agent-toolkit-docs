@@ -14,8 +14,8 @@ events:
       - text: Defer
   - input: '1'
   - spinner: 'Round 2: a new reviewer on the fixed plan…'
-  - output: 'No new findings. Ready for the next phase, in a fresh session:'
-  - output: 'claude --name execute-plan-1234-users "Execute the plan 1234-users.PLAN.md"'
+  - output: 'No new findings. The plan is ready. Run one of these in a fresh session:'
+  - output: "Execute the plan 1234-users.PLAN.md, then run the project's validation (lint, tests, build); report, never commit"
     color: muted
-  - output: 'claude --name split-plan-tasks-1234-users "/split-plan-tasks 1234-users.PLAN.md"'
+  - output: '/split-plan-tasks 1234-users.PLAN.md'
     color: muted

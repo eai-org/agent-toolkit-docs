@@ -1,15 +1,34 @@
 ---
 import TerminalWindow from './TerminalWindow.astro';
+import { demoText, readSpec } from '../lib/demo-text';
 interface Props { cast: string; cols: number; rows: number; label: string }
 const { cast, cols, rows, label } = Astro.props;
 const src = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/demos/${cast}.cast`;
 // pre-mount placeholder matching the player's rendered box, so mounting causes no layout shift
 const ratio = (cols / rows / 2.564).toFixed(3);
+const items = demoText(readSpec(cast));
+const hue = { green: 'text-green', pink: 'text-pink', muted: 'text-muted' };
 ---
 <TerminalWindow class="max-w-demo mx-auto">
   <div class="demo font-mono text-[13px]" style={`aspect-ratio: ${ratio}`} data-cast={src}
     data-cols={cols} data-rows={rows} role="img" aria-label={label}></div>
 </TerminalWindow>
+<div class="max-w-demo mx-auto mt-2 text-left font-mono text-[12px]">
+<details class="demo-text">
+  <summary class="cursor-pointer text-muted hover:text-text">Read this demo as text</summary>
+  <div class="mt-2 space-y-2 bg-panel border border-border rounded-card px-4 py-3">
+    {items.map((item) => item.kind === 'input' ? (
+      <p class="whitespace-pre-wrap">&gt; {item.skill && <Fragment><span class="text-green">{item.skill}</span>{' '}</Fragment>}{item.text}</p>
+    ) : item.kind === 'output' ? (
+      <p class:list={['whitespace-pre-wrap', !item.diff && item.color && hue[item.color]]}>{item.text}</p>
+    ) : (
+      <ol class="list-decimal pl-6">
+        {item.options.map((o) => <li>{o.text}{o.recommended && <span class="text-green"> (recommended)</span>}</li>)}
+      </ol>
+    ))}
+  </div>
+</details>
+</div>
 
 <script>
   import type { Player } from 'asciinema-player';

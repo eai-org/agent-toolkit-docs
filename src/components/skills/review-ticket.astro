@@ -1,0 +1,19 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Run it before a refinement meeting with your team, or just before you start on a ticket. It
+  compares the ticket with the codebase, then writes a walkthrough of the feature in the voice of a
+  senior developer briefing a colleague. It lists only the questions worth taking to
+  whoever owns the requirements: small details that are easy to change later are left out, and so is
+  any question the skill can answer itself from the code, the tracker, the designs or the docs. If a
+  gap belongs to another team or another
+  repo, you get a message ready to send to its owner.
+</p>
+<p class="text-muted">
+  To check that you understood the feature before you build it, run
+  <SkillLink name="verify-understanding" /> on the review. <SkillLink name="refine-ticket" /> reads
+  the review too, and first checks with you whether its questions have been answered. When the code
+  already seems to do what the ticket asks, the review suggests
+  <SkillLink name="check-ticket-implementation" /> as the next step.
+</p>

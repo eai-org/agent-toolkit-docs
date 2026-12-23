@@ -1,0 +1,12 @@
+cols: 72
+rows: 14
+seed: 28-fetch-pr-review
+events:
+  - input: https://github.com/project/repo/pull/1234
+    skill: /fetch-pr-review
+  - spinner: Fetching threads, verdicts and bot comments…
+  - output: 'The PR links ticket 1234. Save the review in .agents/plans/1234-users/?'
+  - input: y
+  - output: 'Saved .agents/plans/1234-users/1234-users.PR-REVIEW.md'
+  - output: 'Next: /clear, then /refine-pr-review .agents/plans/1234-users/1234-users.PR-REVIEW.md'
+    color: muted

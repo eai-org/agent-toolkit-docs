@@ -1,0 +1,17 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  A plan executed in one go leaves you with one large diff to review, and a structural mistake
+  shows up only after everything is built. Give this skill the
+  <b class="sk">PLAN.md</b> that <SkillLink name="create-implementation-plan" /> wrote and it
+  splits the steps into small tasks. After each task the project still builds and its tests
+  pass. The tasks come in groups, and each group makes one PR. Where the plan allows it,
+  the first group already gives you something to click or run. Once you approve the split, the skill
+  adds the tasks to the end of the plan, each with a check that confirms it is done and a suggested
+  commit subject. The plan's own text stays as it was.
+</p>
+<p class="text-muted">
+  It finishes by printing the <SkillLink name="execute-plan-tasks" /> command to run in a fresh
+  session.
+</p>

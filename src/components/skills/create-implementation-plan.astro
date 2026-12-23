@@ -1,0 +1,16 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  The agent studies the code first and asks you only what the code can't settle, one question at a
+  time, each with a recommended answer. The <b class="sk">PLAN.md</b> it writes is
+  self-contained, so a fresh session can execute it without opening the requirements or the
+  ticket.
+</p>
+<p class="text-muted">
+  It plans from the <b class="sk">REQUIREMENTS.md</b> that <SkillLink name="refine-ticket" />
+  wrote. When the plan is saved, you get the prompt that executes it, plus two optional
+  commands: <SkillLink name="split-plan-tasks" /> to break it into small tasks first, or
+  <SkillLink name="harden-artifact" /> to have a fresh session check it before anything is
+  built.
+</p>

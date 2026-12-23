@@ -1,0 +1,14 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Every session starts by loading your instruction files (CLAUDE.md, AGENTS.md and what they
+  import), skill descriptions, MCP servers and the memory index. This skill measures what each one
+  costs in tokens, then lists possible trims, starting with those that save the most and are
+  easiest to undo. It changes nothing without your approval.
+</p>
+<p class="text-muted">
+  When a trim is a job for another skill, it tells you which: <SkillLink name="agentify-project" />
+  for an AGENTS.md or CLAUDE.md that grew too long, <SkillLink name="memory-doctor" /> for a long
+  memory index.
+</p>

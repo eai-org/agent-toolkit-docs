@@ -1,7 +1,9 @@
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GROUPS } from '../src/data/groups';
-import { CATALOGUE_DESCRIPTION, CATALOGUE_TITLE, SNIPPET } from '../src/data/catalogue';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, CATALOGUE_TITLE, SNIPPET, catalogueLine } from '../src/data/catalogue';
+import { FAQ } from '../src/data/faq';
+import { HOME_DESCRIPTION } from '../src/data/site';
 import { toolkitDir, readToolkit } from '../src/lib/toolkit';
 
 const GITHUB = 'https://github.com/eai-org/agent-toolkit/blob/main';
@@ -21,9 +23,13 @@ const philosophy = readFileSync(src, 'utf8')
   .trimEnd();
 
 const toolkit = readToolkit();
-const skills = toolkit.skills.map(
-  ({ name, description }) => `- [${name}](${GITHUB}/skills/${name}/SKILL.md): ${description}`,
-);
+const skills = toolkit.skills.map(({ name, description }) => {
+  const code = CATALOGUE_LINES[name]?.code;
+  return [
+    `- [${name}](${SITE}${BASE}/skills/${name}/): ${catalogueLine(name, description)}${code ? ` \`${code}\`` : ''}`,
+    `  - [SKILL.md](${GITHUB}/skills/${name}/SKILL.md): ${description}`,
+  ].join('\n');
+});
 
 const rules = toolkit.rules.map(
   ({ name, description }) => `- [${name}](${GITHUB}/rules/${name}.md): ${description}`,
@@ -39,10 +45,13 @@ const install = [
   `- [Install the skills](${GITHUB}/docs/install-skills.md)\n- [Install the rules](${GITHUB}/docs/install-rules.md)\n- [Install with agentwheel](${GITHUB}/docs/install-with-agentwheel.md)`,
 ].join('\n\n');
 
+const faq = ['## FAQ', ...FAQ.map(({ q, a }) => `### ${q}\n\n${a}`)].join('\n\n');
+
 const pages = [
-  `- [agent-toolkit](${SITE}${BASE}/): Minimalistic skills and rules for AI coding agents that assist your daily work in any software engineering project`,
+  `- [agent-toolkit](${SITE}${BASE}/): ${HOME_DESCRIPTION}`,
   ...GROUPS.map((g) => `- [${g.title}](${SITE}${BASE}/${g.slug}/): ${g.line}`),
   `- [${CATALOGUE_TITLE}](${SITE}${BASE}/skills/): ${CATALOGUE_DESCRIPTION}`,
+  `- [FAQ](${SITE}${BASE}/faq/)`,
   `- [About us](${SITE}${BASE}/about/)`,
 ];
 
@@ -51,6 +60,7 @@ const out = [
   ['## Skills', skills.join('\n')].join('\n\n'),
   ['## Rules', rules.join('\n')].join('\n\n'),
   install,
+  faq,
   ['## Pages', pages.join('\n')].join('\n\n'),
 ].join('\n\n');
 

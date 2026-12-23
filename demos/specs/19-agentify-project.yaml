@@ -9,11 +9,11 @@ events:
   - options:
       - text: All
         recommended: true
-      - text: 'Entry files: AGENTS.md plus a CLAUDE.md pointer'
+      - text: 'Entry files: AGENTS.md replaces CLAUDE.md'
       - text: Slim AGENTS.md into linked docs
       - text: Gitignore hygiene
   - input: '1'
-  - output: 'Step 1: rename CLAUDE.md to AGENTS.md and turn CLAUDE.md into a pointer to it. Apply?'
+  - output: 'Step 1: rename CLAUDE.md to AGENTS.md. Claude Code reads AGENTS.md itself, so it needs no pointer. Apply?'
   - input: y
   - output: 'Step 2: move 4 sections into docs/, linked from AGENTS.md. Apply?'
   - input: y

@@ -1,7 +1,10 @@
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
+import { parse } from 'yaml';
 import { GROUPS, countLabel } from '../src/data/groups';
+import { SKILL_PAGES } from '../src/data/skill-pages';
+import { NEXT_STEP, RPAC } from '../src/data/workflow';
 import { readToolkit, toolkitDir, toolkitExpected } from '../src/lib/toolkit';
 
 // skips only when TOOLKIT_DIR is unset and the default checkout is absent
@@ -64,8 +67,41 @@ toolkitDescribe('group arrays against the toolkit', () => {
     const placedRules = new Set(GROUPS.flatMap((g) => g.rules));
     const skills = toolkitSkills().filter((n) => !placedSkills.has(n));
     const rules = toolkitRules().filter((n) => !placedRules.has(n));
-    if (skills.length) console.warn(`toolkit skills on no group page: ${skills.join(', ')}`);
-    if (rules.length) console.warn(`toolkit rules on no group page: ${rules.join(', ')}`);
+    if (skills.length) console.warn(`toolkit skills on no category page: ${skills.join(', ')}`);
+    if (rules.length) console.warn(`toolkit rules on no category page: ${rules.join(', ')}`);
+  });
+});
+
+toolkitDescribe('workflow and skill page data against the toolkit', () => {
+  const textNames = () =>
+    readdirSync('src/components/skills').filter((f) => f.endsWith('.astro')).map((f) => f.replace(/\.astro$/, ''));
+
+  test('every workflow skill exists in the toolkit', () => {
+    const known = new Set(toolkitSkills());
+    const named = [...RPAC.flatMap((p) => p.skills), ...Object.keys(NEXT_STEP), ...Object.values(NEXT_STEP)];
+    expect(named.filter((n) => !known.has(n))).toEqual([]);
+  });
+
+  test('every page text and every page data entry belongs to a toolkit skill', () => {
+    const known = new Set(toolkitSkills());
+    expect(textNames().filter((n) => !known.has(n))).toEqual([]);
+    expect(Object.keys(SKILL_PAGES).filter((n) => !known.has(n))).toEqual([]);
+  });
+
+  test('every skill page demo has a spec of the same size', () => {
+    for (const [name, { demo }] of Object.entries(SKILL_PAGES)) {
+      if (!demo) continue;
+      const spec = join('demos/specs', `${demo.cast}.yaml`);
+      expect(existsSync(spec), `${name}: ${spec}`).toBe(true);
+      const { cols, rows } = parse(readFileSync(spec, 'utf8'));
+      expect({ cols: demo.cols, rows: demo.rows }, name).toEqual({ cols, rows });
+    }
+  });
+
+  test('reports toolkit skills with no page text', () => {
+    const written = new Set(textNames());
+    const missing = toolkitSkills().filter((n) => !written.has(n));
+    if (missing.length) console.warn(`toolkit skills with no page text: ${missing.join(', ')}`);
   });
 });
 

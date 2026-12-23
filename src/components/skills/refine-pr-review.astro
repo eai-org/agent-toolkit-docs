@@ -1,0 +1,20 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Give it the <b class="sk">PR-REVIEW.md</b> that <SkillLink name="fetch-pr-review" /> saved. If you
+  give it a PR link instead, a sub-agent fetches the feedback first. For each comment the agent
+  reads the code behind it, then recommends what to do: address it, address part of it, or push back, with its reasons and a reply you can
+  post. You make the final call: the debatable comments come one at a time, the obvious ones
+  as a single batch to confirm.
+</p>
+<p class="text-muted">
+  You end up with two files. <b class="sk">ANSWERS.md</b> has your replies, to paste once
+  your fixes are in. <b class="sk">REQUIREMENTS.md</b> has the changes you accepted: apply
+  them right away when the fixes are small, or give the file to
+  <SkillLink name="create-implementation-plan" /> when they need a plan. For a big set of
+  changes it suggests a <SkillLink name="harden-artifact" /> check on the requirements first.
+  When a comment you accept points to a mistake your agent could repeat, the skill suggests a lesson. The
+  lessons you keep go at the bottom of <b class="sk">ANSWERS.md</b>, ready for
+  <SkillLink name="self-improve" />. Your PR is never touched.
+</p>

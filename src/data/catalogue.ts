@@ -3,7 +3,7 @@ import { createHash } from 'node:crypto';
 export const CATALOGUE_TITLE = 'Skills and rules';
 
 export const CATALOGUE_DESCRIPTION =
-  'Every skill and rule in agent-toolkit on one page, grouped the way the site groups them, each linking to its source on GitHub.';
+  'Every skill and rule in agent-toolkit on one page, each with a short description. Skills link to their own page and to their source on GitHub.';
 
 export interface CatalogueLine {
   /** the row text: a lowercase fragment with no trailing period */
@@ -14,24 +14,29 @@ export interface CatalogueLine {
   chip?: string;
   /** optional command shown in inline code at the end of the line */
   code?: string;
+  /** ends "<name> is an agent-toolkit skill that ..." where `line` does not, or runs past 160 characters */
+  meta?: string;
 }
 
 /** skills first, then rules */
 export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'agentify-project': {
-    line: 'gives a project a lean, agent-neutral setup: a short AGENTS.md index, shared skills and gitignore hygiene, re-runnable as an audit',
-    desc: '224a687d',
+    line: 'gets your project ready for AI agents, whichever ones your team uses: a short AGENTS.md index, shared skills and the right gitignore entries, in a lean setup you can audit at any time',
+    meta: 'gets your project ready for AI agents, with one lean setup the whole team can share',
+    desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'saves a screenshot or file you paste, or one you give by path or link, next to the ticket file and references it there, like an attachment the fetch could not download',
+    line: 'saves a screenshot or file next to a fetched TICKET.md and references it there, or fills in an attachment /fetch-ticket could not download',
+    meta: 'saves a screenshot or file next to a fetched TICKET.md and references it there',
     desc: '1dadadb0',
   },
   'check-ticket-implementation': {
     line: 'checks how much of a ticket is already built, marking each requirement done, partial, not done or not verifiable in a TICKET-STATUS.md',
-    desc: '8db3e932',
+    meta: 'checks how much of a ticket is already built and marks each requirement in a TICKET-STATUS.md',
+    desc: 'beaf3bc7',
   },
   'compact-docs-writer': {
-    line: 'writes or rewrites a doc to carry every rule and intent in the least text possible',
+    line: 'writes or rewrites a doc in as few words as possible, without losing any rule or intent',
     desc: '47b1b5df',
   },
   'compact-skill-creator': {
@@ -39,130 +44,157 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'af377441',
   },
   'context-checkup': {
-    line: 'audits what auto-loads into a session before you type and suggests what to trim',
+    line: 'audits what auto-loads into your context window before you even type, and suggests reversible trims',
     desc: '02d5d186',
   },
   'create-implementation-plan': {
     line: 'defines the HOW: settles the technical decisions with you and writes a PLAN.md a fresh session can execute',
+    meta: 'settles the technical decisions with you and writes a PLAN.md a fresh session can execute',
     desc: '654568d8',
   },
   'create-manual-test-instructions': {
-    line: 'turns a ticket or its requirements into a MANUAL-TEST.md a non-author can follow',
-    desc: '569b8173',
+    line: 'turns a ticket, its requirements or a code change into a MANUAL-TEST.md that someone who did not write the change can follow',
+    meta: 'turns a ticket, its requirements or a code change into a MANUAL-TEST.md a tester can follow',
+    desc: 'bac11ee0',
   },
   'ensure-self-contained-doc': {
-    line: 'makes sure a document you wrote for a fresh session stands on its own: a sub-agent with a clean context plans the work from it, and the session that wrote it fills the gaps it reports',
+    line: 'makes sure a document written for a fresh session stands on its own: a sub-agent with a clean context plans the work from it and reports what is missing, and the session that wrote it fills the gaps',
+    meta: 'makes sure a document you wrote for a fresh session stands on its own',
     desc: '75378cf1',
   },
   'execute-plan-tasks': {
-    line: "runs one task of the PLAN.md checklist, then stops: it implements the task, runs your project's checks and ticks it off, so you review every task before the next one starts",
-    desc: '366af407',
+    line: "implements one task of the PLAN.md checklist, runs your project's checks, ticks the task off and stops, so you can review and correct each change before the next task starts",
+    meta: 'implements one task of the PLAN.md checklist, then stops so you can review and correct the change',
+    desc: '41913d7e',
   },
   'explain-in-simple-language': {
-    line: 'rewords answers, recaps and questions to you, and documents a teammate reads, so they are understood on the first read',
-    desc: 'd390e33d',
+    line: 'makes your agent explain things in plain words, so its answers, questions and documents are clear on the first read',
+    meta: 'makes your agent explain things in plain words, so you understand them on the first read',
+    desc: 'c5ee6174',
+  },
+  'extract-pr-review-rules': {
+    line: "lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and uses /self-improve to add the ones you approve to your project's docs",
+    meta: 'collects the conventions reviewers enforce in PR comments and adds the ones you approve to your docs',
+    desc: '87b58149',
   },
   'fetch-pr-review': {
-    line: 'collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to address or push back on',
-    desc: '45e1d9a1',
+    line: 'collects the comments reviewers left on your PR into a PR-REVIEW.md, ready to triage with /refine-pr-review',
+    desc: '6bfa501d',
   },
   'fetch-ticket': {
-    line: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of the tickets it links',
+    line: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a self-contained TICKET.md, with its attachments and a list of linked tickets',
+    meta: 'downloads a ticket from Jira, GitHub, Azure DevOps or similar into a local TICKET.md, with its attachments',
     desc: 'db3fb687',
   },
   'fresh-eyes-review': {
-    line: 'a sub-agent with a clean context reviews a changeset and reports back what the session that wrote it misses',
-    desc: '5fe31738',
+    line: 'a sub-agent with a clean context reviews a change and catches what the session that wrote it misses',
+    meta: 'has a sub-agent with a clean context review a change and catch what the session that wrote it misses',
+    desc: '1c3da5a6',
   },
   'generate-lessons': {
-    line: 'teaches you a skill or concept over many sessions: short HTML lessons in simple language, with diagrams and a quiz, in a workspace that keeps your goal and what you learned',
+    line: 'teaches you a new topic over many sessions: short HTML lessons in simple language, with diagrams and quizzes, saved in a workspace that keeps your goal and what you learned',
+    meta: 'teaches you a new topic over many sessions with short HTML lessons in simple language',
     desc: 'd5d04a67',
   },
   'grill-me': {
-    line: 'interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every branch is settled',
+    line: 'interviews you about any plan, design or idea, one question at a time, each with a recommended answer, until every open point is settled',
+    meta: 'interviews you about any plan, design or idea, one question at a time, until every open point is settled',
     desc: '12b460c9',
   },
   handover: {
-    line: 'packages a finished change as a paste-ready PR description: what it does and why, the decisions worth knowing, where to look',
+    line: 'packages a finished change as a PR description ready to paste: what it does and why, the decisions worth knowing, where to look',
+    meta: 'packages a finished change as a PR description ready to paste, so reviewers get the decisions behind the diff',
     desc: 'bbba69ab',
   },
   'harden-artifact': {
-    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide each finding that survives',
-    desc: '9cb15b5c',
+    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide what to do with each finding that holds up',
+    meta: 'checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session',
+    desc: '5ff96054',
   },
   'maintainer-review': {
-    line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment walked, every claim verified, nothing posted without your go-ahead",
-    desc: '2b120f6a',
+    line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead",
+    meta: "reviews someone else's PR as the maintainer deciding whether it merges, posting nothing without your go-ahead",
+    desc: 'b104e8fb',
   },
   'memory-doctor': {
-    line: 'cleans up the memory your agent keeps accumulating on its own, moving what matters to the right place',
-    desc: '1501748b',
+    line: 'cleans up the memory your agent keeps accumulating on its own, moving each entry to a place you control or archiving it',
+    meta: "cleans up your agent's memory, moving each entry to a place you control or archiving it",
+    desc: '6cc72b97',
   },
   'prepare-prompt': {
-    line: "writes the prompt that hands this session's work to a fresh session, as short as the next session allows",
+    line: "writes the prompt you paste into a fresh session to hand your work over, with only what that session can't find on its own",
+    meta: 'writes the prompt you paste into a fresh session to hand your work over',
     desc: 'fb848a99',
   },
   'refine-pr-review': {
-    line: 'goes through a fetched review with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md',
-    desc: '990efca7',
+    line: 'triages the feedback on your PR with you, comment by comment, drafting the replies and turning the accepted changes into a REQUIREMENTS.md',
+    meta: 'triages the feedback on your PR with you, comment by comment, drafting the replies',
+    desc: '10198337',
   },
   'refine-ticket': {
     line: 'defines the WHAT: checks the ticket, or a raw idea, against the codebase, settles the open decisions with you and saves a REQUIREMENTS.md',
+    meta: 'checks a ticket or a raw idea against the code, settles the open decisions with you and saves a REQUIREMENTS.md',
     desc: 'cbb23048',
   },
   'review-code-assistant': {
-    line: 'prepares your review of a PR or branch: concise comments with file and line, nothing posted',
-    desc: '304436fb',
+    line: 'prepares your review of a PR or branch: evidence-backed comments with file and line, nothing posted',
+    desc: '1215fe0d',
   },
   'review-ticket': {
-    line: 'triages a ticket before anyone picks it up: a verdict, a feature walkthrough and the questions worth raising, saved in a TICKET-REVIEW.md',
-    desc: '44627c7d',
+    line: 'tells you whether a ticket or a set of related tickets is ready to be picked up, and saves a feature walkthrough and the questions worth raising in a TICKET-REVIEW.md',
+    meta: 'tells you whether a ticket is ready to be picked up and lists the questions worth raising',
+    desc: '8e0615be',
   },
   'run-nx-checks': {
-    line: 'formats, lints, tests and builds the projects your change affects, fixes what needs no judgment call and reports the rest. Not on Nx? Leave it out with',
+    line: 'formats, lints, type-checks, tests and builds the projects your change affects, fixes the failures that need no decision from you and reports the rest. Not on Nx? Leave it out with',
+    meta: 'formats, lints, type-checks, tests and builds the Nx projects your change affects and fixes the clear-cut failures',
     code: './install.sh --exclude run-nx-checks',
     chip: 'Nx workspaces only',
-    desc: '1eae8717',
+    desc: '95ed2395',
   },
   'self-improve': {
-    line: "captures a lesson into the skill, doc or check that should have prevented the mistake, so it doesn't repeat",
+    line: 'makes your agents learn from their own mistakes, saving each lesson in the skill, doc or check where it belongs',
     desc: '0b363068',
   },
   'self-review': {
-    line: 'checks your branch before you ask anyone to review it: a sub-agent with a clean context reviews it the way a maintainer would, you go through each finding, and a short SELF-REVIEW.md goes into the PR',
-    desc: '2254bb1e',
+    line: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it the way a maintainer would, then you decide what to do with each finding and get a short SELF-REVIEW.md to paste into the PR',
+    meta: 'gets your branch merge-ready before you ask for a review: a sub-agent with a clean context reviews it first',
+    desc: 'd1a2c1d9',
   },
   'split-plan-tasks': {
-    line: 'breaks the plan into small tasks you can review and commit on their own, in groups that each make one PR, added to the end of PLAN.md as a checklist once you approve',
-    desc: '60ffcd6b',
+    line: 'breaks a PLAN.md into small tasks you can review and commit on their own, grouped into PRs, and adds them to the plan as a checklist once you approve',
+    meta: 'breaks an implementation plan into small tasks you can review and commit on their own, grouped into PRs',
+    desc: '4140455c',
   },
   'use-conversational-language': {
-    line: 'the voice for texts that should read as if a person typed them: PR comments, replies, commit messages, code comments',
-    desc: '44f29ac6',
+    line: 'gives your agent a human voice for PR comments, chat replies, commit messages and code comments, so they read as if you typed them',
+    meta: 'gives your agent a human voice, so PR comments and commit messages read as if you typed them',
+    desc: '52f28dc4',
   },
   'verify-understanding': {
-    line: 'a teach-back chat over a TICKET-REVIEW.md: you explain the feature in your own words, the agent probes and corrects',
-    desc: '09455802',
+    line: 'checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you from the TICKET-REVIEW.md',
+    meta: 'has you explain a feature in your own words and corrects you before you build it',
+    desc: '8870a683',
   },
 
   'compact-governing-docs': {
-    line: 'every edit to a skill or governing doc goes through the compaction skills first',
+    line: 'every edit to a skill or governing doc goes through /compact-skill-creator or /compact-docs-writer first',
     desc: '37e708a6',
   },
   'git-read-only-by-default': {
-    line: 'no commits, pushes or resets unless you asked for them',
+    line: 'no commits, pushes or resets unless you explicitly ask for them',
     desc: 'bf7cffec',
   },
   'no-ai-attribution': {
-    line: 'your work stays yours: no AI co-author, no "generated with" footer',
-    desc: 'a30c6118',
+    line: 'no AI co-author, session link or "generated with" footer in your commits and pull requests',
+    desc: 'b08a98a7',
   },
   'no-nonsense-comments': {
-    line: 'only comments a future reader with zero context still needs',
+    line: 'only the code comments a future reader needs, none that restate the code or mention your session',
     desc: '30093080',
   },
   'plans-directory': {
-    line: "where planning documents go: one folder per task in the project's planning directory, .agents/plans/ by default",
+    line: "every session saves its planning documents to the same place: one folder per task in the project's planning directory, .agents/plans/ by default",
     desc: 'ec14147b',
   },
   'read-other-repos-governing-docs': {
@@ -170,19 +202,19 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '30bb8c0f',
   },
   'self-contained-docs': {
-    line: 'planning docs, and prompts that hand work to a fresh session, carry everything that session needs and nothing more',
+    line: 'planning docs and prompts written for a fresh session carry everything that session needs and nothing more',
     desc: 'e1968fdc',
   },
   'self-improve-on-correction': {
-    line: 'when you correct the agent on something a doc governs, it offers to capture the lesson with /self-improve',
+    line: 'when you correct the agent on something a skill or governing doc covers, it offers to capture the lesson with /self-improve',
     desc: 'd5f80899',
   },
   'write-realistic-texts': {
-    line: 'texts other people read get the conversational voice, and you see the wording before anything is posted',
-    desc: 'e893393b',
+    line: 'applies /use-conversational-language to texts that should read as if you typed them, like PR comments and commit messages, and shows you the wording before anything is posted',
+    desc: 'a9477105',
   },
   'write-simple-explanations': {
-    line: 'applies explain-in-simple-language whenever the agent asks you something, explains, recaps or writes a document a person reads',
+    line: 'applies /explain-in-simple-language whenever the agent asks you a question, explains something, gives you a recap or writes a document people read, like a ticket review or test steps',
     desc: '608adadc',
   },
 };
@@ -191,7 +223,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
 export const SNIPPET = {
   name: 'use-my-mothertongue',
   path: 'docs/use-my-mothertongue-rule.md',
-  line: 'a copy-paste snippet, not a file: your agent talks to you in your own language, while everything it writes into the project stays in English',
+  line: 'a rule you copy and fill in yourself: your agent talks to you in your own language, while everything it writes into the project stays in English',
 };
 
 export const fingerprint = (description: string) =>
@@ -207,3 +239,12 @@ export function sanitizeDescription(d: string): string {
 
 export const catalogueLine = (name: string, description: string) =>
   CATALOGUE_LINES[name]?.line ?? sanitizeDescription(description);
+
+/** a skill page's meta description, one full sentence that starts with the name */
+export function skillDescription(name: string, description: string): string {
+  const entry = CATALOGUE_LINES[name];
+  if (entry) return `${name} is an agent-toolkit skill that ${entry.meta ?? entry.line}.`;
+  const first = sanitizeDescription(description).split(/(?<=[.!?])\s+(?=[A-Z])/)[0].replace(/[.!?]$/, '');
+  const lower = /^.[A-Z]/.test(first) ? first : first[0].toLowerCase() + first.slice(1);
+  return `${name} is an agent-toolkit skill: ${lower}.`;
+}

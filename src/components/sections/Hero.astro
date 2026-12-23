@@ -1,6 +1,7 @@
 ---
 import DemoPlayer from '../DemoPlayer.astro';
-const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh';
+import CopyButton from '../CopyButton.astro';
+import { INSTALL_COMMAND as clone } from '../../data/site';
 ---
 <section class="text-center px-6 pt-14 pb-16">
   <div class="mb-8">
@@ -11,7 +12,7 @@ const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agen
     agent-toolkit<span class="cursor" aria-hidden="true"></span>
   </h1>
   <p class="text-muted max-w-[520px] mx-auto mt-3 mb-4">
-    Minimalistic skills and rules for AI coding agents that assist your daily work in any
+    Minimalistic skills and rules for AI coding agents, to assist your daily work in any
     software engineering project
   </p>
   <div class="flex justify-center gap-2 mb-6 font-mono text-[12px] font-bold">
@@ -19,16 +20,16 @@ const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agen
     <span class="chip text-blue">Works with any agent</span>
     <span class="chip text-orange">MIT</span>
   </div>
-  <div id="install" class="bg-panel border border-border rounded-card max-w-[600px] mx-auto px-4 py-2.5 text-left font-mono text-[13px]">
+  <div id="install" class="bg-panel border border-border rounded-card w-fit max-w-full mx-auto px-4 py-2.5 text-left font-mono text-[13px]">
     <div class="flex justify-between items-center">
       <span class="text-muted"># install with one command</span>
-      <button class="copy-btn text-muted border border-border rounded px-1.5 text-[11px]" data-copy={clone}>copy</button>
+      <CopyButton text={clone} />
     </div>
     <div class="text-green overflow-x-auto whitespace-nowrap">{clone}</div>
   </div>
   <p class="text-muted text-[13px] max-w-[600px] mx-auto mt-3">
-    On Claude Code it also adds a hook that pulls the repo and reruns your install once a day, so
-    your skills and rules follow the repo. Turn it off with
+    On Claude Code, the installer also adds a hook that pulls the repo and reruns your install once a
+    day, so your skills and rules stay up to date. Turn it off with
     <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install.sh --no-auto-update</code>.
   </p>
   <p class="font-mono text-[13px] text-muted mt-2">
@@ -40,18 +41,8 @@ const clone = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agen
   </p>
   <p class="mt-5 text-[15px]">
     <span class="text-orange" aria-hidden="true">★</span>
-    This toolkit is entirely open source and free to use.
-    <a class="text-blue underline" href="https://github.com/eai-org/agent-toolkit">Give us a star on GitHub</a>
-    to support us.
+    agent-toolkit is open source and free to use. If it helps you,
+    <a class="text-blue underline" href="https://github.com/eai-org/agent-toolkit">a star on GitHub</a>
+    is much appreciated.
   </p>
 </section>
-
-<script>
-  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) =>
-    btn.addEventListener('click', async () => {
-      await navigator.clipboard.writeText(btn.dataset.copy!);
-      btn.textContent = 'copied';
-      setTimeout(() => (btn.textContent = 'copy'), 1500);
-    }),
-  );
-</script>

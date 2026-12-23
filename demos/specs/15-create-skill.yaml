@@ -9,5 +9,5 @@ events:
       - text: 'Manual: you invoke it yourself'
         recommended: true
       - text: 'Mandatory: auto-loads for release-notes work'
-  - spinner: Drafting via compact-docs-writer…
+  - spinner: Drafting with compact-docs-writer…
   - output: 'Draft ready: skills/release-notes/SKILL.md, 84 words. Apply?'

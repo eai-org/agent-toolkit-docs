@@ -1,0 +1,15 @@
+cols: 72
+rows: 19
+seed: 33-generate-lessons
+events:
+  - input: reading Postgres query plans
+    skill: /generate-lessons
+  - output: Why do you want to learn this? What would tell you it worked?
+  - input: Our user export got slow and I want to find out why on my own
+  - output: What do you already know about query plans?
+  - input: I write SQL every day but have never run EXPLAIN
+  - spinner: Looking for trusted sources…
+  - output: 'Saved MISSION.md and RESOURCES.md, led by the Postgres docs on EXPLAIN'
+  - spinner: Writing the first lesson, with a diagram and a quiz…
+  - output: 'Lesson 1 is ready: open lessons/0001-read-a-query-plan.html'
+  - output: '3 lessons planned. The overview page and the summary of lesson 1 take 6 minutes'

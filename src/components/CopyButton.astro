@@ -1,0 +1,15 @@
+---
+interface Props { text: string }
+const { text } = Astro.props;
+---
+<button class="copy-btn text-muted border border-border rounded px-1.5 text-[11px]" data-copy={text}>copy</button>
+
+<script>
+  document.querySelectorAll<HTMLButtonElement>('.copy-btn').forEach((btn) =>
+    btn.addEventListener('click', async () => {
+      await navigator.clipboard.writeText(btn.dataset.copy!);
+      btn.textContent = 'copied';
+      setTimeout(() => (btn.textContent = 'copy'), 1500);
+    }),
+  );
+</script>

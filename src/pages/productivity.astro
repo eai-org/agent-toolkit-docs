@@ -1,0 +1,33 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CatalogueRow from '../components/CatalogueRow.astro';
+import SkillLink from '../components/SkillLink.astro';
+import KeepGoing from '../components/KeepGoing.astro';
+import { GROUPS } from '../data/groups';
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { skills } = GROUPS.find((g) => g.slug === 'productivity')!;
+---
+<Base
+  title="Productivity · agent-toolkit"
+  description="Use your agent for more than code: stress-test a plan or an idea, hand your work to a fresh session, and learn a new topic one short lesson at a time."
+  back
+>
+  <PageHeader title="Productivity skills" heading="Brainstorm, hand off and learn">
+    <p class="text-muted">
+      These three skills fit any session, whatever you are working on. <SkillLink name="grill-me" />
+      stress-tests your plan or idea, <SkillLink name="prepare-prompt" /> writes the
+      prompt a fresh session needs to pick up your work, and <SkillLink name="generate-lessons" />
+      teaches you a new topic, one short lesson at a time.
+    </p>
+  </PageHeader>
+  <section class="px-6">
+    <div class="max-w-page mx-auto border-t border-border py-10">
+      <div class="text-muted text-[13px] mb-3">The skills in this group</div>
+      <ul class="bullets">
+        {skills.map((n) => <CatalogueRow name={n} page={`${base}/skills/${n}/`} id={n} />)}
+      </ul>
+    </div>
+  </section>
+  <KeepGoing current="productivity" />
+</Base>

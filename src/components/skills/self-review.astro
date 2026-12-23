@@ -1,0 +1,31 @@
+---
+import SkillLink from '../SkillLink.astro';
+import FlowStrip from '../FlowStrip.astro';
+const steps = [
+  { title: 'Your session', hue: 'orange', text: 'You run /self-review on your branch. Your session sums up the goal of the change in a sentence or two.' },
+  { title: 'Reviewer', hue: 'pink', text: 'A sub-agent with a clean context gets the branch and that summary, not the plan. It reports what would block the merge.' },
+  { title: 'Your session', hue: 'orange', text: 'Back in your session, you decide what to do with each finding: fix, dismiss or defer. You can discuss it first.' },
+  { title: 'SELF-REVIEW.md', hue: 'purple', text: 'A short report with every finding and what you decided. You paste it into the PR.' },
+] as const;
+---
+<p class="text-muted">
+  The sub-agent looks for anything that would block the merge. It also checks the
+  changes against your project's own docs (contributing guide, code style) and looks for
+  leftovers like debug prints and stray TODOs.
+</p>
+<FlowStrip steps={[...steps]} />
+<p class="text-muted">
+  You go through the findings one at a time, each with a recommended answer. A finding you dismiss
+  needs a reason a maintainer can follow. The agent applies the fixes you choose, and a new round then
+  checks those fixes and what they touch, not the whole branch again.
+</p>
+<p class="text-muted">
+  The report shows your reviewers at a glance how many findings came up and what you did with them.
+  Nothing is committed or pushed for
+  you, and the PR description itself is a job for <SkillLink name="handover" />. Someone else's
+  PR? That is what <SkillLink name="maintainer-review" /> is for.
+</p>
+<p class="text-muted">
+  Working through a plan task by task? <SkillLink name="execute-plan-tasks" /> suggests it
+  whenever a group of tasks is ready to become a PR.
+</p>

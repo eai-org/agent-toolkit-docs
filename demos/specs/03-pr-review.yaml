@@ -5,7 +5,7 @@ events:
   - input: https://github.com/project/repo/pull/1234
     skill: /fetch-pr-review
   - spinner: Fetching threads, verdicts and bot comments…
-  - output: 'Saved 1234-users.PR-REVIEW.md: 12 comments, bots kept separate'
+  - output: 'Saved .agents/plans/1234-users/1234-users.PR-REVIEW.md'
   - input: /clear
   - input: 1234-users.PR-REVIEW.md
     skill: /refine-pr-review
@@ -22,7 +22,7 @@ events:
   - output: '8 more look straightforward to address: confirm them all?'
   - input: y
   - spinner: Working through the remaining comments…
-  - output: 'Saved 1234-users.PR-REVIEW.ANSWERS.md: a drafted reply per comment'
+  - output: 'Saved 1234-users.PR-REVIEW.ANSWERS.md: the drafted replies'
   - output: 'Saved 1234-users.PR-REVIEW.REQUIREMENTS.md: the accepted changes'
   - output: 'Next: /clear, then /create-implementation-plan 1234-users.PR-REVIEW.REQUIREMENTS.md'
     color: muted

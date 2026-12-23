@@ -6,7 +6,7 @@ events:
   - output: Done, buildHeader() and formatRow() are now private
   - input: ''
     skill: /self-improve
-  - spinner: Drafting via compact-docs-writer…
+  - spinner: Drafting with compact-docs-writer…
   - output: 'Suggested addition to docs/coding-standards.md:'
   - output: + Keep helper methods private unless they are used outside the class.
     diff: true

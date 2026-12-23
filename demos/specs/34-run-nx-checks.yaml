@@ -1,0 +1,11 @@
+cols: 72
+rows: 12
+seed: 34-run-nx-checks
+events:
+  - input: ''
+    skill: /run-nx-checks
+  - spinner: Lint, format, typecheck, test and build on 5 affected projects…
+  - output: 'Base: origin/main'
+  - output: 'lint clean · format clean · typecheck clean · build clean'
+  - output: 'test failing: users-data:test, exporter.spec.ts expects deleted users in the CSV. Not fixed: real bug or outdated test, you decide'
+  - output: 'Changed: export.controller.ts (lint --fix, unused import), exporter.ts (format:write)'

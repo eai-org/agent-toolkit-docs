@@ -1,0 +1,21 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Say <b class="sk">grill me</b> to stress-test a plan, a design or an idea before you build on it.
+  The agent looks up the facts in the code and asks you only for the decisions. At the end you get a
+  short list of the settled decisions to paste into your plan or ticket.
+</p>
+<p class="text-muted">
+  To get a file instead, use <SkillLink name="refine-ticket" />: it runs the same interview on a
+  ticket or a raw idea and saves a <b class="sk">REQUIREMENTS.md</b>.
+  <SkillLink name="create-implementation-plan" /> then does the same for the technical decisions and
+  saves a <b class="sk">PLAN.md</b>.
+</p>
+<p class="text-muted">
+  This skill was originally created by
+  <a class="more-link" target="_blank" rel="noopener" href="https://github.com/mattpocock">Matt Pocock</a>.
+  We adapted it slightly for this toolkit: the agent words its questions with
+  <SkillLink name="explain-in-simple-language" /> when that skill is installed, so they are easy to
+  follow.
+</p>

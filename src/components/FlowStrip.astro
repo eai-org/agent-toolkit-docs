@@ -1,0 +1,29 @@
+---
+import LinkedLine from './LinkedLine.astro';
+type Hue = 'muted' | 'green' | 'blue' | 'orange' | 'purple' | 'pink';
+interface Props { steps: { title: string; hue: Hue; text: string }[] }
+const { steps } = Astro.props;
+const border = {
+  muted: 'border-border', green: 'border-green', blue: 'border-blue',
+  orange: 'border-orange', purple: 'border-purple', pink: 'border-pink',
+};
+const color = {
+  muted: 'text-muted', green: 'text-green', blue: 'text-blue',
+  orange: 'text-orange', purple: 'text-purple', pink: 'text-pink',
+};
+---
+<div class="flex flex-col items-stretch gap-1.5 my-4 lg:flex-row">
+  {steps.map((step, i) => (
+    <>
+      {i > 0 && (
+        <span class="self-center text-muted text-sm" aria-hidden="true">
+          <span class="max-lg:hidden">&rarr;</span><span class="lg:hidden">&darr;</span>
+        </span>
+      )}
+      <div class:list={['stage lg:flex-1 lg:basis-0', border[step.hue]]}>
+        <b class={color[step.hue]}>{step.title}</b>
+        <span><LinkedLine text={step.text} /></span>
+      </div>
+    </>
+  ))}
+</div>

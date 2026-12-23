@@ -1,0 +1,19 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Give it a link to the PR and it reads everything first: the description, every linked issue
+  and PR, and every comment, bot comments included. For each comment it checks two things: was
+  it answered, and does it still apply to the latest code. It never takes a claim like
+  "fixed in the latest push" as fact, whoever wrote it: it checks the code first.
+</p>
+<p class="text-muted">
+  Then it reviews the diff the same way <SkillLink name="review-code-assistant" /> does, and has
+  a sub-agent with fresh eyes double-check the findings before you see them. You get one verdict:
+  whether the PR can merge and, if not, what stands in the way. Nothing gets posted, approved or pushed until you
+  say so, and you see the wording first. If you ask, it can push a fix to the contributor's
+  branch, without ever rewriting their history.
+</p>
+<p class="text-muted">
+  Your own PR? That is what <SkillLink name="self-review" /> is for.
+</p>

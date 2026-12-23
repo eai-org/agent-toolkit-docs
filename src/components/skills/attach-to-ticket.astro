@@ -1,0 +1,17 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  Some attachments never make it into the <b class="sk">TICKET.md</b> that
+  <SkillLink name="fetch-ticket" /> saves: a screenshot from a chat, a file behind a login.
+  Paste the image, give the path to a file, or give a link that opens without a login. The agent
+  saves the file next to <b class="sk">TICKET.md</b> and references it there with a short caption, so
+  the next session finds it too. If you give no description, it suggests a caption and asks you to
+  confirm it. If the ticket lists an attachment that could not be downloaded and your file seems to be
+  that one, the agent asks you to confirm it. It only changes your local files: your tracker stays
+  untouched.
+</p>
+<p class="text-muted">
+  If the ticket has no <b class="sk">REQUIREMENTS.md</b> yet, the skill ends with the
+  <SkillLink name="refine-ticket" /> command to run in a fresh session.
+</p>

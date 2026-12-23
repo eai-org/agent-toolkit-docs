@@ -1,0 +1,20 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
+<p class="text-muted">
+  The agent reads the ticket and the code. It never guesses what they leave open: it asks you, one
+  question at a time, each with a recommended answer.
+</p>
+<p class="text-muted">
+  Give it the <b class="sk">TICKET.md</b> that <SkillLink name="fetch-ticket" /> saved, or a ticket
+  URL, which it fetches first. No ticket yet? A raw idea works too: the agent starts by asking you
+  about the goal and the scope. If you ran <SkillLink name="review-ticket" /> before, it also reads
+  the <b class="sk">TICKET-REVIEW.md</b> and checks with you whether its questions have been
+  answered.
+</p>
+<p class="text-muted">
+  When the requirements are ready, you get the command for each possible next step:
+  <SkillLink name="harden-artifact" /> to have a fresh session check them,
+  <SkillLink name="create-implementation-plan" /> to plan the work, or
+  <SkillLink name="create-manual-test-instructions" /> to write the test steps for QA.
+</p>

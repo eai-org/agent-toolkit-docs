@@ -1,0 +1,34 @@
+---
+import SkillLink from '../SkillLink.astro';
+import FlowStrip from '../FlowStrip.astro';
+const steps = [
+  { title: 'The document', hue: 'muted', text: 'A REQUIREMENTS.md or a PLAN.md, with its ticket and the code.' },
+  { title: 'Fresh reviewer', hue: 'pink', text: 'A sub-agent with a clean context checks the document against the ticket, the code and the related tickets.' },
+  { title: 'Your session', hue: 'orange', text: 'It tries to disprove each finding. Only the ones it could not disprove reach you.' },
+  { title: 'You', hue: 'green', text: 'You decide what to do with each finding that survives: fix, dismiss or defer.' },
+  { title: 'Next phase', hue: 'blue', text: 'The fixed document, and the command that starts the next phase.' },
+] as const;
+---
+<p class="text-muted">
+  Run this optional check on a <b class="sk">REQUIREMENTS.md</b> or a <b class="sk">PLAN.md</b>
+  before the next phase builds on it, when a task is complex or you want to be extra sure. Start it in
+  a fresh session, not in the one that wrote the document. A sub-agent looks for mistakes, and the
+  fresh session tries to disprove each finding, so you decide only on the ones that hold up, one at a
+  time, each with a recommendation.
+</p>
+<FlowStrip steps={[...steps]} />
+<p class="text-muted">
+  When the document is ready, you get the commands for the next phase. For a
+  <b class="sk">REQUIREMENTS.md</b>: <SkillLink name="create-implementation-plan" /> and
+  <SkillLink name="create-manual-test-instructions" />. For a <b class="sk">PLAN.md</b>:
+  <SkillLink name="split-plan-tasks" />, or a prompt that executes the whole plan. If the plan is
+  already split into tasks and no fix changed it, you get <SkillLink name="execute-plan-tasks" />.
+  <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" /> and
+  <SkillLink name="refine-pr-review" /> all offer this check when they finish.
+</p>
+<p class="text-muted">
+  If the session that wrote the document is still open, run
+  <SkillLink name="ensure-self-contained-doc" /> there first. It fills in what the next session
+  needs and asks you what it does not know, but it doesn't check whether the document's claims are
+  true.
+</p>

@@ -7,10 +7,11 @@ import Principles from '../components/sections/Principles.astro';
 import Philosophy from '../components/sections/Philosophy.astro';
 import Rules from '../components/sections/Rules.astro';
 import Feedback from '../components/sections/Feedback.astro';
+import { HOME_DESCRIPTION } from '../data/site';
 ---
 <Base
   title="agent-toolkit · skills and rules for AI coding agents"
-  description="Minimalistic skills and rules for AI coding agents that assist your daily work in any software engineering project"
+  description={HOME_DESCRIPTION}
 >
   <Hero />
   <Problem />

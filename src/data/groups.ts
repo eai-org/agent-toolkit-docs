@@ -10,7 +10,7 @@ export interface Group {
   short?: string;
   /** one-line card description */
   line: string;
-  /** names of the page's blocks that link their SKILL.md on GitHub, in page order */
+  /** the category's skills, in page order; each has its own page at /skills/<name>/ */
   skills: string[];
   /** names of the page's blocks or bullets that link their rule file on GitHub, in page order */
   rules: string[];
@@ -28,8 +28,8 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     slug: 'task-workflow',
     kicker: 'Task workflow',
     hue: 'green',
-    title: 'Refine, plan, act, consolidate',
-    line: 'Turn a ticket into requirements, a plan, then reviewed code, with a clean handoff at every step.',
+    title: 'Refine-Plan-Act-Consolidate (RPAC)',
+    line: "Take a bug fix or a new feature from ticket to reviewed code in four phases, and catch misunderstandings before any code is written.",
     skills: [
       'fetch-ticket',
       'attach-to-ticket',
@@ -43,8 +43,6 @@ const ENTRIES: Omit<Group, 'count'>[] = [
       'review-ticket',
       'verify-understanding',
       'check-ticket-implementation',
-      'grill-me',
-      'prepare-prompt',
       'ensure-self-contained-doc',
     ],
     rules: ['plans-directory'],
@@ -53,17 +51,17 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     slug: 'pr-review-assistants',
     kicker: 'PR reviews',
     hue: 'orange',
-    title: 'Both sides of the review',
-    line: "Triage the feedback your PR gets, review someone else's code, and decide whether it merges.",
-    skills: ['fetch-pr-review', 'refine-pr-review', 'review-code-assistant', 'maintainer-review'],
+    title: 'Let AI speed up both sides of your code reviews',
+    line: 'Code review is the new bottleneck. Your agent helps you triage the feedback you receive and prepare the reviews you give, while you stay in full control.',
+    skills: ['fetch-pr-review', 'refine-pr-review', 'extract-pr-review-rules', 'review-code-assistant', 'maintainer-review'],
     rules: [],
   },
   {
     slug: 'fresh-eyes-review',
     kicker: 'Fresh eyes review',
     hue: 'pink',
-    title: 'Let a sub-agent review the code',
-    line: 'A sub-agent with a clean context sees your changes but not the reasoning behind them, so it catches what the session that wrote them misses.',
+    title: 'Make self-reviews more effective',
+    line: 'An agent finds little wrong with its own work. A sub-agent with a clean context sees the change, never the reasoning behind it, and finds much more.',
     skills: ['fresh-eyes-review', 'self-review'],
     rules: [],
   },
@@ -71,8 +69,8 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     slug: 'context-hygiene',
     kicker: 'Context & memory',
     hue: 'blue',
-    title: 'Keep the context lean',
-    line: 'Give your project a lean agent setup, see what auto-loads before you even type, and trim it.',
+    title: 'Keep your context sharp',
+    line: "Check what auto-loads into every session before you even type, and optimize it. Clean up your agent's memory and give your project a lean setup.",
     skills: ['context-checkup', 'memory-doctor', 'agentify-project'],
     rules: [],
   },
@@ -80,8 +78,8 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     slug: 'skills-docs-authoring',
     kicker: 'Skill & doc authoring',
     hue: 'purple',
-    title: 'Teach your agent',
-    line: 'Write skills and docs agents actually follow, and turn every correction into a lasting lesson.',
+    title: 'Get the best out of your AI agents',
+    line: 'Write compact, effective skills and governing docs, and let your agents learn from their own mistakes, so they get smarter over time.',
     skills: ['compact-docs-writer', 'compact-skill-creator', 'self-improve'],
     rules: [
       'compact-governing-docs',
@@ -94,11 +92,19 @@ const ENTRIES: Omit<Group, 'count'>[] = [
     slug: 'talking-to-humans',
     kicker: 'Talking to humans',
     hue: 'blue',
-    title: 'Texts that sound like you, explanations you understand',
-    short: 'Your voice, clear explanations',
-    line: 'Texts that sound like you typed them, and explanations people understand on the first read, even in a second language.',
+    title: 'Make your agent write like a human',
+    line: 'Your agent drafts PR comments and commit messages that read as if you typed them, and gives explanations you understand on the first read.',
     skills: ['use-conversational-language', 'explain-in-simple-language'],
     rules: ['write-realistic-texts', 'no-nonsense-comments', 'write-simple-explanations'],
+  },
+  {
+    slug: 'productivity',
+    kicker: 'Productivity',
+    hue: 'orange',
+    title: 'Use your agent for more than code',
+    line: 'Stress-test a plan or an idea question by question, brief the next session with a single prompt, and study a new topic in short lessons.',
+    skills: ['grill-me', 'prepare-prompt', 'generate-lessons'],
+    rules: [],
   },
 ];
 
