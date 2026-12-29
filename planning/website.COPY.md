@@ -1402,8 +1402,9 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      paragraph: To get them all, run `./install-opinionated-rules.sh` in the agent-toolkit folder.
      You can also pick only the ones you want. Link (same tab): [See the opinionated rules
      →](`/rules/`)
-  6. Other ways to install (`id="other-ways"`). Three bullets, each a mono blue link (new tab, the
-     three URLs of the §1 hero line) and a muted line:
+  6. Other ways to install (`id="other-ways"`). Line: We recommend installing agent-toolkit with
+     `./install.sh`, but you can also use one of these alternatives: Then three bullets, each a mono
+     blue link (new tab, the three URLs of the §1 hero line) and a muted line:
      - skills.sh installs the skills with `npx skills add eai-org/agent-toolkit`. To install one
        skill alone, copy the command from that skill's page.
      - Claude Code plugin installs all the skills together from the plugin marketplace. You then
