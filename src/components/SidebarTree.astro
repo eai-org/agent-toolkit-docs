@@ -1,5 +1,5 @@
 ---
-import { skillPath, type SidebarEntry, type SidebarSection } from '../lib/sidebar';
+import { placeOf, skillPath, type SidebarEntry, type SidebarSection } from '../lib/sidebar';
 interface Props {
   tree: SidebarSection[];
   /** the page's path under the site base, as the tree writes paths */
@@ -8,8 +8,8 @@ interface Props {
 const { tree, current } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 type Group = Extract<SidebarEntry, { kind: 'group' }>;
-const isOpen = (group: Group) =>
-  group.path === current || group.lists.some((list) => list.skills.some((name) => skillPath(name) === current));
+const home = placeOf(tree, current)?.parent;
+const isOpen = (group: Group) => group.path === current || group.label === home;
 ---
 <nav class="side-tree" aria-label="Docs">
   {tree.map((section) => (

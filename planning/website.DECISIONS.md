@@ -129,6 +129,8 @@ situation the visitor is in. Membership is kept in the `skills` and `rules` arra
   home group Fresh eyes review. The group is a map of the workflow, which the toolkit README
   describes as "refine it, harden it, plan it, harden it again". Only these phases may repeat a
   skill. The titles are grey because colour marks only the current page.
+- One group is open at a time: opening every group that lists self-review unfolded Task workflow
+  for a visitor who clicked it in Fresh eyes review. The group they clicked in stays open.
 - No "optional" mark on the two Act skills, to keep it simple. Francesco may come back to it.
 - Below 1024px the sidebar is a folding bar under the nav, a `<details>` that is not sticky. It
   needs no JavaScript, the nav has no free place for a menu button on phones, and phones are

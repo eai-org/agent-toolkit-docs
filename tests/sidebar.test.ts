@@ -142,8 +142,8 @@ const items = (nav: string): Item[] =>
     : { kind: 'entry', ...link(m[5]) },
   );
 
-const holds = (group: GroupEntry, path: string) =>
-  group.path === path || group.lists.some((list) => list.skills.some((name) => skillPath(name) === path));
+const isOpen = (tree: SidebarSection[], group: GroupEntry, path: string) =>
+  group.path === path || group.label === placeOf(tree, path)?.parent;
 
 /** what a rendering has to hold on the page at `path`, straight from the data */
 const expected = (tree: SidebarSection[], path: string): Item[] => {
@@ -158,7 +158,7 @@ const expected = (tree: SidebarSection[], path: string): Item[] => {
       entry.kind === 'page'
         ? [{ kind: 'entry', ...linked(entry.label, entry.path) }]
         : [
-            { kind: 'group', ...linked(entry.label, entry.path), open: holds(entry, path) },
+            { kind: 'group', ...linked(entry.label, entry.path), open: isOpen(tree, entry, path) },
             ...entry.lists.flatMap((list): Item[] => [
               ...(list.title ? [{ kind: 'phase' as const, label: list.title }] : []),
               ...list.skills.map((name): Item => ({ kind: 'entry', ...linked(name, skillPath(name)) })),
@@ -198,7 +198,7 @@ d('sidebar in the built pages', () => {
     }
   });
 
-  test('on every page, both renderings hold exactly the tree of the data, with the page marked and its groups open', () => {
+  test('on every page, both renderings hold exactly the tree of the data, with the page marked and its home group open', () => {
     for (const path of sidebarPaths(tree())) {
       for (const nav of both(path)) expect(items(nav), path).toEqual(expected(tree(), path));
     }
@@ -255,14 +255,15 @@ d('sidebar in the built pages', () => {
     }
   });
 
-  test('the open groups are exactly the groups that hold the page', () => {
+  test('the only open group is the page itself or the home group of the skill', () => {
     const [unplaced] = unplacedSkills(names());
     const OPEN: [string, string[]][] = [
       ['getting-started/', []],
       ['skills/', []],
       ['task-workflow/', ['Task workflow']],
       ['skills/refine-ticket/', ['Task workflow']],
-      ['skills/self-review/', ['Task workflow', 'Fresh eyes review']],
+      ['skills/harden-artifact/', ['Task workflow']],
+      ['skills/self-review/', ['Fresh eyes review']],
       ...(unplaced ? [[`skills/${unplaced}/`, [MISCELLANEOUS]] as [string, string[]]] : []),
     ];
     for (const [path, open] of OPEN) {

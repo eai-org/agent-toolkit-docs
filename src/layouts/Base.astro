@@ -74,10 +74,29 @@ const jsonLd = JSON.stringify({
             <SidebarTree tree={tree} current={path} />
           </aside>
           <script is:inline>
+            // a skill listed in two groups opens the one it was clicked in, not its home group
+            (() => {
+              const KEY = 'sidebar-group';
+              const nameOf = (group) => group.querySelector('summary').textContent.trim();
+              try {
+                const clicked = sessionStorage.getItem(KEY);
+                sessionStorage.removeItem(KEY);
+                const holding = [...document.querySelectorAll('.side-tree details')].filter((group) => group.querySelector('[aria-current="page"]'));
+                if (holding.some((group) => nameOf(group) === clicked)) {
+                  for (const group of holding) group.open = nameOf(group) === clicked;
+                }
+              } catch {}
+              document.addEventListener('click', (event) => {
+                const group = event.target.closest('.side-tree details a')?.closest('details');
+                try {
+                  if (group) sessionStorage.setItem(KEY, nameOf(group));
+                } catch {}
+              });
+            })();
             // brings the current entry into view in a tree taller than the window; never scrollIntoView, it can move the page
             (() => {
               const aside = document.currentScript.previousElementSibling;
-              const entry = aside.querySelector('[aria-current="page"]');
+              const entry = [...aside.querySelectorAll('[aria-current="page"]')].find((el) => !el.closest('details:not([open])'));
               if (!entry) return;
               const top = entry.getBoundingClientRect().top - aside.getBoundingClientRect().top + aside.scrollTop;
               if (top + entry.offsetHeight > aside.clientHeight) aside.scrollTop = top - aside.clientHeight / 2;

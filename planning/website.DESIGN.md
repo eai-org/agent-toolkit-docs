@@ -100,9 +100,11 @@ sidebar is provisional: Francesco judges it on the PR preview.
   Consolidate and Any time (`WORKFLOW_SECTIONS`), so harden-artifact shows under Refine and Plan,
   and self-review under Consolidate and in Fresh eyes review. No rule, no About us, no homepage
   section.
-- Folding: a group is a `<details>`, open exactly when it holds the current page. Its name is a
-  link inside the `<summary>` (plain text for `Miscellaneous`, which has no page); the rest of the
-  row, chevron included, folds it. No script.
+- Folding: a group is a `<details>`. One is open at load: the group whose page this is, or the
+  skill's home group. A skill listed in two groups (self-review) opens the one it was clicked in
+  instead: an inline script passes that group's name on in `sessionStorage`, for one page load.
+  Without JavaScript the home group opens. The name is a link inside the `<summary>` (plain text
+  for `Miscellaneous`, which has no page); the rest of the row, chevron included, folds the group.
 - Current page: every entry of the page is a `<span aria-current="page">`, green and bold, never
   a link (two entries on harden-artifact and self-review).
 - Colours: entries muted, the text colour on hover; section titles in the text colour; green only
@@ -115,7 +117,7 @@ sidebar is provisional: Francesco judges it on the PR preview.
   page form one centred block, `max-w-shell` (79rem: the column, the 60rem page and its 3rem of
   side padding), and the nav takes the same width. In a narrower window the page column shrinks:
   45rem at 1024px, 60rem from 1264px.
-- In view: an inline script after the column sets the column's `scrollTop` when the current entry
+- In view: the same script sets the column's `scrollTop` when the current entry in the open group
   is below its visible part, never `scrollIntoView` (it can move the page) and never smoothly. It
   needs the styles, so the stylesheet links stay in `<head>`: the `<noscript>` line of
   `Base.astro` sits above `<title>`, because lower down Astro writes them after `</body>`.
