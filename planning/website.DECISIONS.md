@@ -341,9 +341,9 @@ never a stand-in for it ("the task workflow"), and show the same command in that
 Skill texts stop at what the reader needs to pick the skill; the mechanics stay behind the
 SKILL.md link. Every text reads correctly on the page it is on, with no reference to a neighbour
 ("the skill above", "on this page").
-The hero install block covers the four channels: the `install.sh` one-liner, a muted line
+The hero install block covers the three channels: the `install.sh` one-liner, a muted line
 disclosing the daily Claude Code update hook and its `--no-auto-update` opt-out, and one link line
-to agentwheel, skills.sh and the Claude Code plugin marketplace (plus the README install section).
+to skills.sh and the Claude Code plugin marketplace (plus the README install section).
 
 Text check (2026-12-21): every text of the site (pages, catalogue lines, skill texts, demo specs)
 was read against the toolkit's `explain-in-simple-language`, with `use-conversational-language`

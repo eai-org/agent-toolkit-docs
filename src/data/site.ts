@@ -9,7 +9,6 @@ export const INSTALL_COMMAND = 'git clone https://github.com/eai-org/agent-toolk
 
 /** the other ways to install, as the hero and /getting-started/ link them */
 export const INSTALL_DOCS = {
-  agentwheel: `${REPO_URL}/blob/main/docs/install-with-agentwheel.md`,
   skillsSh: `${REPO_URL}/blob/main/docs/install-skills.md#install-via-skillssh`,
   plugin: `${REPO_URL}/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace`,
   readme: `${REPO_URL}#how-to-install-the-skills`,

@@ -12,7 +12,7 @@ shown here is draft; a dedicated text pass happens before build (see Copy status
 The conference deck's minimalism, plus live demos. One centered column, one idea at a time, short
 texts, hairline dividers — the deck's rhythm and components untouched — with generic agent-TUI
 demo players placed in the flow where the deck had screenshots. Explicitly rejected during the
-session: split-pane sections, numbered section eyebrows, multi-column install grids, agentwheel's
+session: split-pane sections, numbered section eyebrows, multi-column install grids, a
 dense skeleton ("too chaotic — humans are lazy, we need simple, quick, effective").
 
 ## Visual identity
@@ -136,7 +136,7 @@ demos live on the skill pages. Block order:
    tagline → chips → one-line install terminal with copy button, as wide as the command (capped at the
    section width, then it scrolls sideways) → muted sans
    line disclosing the daily Claude Code update hook, with the `./install.sh --no-auto-update`
-   code chip → mono line "Other ways to install:" with agentwheel, skills.sh, Claude Code plugin
+   code chip → mono line "Other ways to install:" with skills.sh, Claude Code plugin
    and README links → star line (orange ★, link to the repo).
 2. The problem (pink): "Different projects, same repetitive tasks", 3 bullets, quote panel.
 3. What's inside (blue, anchor `#whats-inside`): "Skills for everyday software engineering",
@@ -332,7 +332,7 @@ no "Keep going". Titles and meta descriptions in `src/data/docs.ts` (`DOCS`), co
   `src/data/faq.ts`, then a skill and a rule as two bullets, bold lead plus muted detail); the
   install box of the skill pages; "Check that it works"; "Stay up to date" (the update hook, its
   two switches as code chips, a more-link to the toolkit's `docs/auto-update.md`); "Add the opt-in
-  rules" (a more-link to `/rules/`); "Other ways to install" (`id="other-ways"`: the hero's four
+  rules" (a more-link to `/rules/`); "Other ways to install" (`id="other-ways"`: the hero's three
   links, from `INSTALL_DOCS` in `src/data/site.ts`, each with a muted line); "Where to go next"
   (three more-links, each with a muted line).
 - `/core-principles/`: one section per idea of `src/data/principles.ts`, which also feeds the

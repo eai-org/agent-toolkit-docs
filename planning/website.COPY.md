@@ -63,8 +63,7 @@ Demo window (traffic-light dots, two exchanges):
   day, so your skills and rules stay up to date. Turn it off with `./install.sh --no-auto-update`. (The
   command is an inline code chip, the final period outside it.)
 - Below that, one mono line (added 2026-10-10, replaces the single 2026-07-27 link, Francesco's
-  2026-10-10 decision): `Other ways to install:` muted, then four blue links, same tab:
-  [agentwheel](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md) ·
+  2026-10-10 decision): `Other ways to install:` muted, then three blue links, same tab:
   [skills.sh](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-skillssh) ·
   [Claude Code plugin](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace) ·
   [README →](https://github.com/eai-org/agent-toolkit#how-to-install-the-skills)
@@ -191,7 +190,7 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
   (2) It works only in Claude Code, version 2.1.319 or later, and installs only with the [Claude
   Code
   plugin](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace)
-  (same tab), not with `./install.sh` or agentwheel. `/workflow-band off` hides it and
+  (same tab), not with `./install.sh`. `/workflow-band off` hides it and
   `/workflow-band on` brings it back (each a code chip). Then the figure (`website.DESIGN.md`,
   /task-workflow), aria-label: The workflow band: the RPAC steps with ticket and requirements done,
   plan current, split and execute to do, and a Run plan button; under them $1.84 spent, last turn
@@ -1368,7 +1367,7 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
     agent.
   - How do I install it? Clone the repository and run `./install.sh`. The rules are opt-in and
     install separately with `./install-opinionated-rules.sh`. You can also install with
-    agentwheel, skills.sh or the Claude Code plugin marketplace. Link: See the install options →
+    skills.sh or the Claude Code plugin marketplace. Link: See the install options →
     (`/getting-started/`)
   - Is it free? Yes, it is free and open source, released under the MIT license. Link (new tab): Browse the source on GitHub →
 
@@ -1403,9 +1402,8 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      paragraph: To get them all, run `./install-opinionated-rules.sh` in the agent-toolkit folder.
      You can also pick only the ones you want. Link (same tab): [See the opinionated rules
      →](`/rules/`)
-  6. Other ways to install (`id="other-ways"`). Four bullets, each a mono blue link (new tab, the
-     four URLs of the §1 hero line) and a muted line:
-     - agentwheel installs the skills and the rules together, for several agents at once.
+  6. Other ways to install (`id="other-ways"`). Three bullets, each a mono blue link (new tab, the
+     three URLs of the §1 hero line) and a muted line:
      - skills.sh installs the skills with `npx skills add eai-org/agent-toolkit`. To install one
        skill alone, copy the command from that skill's page.
      - Claude Code plugin installs all the skills together from the plugin marketplace. You then

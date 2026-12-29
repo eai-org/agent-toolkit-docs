@@ -41,8 +41,6 @@ describe('FAQ data', () => {
 
 const WORKFLOW_ARTICLE =
   'https://medium.com/engineering-in-the-age-of-ai/how-i-use-ai-agents-to-solve-programming-tasks-daily-2a68a5828b8e';
-const AGENTWHEEL_DOC =
-  'https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md';
 const SKILLSSH_DOC =
   'https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-skillssh';
 const PLUGIN_DOC =
@@ -149,7 +147,7 @@ d('homepage', () => {
 
   test('the hero discloses auto-update and links the other install channels', () => {
     const hero = heroSlice();
-    for (const url of [AGENTWHEEL_DOC, SKILLSSH_DOC, PLUGIN_DOC, README_INSTALL]) {
+    for (const url of [SKILLSSH_DOC, PLUGIN_DOC, README_INSTALL]) {
       expect(hero).toContain(`href="${url}"`);
     }
     expect(hero).toContain('--no-auto-update');

@@ -98,7 +98,7 @@ d('/getting-started/ page', () => {
     const section = html.slice(at, html.indexOf('</section>', at));
     expect(section).toContain('>Other ways to install</h2>');
     const urls = Object.values(INSTALL_DOCS);
-    expect(urls).toHaveLength(4);
+    expect(urls).toHaveLength(3);
     for (const url of urls) expect(section, url).toContain(`href="${url}"`);
   });
 
