@@ -13,8 +13,8 @@
   workflow"), and show the same command in that skill's demo. Skill texts stop at what the reader
   needs to pick the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it
   works with (Claude Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`),
-  the homepage meta description and the FAQ answer about agents; no page title and no category or
-  skill page description names one. The fresh-eyes-review copy in section 7 of
+  the homepage meta description and the FAQ answer about agents; no page title and no category,
+  skill or docs page (`DOCS`) description names one. The fresh-eyes-review copy in section 7 of
   `planning/website.COPY.md` (the `/fresh-eyes-review` page, `src/components/FreshEyesFlow.astro`,
   the skill's text) is Francesco's wording: ask him before rewording it.
 - Never guess a skill's behavior in copy or demo specs: read its `SKILL.md` in
@@ -34,6 +34,11 @@
   and rule blocks or bullets, page order). The card count and the tests' link and rule-count checks
   derive from them; the per-page rows of `tests/category.test.ts` (title, description, headings,
   `casts`, `links`) stay hand-edited.
+- The docs sidebar renders the tree of `src/lib/sidebar.ts`: `DOCS` (`src/data/docs.ts`), `GROUPS`,
+  the toolkit checkout and, for the task workflow, `WORKFLOW_SECTIONS` (`src/data/workflow.ts`),
+  which also feeds the rows of `/task-workflow/`: a task workflow skill goes there and into
+  `GROUPS`. A page has the sidebar exactly when the tree lists it; a toolkit skill in no group
+  shows under "Miscellaneous".
 - `/skills/` and one page per toolkit skill, `/skills/<name>/` (`src/pages/skills/[name].astro`),
   are generated from the toolkit checkout (read only through `src/lib/toolkit.ts`): names,
   "Needs", "Used by" and the install command come from it (`openpack.json` for the last three), so
@@ -41,7 +46,7 @@
   in `src/data/catalogue.ts` (plus a `meta` for the page's meta description when the line doesn't
   complete "<name> is an agent-toolkit skill that ..." within 160 characters), the page text in
   `src/components/skills/<name>.astro`, the demo and extra links in `src/data/skill-pages.ts`; the
-  task workflow path (strip phase, "Next step") in `src/data/workflow.ts`.
+  task workflow path (strip phases, "Next step") in `src/data/workflow.ts`.
 - A skill name in a text links `/skills/<name>/`: `<SkillLink>` in markup, `<LinkedLine>` for a
   plain string such as a catalogue line. Not linked: the name on its own page, titles and
   headings, demos, text meant to be copied (`<code>`), `<meta>` content, a category's slug inside
@@ -50,8 +55,9 @@
   redirect from `/skills/<old-name>` to `<base>/skills/<new-name>/` in `redirects` of
   `astro.config.mjs`, built on the base like `/conversational-language`.
 - `npm test` runs the unit tests (cast compiler, card, demo text, `relations`, `link-names`, the
-  count label of `groups`, the fixed sentence and FAQ data of `page`) and, if `dist/` exists, the
-  page content checks (the rest of `page`, `category`, `skill-pages`). The toolkit is read at
+  count label and workflow sections of `groups`, the tree of `sidebar`, the phases of `skill-pages`,
+  the fixed sentence and FAQ data of `page`) and, if `dist/` exists, the page content checks (the
+  rest of `page`, `sidebar` and `skill-pages`, `category`, `docs-pages`). The toolkit is read at
   `TOOLKIT_DIR` (default `../agent-toolkit`); its checks skip only when `TOOLKIT_DIR` is unset and
   `../agent-toolkit` is absent: the FAQ skill-name check, the `openpack.json` check of `relations`,
   the rest of `groups` (its href check also needs `dist/`), and `tests/catalogue.test.ts` past its

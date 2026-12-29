@@ -18,6 +18,8 @@
   --font-sans: system-ui, -apple-system, "Segoe UI", Arial, sans-serif;
   --radius-card: 10px;
   --container-page: 60rem;
+  /* the 16rem sidebar, the page column and its 3rem of side padding */
+  --container-shell: 79rem;
   --container-demo: 39rem;
 }
 
@@ -54,7 +56,28 @@ body { @apply bg-bg text-text font-sans; }
 .stage .file { @apply font-mono text-[11px]; }
 /* unlayered like .stage, a bg utility on the box would lose to it */
 .stage[aria-current="step"] { @apply bg-panel2; }
-.arrow { @apply text-muted self-center text-sm max-lg:hidden; }
+.arrow { @apply text-muted self-center text-sm @max-4xl:hidden; }
+
+/* the docs sidebar: green marks only the current page, and nothing animates */
+.side-tree { @apply text-[13px] leading-snug; }
+.side-title, .side-phase { @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em]; }
+.side-title { @apply text-text pt-6 pb-2 first:pt-0; }
+.side-tree a, .side-tree summary > span, .side-tree [aria-current="page"] { @apply block py-1; }
+.side-tree a, .side-tree summary > span { @apply text-muted no-underline; }
+.side-tree a:hover, .side-tree summary:hover > span:not([aria-current]) { @apply text-text; }
+.side-tree [aria-current="page"] { @apply text-green font-bold; }
+.side-tree summary, .side-bar > summary { @apply flex items-center justify-between gap-2 cursor-pointer list-none; }
+.side-tree summary::-webkit-details-marker, .side-bar > summary::-webkit-details-marker { display: none; }
+.side-tree summary::after, .side-bar > summary::after {
+  content: "";
+  @apply shrink-0 size-1.5 mr-1 border-r-[1.5px] border-b-[1.5px] border-muted -rotate-45;
+}
+.side-tree details[open] > summary::after, .side-bar[open] > summary::after { @apply rotate-45; }
+/* padding, not margin, between the lists of a group: the line at their left stays unbroken */
+.side-tree details > ul, .side-phase { @apply ml-1 pl-3 border-l border-border; }
+.side-tree details > ul { @apply font-mono text-[12px] [overflow-wrap:anywhere]; }
+.side-phase { @apply text-muted pt-3 pb-1; }
+.side-bar > summary { @apply font-mono text-[12px] text-muted; }
 
 /* double class beats the player's own .ap-player default, whatever the load order */
 .ap-player.asciinema-player-theme-agent-toolkit {

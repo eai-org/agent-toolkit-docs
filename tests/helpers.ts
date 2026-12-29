@@ -41,3 +41,7 @@ export function sectionOf(html: string, heading: string): string | undefined {
   const end = html.indexOf('</section>', at);
   return html.slice(at, end < 0 ? undefined : end);
 }
+
+/** the flow strip box whose title links this phase's section of /task-workflow/, up to the next box */
+export const stageBox = (html: string, phase: string) =>
+  html.split('<div class="stage ').slice(1).find((box) => box.includes(`href="${baseFrom()}/task-workflow/#${phase}"`));

@@ -19,8 +19,8 @@ export const FAQ: FaqEntry[] = [
   },
   {
     q: 'How do I install it?',
-    a: 'Clone the repository and run `./install.sh`. The rules are opt-in and install separately with `./install-opinionated-rules.sh`. You can also install with agentwheel, skills.sh or the Claude Code plugin marketplace.',
-    more: { label: 'See the install options', href: '/#install', internal: true },
+    a: 'Clone the repository and run `./install.sh`. The rules are opt-in and install separately with `./install-opinionated-rules.sh`. You can also install with skills.sh or the Claude Code plugin marketplace.',
+    more: { label: 'See the install options', href: '/getting-started/', internal: true },
   },
   {
     q: 'Is it free?',

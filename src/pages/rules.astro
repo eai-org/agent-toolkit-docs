@@ -1,0 +1,47 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import CatalogueRow from '../components/CatalogueRow.astro';
+import { SNIPPET, catalogueLine } from '../data/catalogue';
+import { DOCS } from '../data/docs';
+import { GROUPS } from '../data/groups';
+import { GITHUB_BLOB, readToolkit } from '../lib/toolkit';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { rules } = readToolkit();
+const ruleUrl = (name: string) => `${GITHUB_BLOB}/rules/${name}.md`;
+const rulePage = (name: string) => {
+  const slug = GROUPS.find((g) => g.rules.includes(name))?.slug;
+  return slug ? `${base}/${slug}/#${name}` : undefined;
+};
+const chip = 'font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap';
+---
+<Base title={`${DOCS.rules.title} · agent-toolkit`} description={DOCS.rules.description} back>
+  <PageHeader title={DOCS.rules.title} heading="Opt-in rules that apply in every session">
+    <p class="text-muted mb-3">
+      A skill loads only when it's needed. A rule, once installed, loads into every session and
+      shapes every task your agent works on. That is why the rules are opt-in:
+      <code class={chip}>./install.sh</code> leaves them out, and you choose the ones you want.
+    </p>
+    <p class="text-muted mb-3">
+      To get them all, run <code class={chip}>./install-opinionated-rules.sh</code> in the
+      agent-toolkit folder you cloned. To get only some, link the rule files you want by hand.
+      <a class="more-link" target="_blank" rel="noopener" href={`${GITHUB_BLOB}/docs/install-rules.md`}>How to install the rules &rarr;</a>
+    </p>
+    <p class="text-muted">
+      The script puts the rules in a folder that your agent loads by itself at the start of every
+      session. Agent harnesses such as Claude Code have one. With an agent that has none, only the
+      skills apply.
+    </p>
+  </PageHeader>
+  <section class="px-6">
+    <div class="max-w-page mx-auto border-t border-border py-10">
+      <ul class="bullets">
+        {rules.map((r) => (
+          <CatalogueRow rule name={r.name} line={catalogueLine(r.name, r.description)} github={ruleUrl(r.name)} page={rulePage(r.name)} />
+        ))}
+        <CatalogueRow name={SNIPPET.name} line={SNIPPET.line} github={`${GITHUB_BLOB}/${SNIPPET.path}`} />
+      </ul>
+    </div>
+  </section>
+</Base>

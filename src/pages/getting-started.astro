@@ -1,0 +1,121 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DocSection from '../components/DocSection.astro';
+import CopyButton from '../components/CopyButton.astro';
+import SkillLink from '../components/SkillLink.astro';
+import { CATALOGUE_TITLE } from '../data/catalogue';
+import { DOCS } from '../data/docs';
+import { FAQ } from '../data/faq';
+import { GROUPS } from '../data/groups';
+import { INSTALL_COMMAND, INSTALL_DOCS, PUBLISHER } from '../data/site';
+import { GITHUB_BLOB } from '../lib/toolkit';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { title, description } = DOCS.gettingStarted;
+const what = FAQ.find((entry) => entry.q === 'What is agent-toolkit?')!;
+const [beforePublisher, afterPublisher] = what.a.split(PUBLISHER);
+const workflow = GROUPS.find((g) => g.slug === 'task-workflow')!;
+const chip = 'font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap';
+---
+<Base title={`${title} · agent-toolkit`} description={description} back>
+  <PageHeader title={title} heading={what.q}>
+    <p class="text-muted">{beforePublisher}<a class="text-blue no-underline hover:underline" href={`${base}/about/`}>{PUBLISHER}</a>{afterPublisher}</p>
+    <ul class="bullets mt-4">
+      <li>
+        <b>A skill</b>
+        <span class="text-muted">is a set of instructions in a Markdown file. Your agent loads it
+          when you type its command, for example <SkillLink name="refine-ticket" />, or when your
+          task calls for it.</span>
+      </li>
+      <li>
+        <b>A rule</b>
+        <span class="text-muted">is an instruction file that loads into every session. That is why
+          the rules are opt-in: you install only the ones you want.</span>
+      </li>
+    </ul>
+  </PageHeader>
+  <DocSection heading="Install with one command">
+    <p class="text-muted mb-4">Clone the repository and run its installer:</p>
+    <div class="bg-panel border border-border rounded-card px-4 py-2.5 font-mono text-[13px] flex items-center gap-3">
+      <code class="block flex-1 min-w-0 text-green overflow-x-auto whitespace-nowrap">{INSTALL_COMMAND}</code>
+      <CopyButton text={INSTALL_COMMAND} />
+    </div>
+    <p class="text-muted mt-4">
+      The installer links every skill into your agent's skills folder, so the skills are available
+      in all your projects. Keep the folder you cloned: the links point to the files in it.
+    </p>
+  </DocSection>
+  <DocSection heading="Check that it works">
+    <p class="text-muted">
+      Start a new session and type <code class={chip}>/</code>. The skills are now among the
+      commands, for example <SkillLink name="fetch-ticket" /> and
+      <SkillLink name="explain-in-simple-language" />. Some agents use another key: in Codex, type
+      <code class={chip}>$</code>.
+    </p>
+  </DocSection>
+  <DocSection heading="Stay up to date">
+    <p class="text-muted mb-3">
+      On agent harnesses such as Claude Code, the installer also adds a hook, a command that runs
+      when a session starts. Once a day, the hook pulls the repo and reruns your install, so
+      your skills and rules stay up to date.
+    </p>
+    <p class="text-muted mb-3">
+      <code class={chip}>./install.sh --no-auto-update</code> turns the hook off, and the installer
+      remembers your choice. <code class={chip}>./install.sh --auto-update</code> turns it back on.
+    </p>
+    <p>
+      <a class="more-link" target="_blank" rel="noopener" href={`${GITHUB_BLOB}/docs/auto-update.md`}>
+        How the daily update works, and how to set it up for other agents &rarr;</a>
+    </p>
+  </DocSection>
+  <DocSection heading="Add the opt-in rules">
+    <p class="text-muted mb-3">
+      A rule loads into every session and changes how your agent works on every task. So
+      <code class={chip}>./install.sh</code> leaves the rules out, and you add them yourself.
+    </p>
+    <p class="text-muted mb-3">
+      To get them all, run <code class={chip}>./install-opinionated-rules.sh</code> in the
+      agent-toolkit folder. You can also pick only the ones you want.
+    </p>
+    <p><a class="more-link" href={`${base}/${DOCS.rules.path}`}>See the opinionated rules &rarr;</a></p>
+  </DocSection>
+  <DocSection heading="Other ways to install" id="other-ways">
+    <p class="text-muted mb-3">
+      We recommend installing agent-toolkit with <code class={chip}>./install.sh</code>, but you can
+      also use one of these alternatives:
+    </p>
+    <ul class="bullets">
+      <li>
+        <a class="more-link" target="_blank" rel="noopener" href={INSTALL_DOCS.skillsSh}>skills.sh</a>
+        <span class="text-muted">installs the skills with <code class={chip}>npx skills add eai-org/agent-toolkit</code>.
+          To install one skill alone, copy the command from that skill's page.</span>
+      </li>
+      <li>
+        <a class="more-link" target="_blank" rel="noopener" href={INSTALL_DOCS.plugin}>Claude Code plugin</a>
+        <span class="text-muted">installs all the skills together from the plugin marketplace. You
+          then type each skill as <code class={chip}>/agent-toolkit:&lt;skill&gt;</code>.</span>
+      </li>
+    </ul>
+    <p class="text-muted mt-4">
+      The <a class="more-link" target="_blank" rel="noopener" href={INSTALL_DOCS.readme}>README</a>
+      holds the full install instructions.
+    </p>
+  </DocSection>
+  <DocSection heading="Where to go next">
+    <ul class="bullets">
+      <li>
+        <a class="more-link" href={`${base}/${DOCS.corePrinciples.path}`}>{DOCS.corePrinciples.title} &rarr;</a>
+        <span class="text-muted">the six ideas behind every skill, and why this is a toolkit, not a framework.</span>
+      </li>
+      <li>
+        <a class="more-link" href={`${base}/${workflow.slug}/`}>{workflow.kicker} &rarr;</a>
+        <span class="text-muted">the skills that take a bug fix or a new feature from ticket to reviewed code.</span>
+      </li>
+      <li>
+        <a class="more-link" href={`${base}/skills/`}>{CATALOGUE_TITLE} &rarr;</a>
+        <span class="text-muted">every skill on one page, group by group.</span>
+      </li>
+    </ul>
+  </DocSection>
+</Base>

@@ -1,6 +1,7 @@
 import { existsSync, readFileSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, catalogueLine } from '../src/data/catalogue';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, CATALOGUE_TITLE, catalogueLine } from '../src/data/catalogue';
+import { DOCS } from '../src/data/docs';
 import { FAQ } from '../src/data/faq';
 import { GROUPS } from '../src/data/groups';
 import { readToolkit } from '../src/lib/toolkit';
@@ -56,13 +57,21 @@ d('llms.txt', () => {
     expect(llms(), 'homepage').toContain(`](${root}):`);
   });
 
-  test('lists the skills and rules page before the About entry, after the groups', () => {
+  test('lists the catalogue page before the About entry, after the groups', () => {
     const pages = llms().slice(llms().indexOf('## Pages'));
     const root = llms().match(/\]\((\S+\/)about\/\)/)![1];
-    const entry = `- [Skills and rules](${root}skills/): ${CATALOGUE_DESCRIPTION}`;
+    const entry = `- [${CATALOGUE_TITLE}](${root}skills/): ${CATALOGUE_DESCRIPTION}`;
     const at = pages.indexOf(entry);
     expect(at).toBeGreaterThan(-1);
     expect(at).toBeGreaterThan(pages.indexOf(`/${GROUPS.at(-1)!.slug}/)`));
     expect(at).toBeLessThan(pages.indexOf('- [About us]('));
+  });
+
+  test('lists every docs page with its title, URL and description', () => {
+    const pages = llms().slice(llms().indexOf('## Pages'));
+    const root = llms().match(/\]\((\S+\/)about\/\)/)![1];
+    for (const { path, title, description } of Object.values(DOCS)) {
+      expect(pages, path).toContain(`- [${title}](${root}${path}): ${description}\n`);
+    }
   });
 });

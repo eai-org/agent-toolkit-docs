@@ -1,7 +1,10 @@
 ---
 import '../styles/global.css';
 import Nav from '../components/Nav.astro';
+import SidebarTree from '../components/SidebarTree.astro';
 import { PUBLISHER, REPO_URL, SITE_SENTENCE } from '../data/site';
+import { placeOf, sidebarTree } from '../lib/sidebar';
+import { skillNames } from '../lib/toolkit';
 interface Props {
   title: string;
   description: string;
@@ -12,6 +15,10 @@ interface Props {
 }
 const { title, description, back = false, noindex = false, image = '/social-card.png' } = Astro.props;
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const path = `${Astro.url.pathname.slice(base.length).replace(/^\/+|\/+$/g, '')}/`;
+const tree = sidebarTree(skillNames());
+// a page has the sidebar exactly when the tree lists it
+const place = placeOf(tree, path);
 const jsonLd = JSON.stringify({
   '@context': 'https://schema.org',
   '@type': 'SoftwareSourceCode',
@@ -26,6 +33,8 @@ const jsonLd = JSON.stringify({
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
+    {/* keep above <title>: lower down, Astro writes the stylesheet links after </body>, and the sidebar script would run before the page has styles */}
+    <noscript><style>.theme-toggle { display: none }</style></noscript>
     <title>{title}</title>
     <meta name="description" content={description} />
     <link rel="icon" type="image/svg+xml" href={`${base}/favicon.svg`} />
@@ -46,14 +55,40 @@ const jsonLd = JSON.stringify({
         if (pref === 'light' || pref === 'dark') document.documentElement.dataset.theme = pref;
       } catch {}
     </script>
-    <noscript><style>.theme-toggle { display: none }</style></noscript>
     <!-- GoatCounter analytics, enable before launch (see AGENTS.md):
     <script data-goatcounter="https://GOATCOUNTER_CODE.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
     -->
   </head>
   <body>
-    <Nav back={back} />
-    <main><slot /></main>
+    <Nav back={back} wide={place !== undefined} />
+    {place ? (
+      <>
+        <details class="side-bar lg:hidden border-b border-border">
+          <summary class="max-w-page mx-auto px-6 max-sm:px-4 py-2"><span>{place.parent}<span aria-hidden="true"> &rsaquo; </span>{place.label}</span></summary>
+          <div class="max-w-page mx-auto px-6 max-sm:px-4 pt-2 pb-5">
+            <SidebarTree tree={tree} current={path} />
+          </div>
+        </details>
+        <div class="lg:flex lg:max-w-shell lg:mx-auto">
+          <aside class="side-col max-lg:hidden w-64 shrink-0 sticky top-14 self-start max-h-[calc(100dvh-3.5rem)] overflow-y-auto overscroll-contain pl-6 pr-2 py-6">
+            <SidebarTree tree={tree} current={path} />
+          </aside>
+          <script is:inline>
+            // brings the current entry into view in a tree taller than the window; never scrollIntoView, it can move the page
+            (() => {
+              const aside = document.currentScript.previousElementSibling;
+              const entry = aside.querySelector('[aria-current="page"]');
+              if (!entry) return;
+              const top = entry.getBoundingClientRect().top - aside.getBoundingClientRect().top + aside.scrollTop;
+              if (top + entry.offsetHeight > aside.clientHeight) aside.scrollTop = top - aside.clientHeight / 2;
+            })();
+          </script>
+          <main class="min-w-0 flex-1"><slot /></main>
+        </div>
+      </>
+    ) : (
+      <main><slot /></main>
+    )}
     <footer class="border-t border-border text-center px-6 py-5 text-[13px] text-muted">
       <p class="max-w-[640px] mx-auto mb-2">{SITE_SENTENCE}</p>
       <p class="font-mono">agent-toolkit · MIT · <a class="text-muted underline hover:text-green" href={`${base}/faq/`}>FAQ</a></p>

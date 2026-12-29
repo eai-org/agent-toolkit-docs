@@ -3,8 +3,9 @@ import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { parse } from 'yaml';
 import { GROUPS, countLabel } from '../src/data/groups';
+import { PRINCIPLES } from '../src/data/principles';
 import { SKILL_PAGES } from '../src/data/skill-pages';
-import { NEXT_STEP, RPAC } from '../src/data/workflow';
+import { NEXT_STEP, RPAC, WORKFLOW_SECTIONS } from '../src/data/workflow';
 import { readToolkit, toolkitDir, toolkitExpected } from '../src/lib/toolkit';
 
 // skips only when TOOLKIT_DIR is unset and the default checkout is absent
@@ -29,6 +30,23 @@ describe('count label', () => {
     [11, 1, '11 skills + 1 rule'],
   ])('%i skills and %i rules read "%s"', (s, r, label) => {
     expect(countLabel(names(s), names(r))).toBe(label);
+  });
+});
+
+describe('workflow sections', () => {
+  test('every phase of the main path has a section that lists its skills in the same order', () => {
+    for (const { phase, skills } of RPAC) {
+      const section = WORKFLOW_SECTIONS.find((s) => s.id === phase);
+      expect(section, phase).toBeDefined();
+      expect(section!.skills.filter((n) => skills.includes(n)), phase).toEqual(skills);
+    }
+  });
+
+  test('the sections list the task workflow group, plus skills that another group lists', () => {
+    const group = GROUPS.find((g) => g.slug === 'task-workflow')!;
+    const elsewhere = new Set(GROUPS.filter((g) => g !== group).flatMap((g) => g.skills));
+    const listed = [...new Set(WORKFLOW_SECTIONS.flatMap((s) => s.skills))];
+    expect(listed.filter((n) => !elsewhere.has(n)).sort()).toEqual([...group.skills].sort());
   });
 });
 
@@ -78,8 +96,18 @@ toolkitDescribe('workflow and skill page data against the toolkit', () => {
 
   test('every workflow skill exists in the toolkit', () => {
     const known = new Set(toolkitSkills());
-    const named = [...RPAC.flatMap((p) => p.skills), ...Object.keys(NEXT_STEP), ...Object.values(NEXT_STEP)];
+    const named = [
+      ...RPAC.flatMap((p) => p.skills),
+      ...WORKFLOW_SECTIONS.flatMap((s) => s.skills),
+      ...Object.keys(NEXT_STEP),
+      ...Object.values(NEXT_STEP),
+    ];
     expect(named.filter((n) => !known.has(n))).toEqual([]);
+  });
+
+  test('every skill a principle names exists in the toolkit', () => {
+    const known = new Set(toolkitSkills());
+    expect(PRINCIPLES.flatMap((p) => p.skills).filter((n) => !known.has(n))).toEqual([]);
   });
 
   test('every page text and every page data entry belongs to a toolkit skill', () => {

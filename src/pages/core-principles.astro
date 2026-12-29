@@ -1,0 +1,50 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import DocSection from '../components/DocSection.astro';
+import FrameworkComparison from '../components/FrameworkComparison.astro';
+import LinkedLine from '../components/LinkedLine.astro';
+import { DOCS } from '../data/docs';
+import { PRINCIPLES } from '../data/principles';
+
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+const { title, description } = DOCS.corePrinciples;
+---
+<Base title={`${title} · agent-toolkit`} description={description} back>
+  <PageHeader title={title} heading="Core ideas behind every skill">
+    <p class="text-muted">
+      Every skill in the toolkit follows the same six ideas. This page explains each one and names
+      the skills that apply it.
+    </p>
+  </PageHeader>
+  {PRINCIPLES.map(({ name, text, skills, article }) => (
+    <DocSection heading={name}>
+      <div class="space-y-3 text-muted">
+        {text.map((paragraph) => <p><LinkedLine text={paragraph} /></p>)}
+      </div>
+      <div class="text-muted text-[13px] mt-5 mb-2">In the toolkit</div>
+      <div class="flex flex-wrap gap-1.5">
+        {skills.map((n) => (
+          <a href={`${base}/skills/${n}/`}
+            class="bg-panel2 border border-border rounded-md px-2.5 py-0.5 font-mono text-[12px] text-text no-underline hover:border-muted">{n}</a>
+        ))}
+      </div>
+      {article && (
+        <p class="mt-4">
+          <a class="more-link" target="_blank" rel="noopener" href={article.href}>Read "{article.title}" &rarr;</a>
+        </p>
+      )}
+    </DocSection>
+  ))}
+  <DocSection heading="A toolkit, not a framework" id="a-toolkit-not-a-framework">
+    <p class="text-muted">
+      There are great frameworks that activate on their own, whatever you are doing. agent-toolkit
+      deliberately takes the opposite approach:
+    </p>
+    <FrameworkComparison />
+    <p class="text-muted mt-4">
+      With agent-toolkit you always know what loaded into your agent's context, and why. In return
+      you have to know your toolkit, so read a skill before you rely on it.
+    </p>
+  </DocSection>
+</Base>
