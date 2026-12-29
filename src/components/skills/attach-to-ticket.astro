@@ -3,15 +3,24 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   Some attachments never make it into the <b class="sk">TICKET.md</b> that
-  <SkillLink name="fetch-ticket" /> saves: a screenshot from a chat, a file behind a login.
-  Paste the image, give the path to a file, or give a link that opens without a login. The agent
-  saves the file next to <b class="sk">TICKET.md</b> and references it there with a short caption, so
-  the next session finds it too. If you give no description, it suggests a caption and asks you to
-  confirm it. If the ticket lists an attachment that could not be downloaded and your file seems to be
-  that one, the agent asks you to confirm it. It only changes your local files: your tracker stays
-  untouched.
+  <SkillLink name="fetch-ticket" /> saves: a screenshot from a chat, a file behind a login. With this
+  skill, you can add them afterwards, so the next session finds them too.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>You type <SkillLink name="attach-to-ticket" /> and paste the image. The path to a file works too, and so does a link that opens without a login.</li>
+  <li>If you don't say what the file shows, the agent suggests a short caption and asks you to confirm it.</li>
+  <li>The agent saves the file next to <b class="sk">TICKET.md</b> and references it there with the caption.</li>
+</ol>
+<h2>Good to know</h2>
+<ul class="bullets text-muted">
+  <li>If the ticket lists an attachment that could not be downloaded, and your file seems to be that one, the agent asks you to confirm, then puts your file in its place.</li>
+  <li>The skill only changes your local files: your tracker stays untouched.</li>
+</ul>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
-  If the ticket has no <b class="sk">REQUIREMENTS.md</b> yet, the skill ends with the
+  The next step is usually <SkillLink name="refine-ticket" />, which turns the ticket into a
+  <b class="sk">REQUIREMENTS.md</b>. If that file doesn't exist yet, the skill ends with the
   <SkillLink name="refine-ticket" /> command to run in a fresh session.
 </p>

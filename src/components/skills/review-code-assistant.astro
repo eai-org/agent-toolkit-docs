@@ -2,15 +2,38 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  A quick pass, locally in your terminal: you review, the agent assists. Give it a PR link or
-  a branch. It reads the project's convention docs and the same diff the platform shows. If you give
-  it a PR link, it also reads the PR's description and linked issues. Then it suggests comments in a human voice,
-  in the same order as the diff, so you can scroll the PR and the terminal side by side. It suggests a comment only when it
-  can point to concrete evidence: an actual failure, a convention it can cite, or a
-  simplification it can prove. Zero comments is a valid outcome. <b>You</b> decide what to
-  post.
+  You are the reviewer, and the agent assists you. It makes one quick pass over the changes, locally
+  in your terminal, and <b>you</b> decide what to post.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>You give the agent a PR link or a branch. If you give neither, it reviews the branch you are on.</li>
+  <li>
+    It reads the project's convention docs and the same diff you see on the PR page. If you give it
+    a PR link, it also reads the PR's description and linked issues, to understand what the change
+    is meant to do.
+  </li>
+  <li>
+    Then it suggests comments in a human voice, in the same order as the diff, so you can scroll the
+    PR and the terminal side by side.
+  </li>
+</ol>
+<h2>What it comments on</h2>
 <p class="text-muted">
-  Is the merge your call? <SkillLink name="maintainer-review" /> also checks every comment on the PR
-  and ends with a verdict.
+  The agent suggests a comment only when it can point to concrete evidence of one of these:
+</p>
+<ul class="bullets">
+  <li><b>A defect.</b> <span class="text-muted">For example, an input that makes the code crash, or a debug print that was left in.</span></li>
+  <li><b>A broken convention.</b> <span class="text-muted">The agent cites the project rule that the change breaks.</span></li>
+  <li><b>A possible simplification.</b> <span class="text-muted">For example, duplicated code that can be written once without changing what it does.</span></li>
+</ul>
+<p class="text-muted">
+  If it finds none of these, it tells you "Looks good, no comments."
+</p>
+<slot />
+<h2>Related skills</h2>
+<p class="text-muted">
+  If you decide whether the PR gets merged, use <SkillLink name="maintainer-review" />, which also
+  checks every comment on the PR and ends with a verdict. To check your own changes before you open
+  a PR, use <SkillLink name="self-review" />.
 </p>

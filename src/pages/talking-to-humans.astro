@@ -5,6 +5,7 @@ import CatalogueRow from '../components/CatalogueRow.astro';
 import SkillBlock from '../components/SkillBlock.astro';
 import SkillLink from '../components/SkillLink.astro';
 import KeepGoing from '../components/KeepGoing.astro';
+import { DOCS } from '../data/docs';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <Base
@@ -14,15 +15,24 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 >
   <PageHeader title="Talking to humans" heading="Make your agent's writing natural and easy to read">
     <p class="text-muted">
-      Your agent writes two kinds of text for people. The first goes out under your name, like a PR
-      comment or a commit message, and should read as if you typed it. The second explains things, to
-      you in the session or to a teammate who reads a ticket review or test steps, and should be
-      clear on the first read, even for someone who reads English as a second language.
+      Your agent writes two kinds of text for people, and there is a skill for each:
     </p>
+    <ul class="bullets mt-3">
+      <li>
+        <b>Texts that go out under your name,</b>
+        <span class="text-muted">like a PR comment or a commit message. With
+          <SkillLink name="use-conversational-language" />, they read as if you typed them.</span>
+      </li>
+      <li>
+        <b>Explanations,</b>
+        <span class="text-muted">like the answer to your question or a ticket review that a teammate
+          reads. With <SkillLink name="explain-in-simple-language" />, they are clear on the first
+          read, even for someone who reads English as a second language.</span>
+      </li>
+    </ul>
     <p class="text-muted mt-3">
-      There is one skill for each kind, <SkillLink name="use-conversational-language" /> and
-      <SkillLink name="explain-in-simple-language" />, and opt-in rules that apply them without
-      you asking.
+      You can call both skills yourself, or install the opt-in rules below, which make the agent
+      apply them without you asking.
     </p>
   </PageHeader>
   <section class="px-6">
@@ -43,14 +53,14 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
     <div class="max-w-page mx-auto border-t border-border py-10">
       <h2 class="text-2xl font-bold mb-3">Explanations that are easy to follow</h2>
       <p class="text-muted">
-        Your agent has just read files and tool output you never saw, and it explains things in its
-        own shorthand, as if you had seen them too. So an answer can be correct and still hard to
-        follow.
+        Before your agent answers you, it reads files and tool output that you never see. It then
+        often explains things as if you had seen them too, so an answer can be correct and still
+        hard to follow.
       </p>
       <p class="text-muted mt-3">
-        Not a native English speaker? A separate rule, which you copy and fill in yourself, makes
-        your agent talk to you in your own language, while everything it writes into the project
-        stays in English.
+        If English is not your first language, you can have your agent talk to you in your own
+        language, while everything it writes into the project stays in English. To set this up,
+        copy a separate rule and fill in the name of your language.
         <a class="more-link" target="_blank" rel="noopener"
           href="https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md">
           Get the use-my-mothertongue rule &rarr;</a>
@@ -63,37 +73,50 @@ const base = import.meta.env.BASE_URL.replace(/\/$/, '');
   <section class="px-6">
     <div class="max-w-page mx-auto border-t border-border py-10">
       <h2 class="text-2xl font-bold mb-3">Rules that apply both skills automatically</h2>
-      <p class="text-muted">Three opt-in rules, installed separately from the skills.</p>
+      <p class="text-muted">
+        The three rules below are opt-in: you install them separately from the skills, and only the
+        ones you want. Once installed, a rule applies in every session.
+        <a class="more-link" href={`${base}/${DOCS.rules.path}`}>How to install the rules &rarr;</a>
+      </p>
     </div>
   </section>
   <SkillBlock name="write-realistic-texts" color="blue" rule level={3}>
     <p class="text-muted">
-      Opt-in rule that applies <SkillLink name="use-conversational-language" /> automatically
-      whenever the agent writes something other people will read as if you wrote it, like a commit
-      message, a PR comment or a chat message, even when writing wasn't the task you gave it.
-      Before it posts a comment, a PR description or a chat message for you, it shows you the
-      exact wording and waits for your go-ahead. Asking it to approve a PR or close a ticket
-      doesn't approve the comment that goes with it.
+      This rule applies <SkillLink name="use-conversational-language" /> whenever the agent writes
+      something other people will read as if you wrote it, like a commit message, a PR comment or a
+      chat message. That includes texts you didn't ask for, like the code comment the agent adds
+      above a function it wrote for you. The rule also keeps em dashes out of everything the agent
+      writes for other people, documentation included.
+    </p>
+    <p class="text-muted mt-3">
+      Before the agent posts a comment, a PR description or a chat message for you, it shows you the
+      exact wording and waits for your go-ahead. Even if you tell it to "comment and close the
+      ticket", you see the comment first.
     </p>
   </SkillBlock>
   <SkillBlock name="no-nonsense-comments" color="blue" rule level={3}>
     <p class="text-muted">
-      Opt-in rule for code comments: the agent writes one only when a future reader who knows
-      nothing about your session would still need it, for example to understand a
-      trade-off the code can't show or an easily missed edge case. No
-      notes about the session ("as discussed", "now also handles X") and no lines that restate
-      the code. The comments it does write go through <SkillLink name="use-conversational-language" />,
-      so they read as if a colleague wrote them.
+      With this rule, the agent writes a code comment only when a future reader who knows nothing
+      about your session would need it, for example to understand a trade-off the code can't show or
+      an edge case that is easy to miss. It leaves out notes about the session ("as discussed", "now
+      also handles X") and comments that only repeat the code. The comments it does write go through
+      <SkillLink name="use-conversational-language" />, so they read as if a colleague wrote them.
     </p>
   </SkillBlock>
   <SkillBlock name="write-simple-explanations" color="blue" rule level={3}>
     <p class="text-muted">
-      Opt-in rule that applies <SkillLink name="explain-in-simple-language" /> every time the
-      agent asks you something, explains something (a decision, how code works, why a test failed),
-      gives you a recap, or writes a document a person reads, like a ticket review or test steps.
-      It also applies when you ask for an explanation or say you didn't understand. Short status
-      lines ("done, tests pass") and documents written for other agents, like plans, stay as they
-      are, except for any question in them that is meant for you.
+      This rule applies <SkillLink name="explain-in-simple-language" /> every time the agent:
+    </p>
+    <ul class="bullets text-muted mt-3">
+      <li>asks you a question</li>
+      <li>explains something, like a decision, how some code works or why a test failed</li>
+      <li>gives you a recap</li>
+      <li>writes a document that people read, like a ticket review or the steps of a manual test</li>
+    </ul>
+    <p class="text-muted mt-3">
+      It also applies when you ask for an explanation or say you didn't understand. It doesn't apply
+      to short status lines ("done, tests pass") or to documents written for other agents, like
+      plans, except for the questions in them that are meant for you.
     </p>
   </SkillBlock>
   <KeepGoing current="talking-to-humans" />

@@ -2,19 +2,42 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Give it the <b class="sk">PR-REVIEW.md</b> that <SkillLink name="fetch-pr-review" /> saved. If you
-  give it a PR link instead, a sub-agent fetches the feedback first. For each comment the agent
-  reads the code behind it, then recommends what to do: address it, address part of it, or push back, with its reasons and a reply you can
-  post. You make the final call: the debatable comments come one at a time, the obvious ones
-  as a single batch to confirm.
+  Some review comments are quick to fix, and some you may disagree with. The agent reads the code
+  behind each one, then recommends what to do, with its reasons and a reply you can post. You make
+  the final call.
 </p>
 <p class="text-muted">
-  You end up with two files. <b class="sk">ANSWERS.md</b> has your replies, to paste once
-  your fixes are in. <b class="sk">REQUIREMENTS.md</b> has the changes you accepted: apply
-  them right away when the fixes are small, or give the file to
-  <SkillLink name="create-implementation-plan" /> when they need a plan. For a big set of
-  changes it suggests a <SkillLink name="harden-artifact" /> check on the requirements first.
-  When a comment you accept points to a mistake your agent could repeat, the skill suggests a lesson. The
-  lessons you keep go at the bottom of <b class="sk">ANSWERS.md</b>, ready for
-  <SkillLink name="self-improve" />. Your PR is never touched.
+  Give it the <b class="sk">PR-REVIEW.md</b> that <SkillLink name="fetch-pr-review" /> saved. If you
+  give it a PR link instead, a sub-agent fetches the feedback first.
 </p>
+<h2>How it works</h2>
+<p class="text-muted">
+  For each comment, the agent recommends one of these:
+</p>
+<ul class="bullets">
+  <li><b>Address.</b> <span class="text-muted">The reviewer is right: make the whole change.</span></li>
+  <li><b>Partial.</b> <span class="text-muted">Make part of the change. The reply explains what stays as it is and why.</span></li>
+  <li><b>Push back.</b> <span class="text-muted">Leave the code as it is. The reply explains why.</span></li>
+  <li><b>No action.</b> <span class="text-muted">There is nothing to change, for example because the comment is a question or an approval.</span></li>
+</ul>
+<p class="text-muted">
+  The debatable comments come one at a time, the obvious ones in a single list that you confirm in
+  one go.
+</p>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b class="sk">ANSWERS.md</b> <span class="text-muted">has a row for each comment, with your decision and the reply to post once your fixes are pushed.</span></li>
+  <li><b class="sk">REQUIREMENTS.md</b> <span class="text-muted">describes the changes you accepted.</span></li>
+</ul>
+<p class="text-muted">
+  When the fixes are small, the agent offers to apply them right away. When they need a plan, give the
+  <b class="sk">REQUIREMENTS.md</b> to <SkillLink name="create-implementation-plan" />. For a big set
+  of changes, the agent suggests checking the requirements with <SkillLink name="harden-artifact" />
+  first.
+</p>
+<h2>Good to know</h2>
+<ul class="bullets">
+  <li><b>The agent never touches your PR.</b> <span class="text-muted">You post the replies and resolve the threads yourself.</span></li>
+  <li><b>A comment can become a lesson.</b> <span class="text-muted">When a comment you accept points to a mistake your agent could repeat, the agent suggests a lesson, such as "Mock external HTTP in unit tests". The lessons you keep go at the bottom of <b class="sk">ANSWERS.md</b>, ready for <SkillLink name="self-improve" />.</span></li>
+</ul>
+<slot />

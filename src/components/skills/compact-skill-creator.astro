@@ -2,10 +2,19 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Tell it what a new skill should do, or which skill to improve. It asks you about whatever is
-  still open, one question at a time, such as how the skill should be triggered. It keeps the
-  description short, because that text loads in every session and costs the most, and moves details
-  into files that load only when the agent needs them. The wording goes through
-  <SkillLink name="compact-docs-writer" />. Before it shows you the draft, it checks that the skill
-  does not contradict itself, and it applies nothing until you approve.
+  Tell the agent what a new skill should do, or which skill to improve. Every word of a skill costs
+  tokens each time the skill loads, so the agent keeps the text as short as it can without losing
+  any instruction.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>The agent asks you about whatever is still open, one question at a time. For example, it asks if you want to start your skill yourself, by typing its name, or if the agent should load it on its own.</li>
+  <li>It writes the draft, and uses <SkillLink name="compact-docs-writer" /> to keep the wording short.</li>
+  <li>It checks that the skill does not contradict itself, then shows you the draft. It applies nothing until you approve.</li>
+</ol>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b>A SKILL.md with a short description.</b> <span class="text-muted">The description is the text that tells the agent when to use the skill. If the agent can load your skill on its own, this text is in every session, even when you don't use the skill, so its words cost the most.</span></li>
+  <li><b>Separate files for long details.</b> <span class="text-muted">Instructions that matter only in some cases go there, and the agent opens them only when it needs them.</span></li>
+</ul>
+<slot />

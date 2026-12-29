@@ -70,9 +70,12 @@ const next = NEXT_STEP[name];
   </section>
   <section class="px-6 pb-10">
     <div class="max-w-page mx-auto">
-      {Text && <div class="skill-text space-y-3 mb-4"><Text /></div>}
-      {demo && <DemoPlayer {...demo} />}
-      <p class="mt-4 flex flex-wrap gap-x-6 gap-y-1">
+      {Text ? (
+        <div class="skill-text space-y-3">
+          <Text>{demo && <Fragment><h2>Example</h2><DemoPlayer {...demo} /></Fragment>}</Text>
+        </div>
+      ) : demo && <DemoPlayer {...demo} />}
+      <p class="mt-6 flex flex-wrap gap-x-6 gap-y-1">
         <a class="more-link" target="_blank" rel="noopener" href={`${GITHUB_BLOB}/skills/${name}/SKILL.md`}>Read the SKILL.md &rarr;</a>
         {links.map((link) => link.internal ? (
           <a class="more-link" href={`${base}${link.href}`}>{link.label} &rarr;</a>

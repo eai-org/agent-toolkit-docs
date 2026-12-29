@@ -52,8 +52,8 @@ const extra = phase('extra');
     </p>
     <RpaFlow />
     <p class="text-muted">
-      Each phase runs in a fresh session and hands a file to the next one, so the context stays
-      sharp.
+      Each phase runs in a fresh session and hands a file to the next one, so the earlier
+      conversations don't take up the agent's context window.
     </p>
   </PageHeader>
   <PhaseHeading id="ticket" kicker={ticket.kicker} color="muted" heading="Start from the ticket">
@@ -112,30 +112,42 @@ const extra = phase('extra');
   </PhaseHeading>
   <SkillBlock name="plans-directory" color="green" rule level={3}>
     <p class="text-muted">
-      Opt-in rule that makes every session save its planning documents to the same place: one
-      folder per task in the project's planning directory, <b class="sk">.agents/plans/</b> by
-      default, with file names that say what each file is. Most skills that save a planning file,
-      such as <SkillLink name="fetch-ticket" />, <SkillLink name="refine-ticket" /> and
-      <SkillLink name="handover" />, already work this way:
+      This opt-in rule makes every session save its planning documents to the same place: one
+      folder per task in the project's planning directory, with file names that say what each file
+      is. That directory is <b class="sk">.agents/plans/</b>, unless your project already has one
+      of its own.
+    </p>
+    <p class="text-muted mt-3">
+      Most skills that save a planning file, such as <SkillLink name="fetch-ticket" />,
+      <SkillLink name="refine-ticket" /> and <SkillLink name="handover" />, already work this way:
       <b class="sk">1234-users.TICKET.md</b> and <b class="sk">1234-users.HANDOVER.md</b> both go
       into <b class="sk">.agents/plans/1234-users/</b>. With the rule installed, the agent does the
-      same for any other planning document it writes, like a design note or an investigation. If
-      your project already has a planning directory of its own, the agent uses that one.
+      same for any other planning document it writes, like a design note or an investigation.
+    </p>
+    <p class="text-muted mt-3">
+      Run
       <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install-opinionated-rules.sh</code>
-      installs this rule along with all the others, or you can pick only the ones you want.
+      to install this rule along with all the others, or create a symlink by hand for each rule you
+      want.
+      <a class="more-link" href={`${base}/rules/`}>See all the rules &rarr;</a>
     </p>
   </SkillBlock>
   <PhaseHeading id="workflow-band" kicker="Add-on" color="muted" heading="The workflow band">
     <p class="text-muted mt-3">
       The workflow band is a Claude Code add-on that shows the current task right above the
-      prompt. The first row lists the task's steps, like ticket, requirements, plan, split and
-      execute, each marked done, current or to do. A button at the end of the row runs the next
-      skill: in the picture below, <b class="sk">▶&#xFE0E; Run plan</b> starts
-      <SkillLink name="create-implementation-plan" />. The second row shows the session's
-      numbers, like cost, tokens, turns and time, with a Copy and an Expand button.
+      prompt, in two rows:
     </p>
+    <ul class="bullets mt-3">
+      <li><b>The task's steps.</b> <span class="text-muted">Steps like ticket, requirements, plan,
+        split and execute are marked done, current or to do. A button at the end of the row runs
+        the next skill: in the picture below, <b class="sk">▶&#xFE0E; Run plan</b> starts
+        <SkillLink name="create-implementation-plan" />.</span></li>
+      <li><b>The session's numbers.</b> <span class="text-muted">You see the cost, tokens, turns and
+        time. The Copy button copies these numbers as a Markdown table, and Expand opens a side
+        panel with every step of the task and its files.</span></li>
+    </ul>
     <p class="text-muted mt-3">
-      It works only in Claude Code, version 2.1.319 or later, and installs only with the
+      The band works only in Claude Code, version 2.1.319 or later, and installs only with the
       <a class="more-link" href="https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace">Claude Code plugin</a>,
       not with <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install.sh</code>.
       <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">/workflow-band off</code>

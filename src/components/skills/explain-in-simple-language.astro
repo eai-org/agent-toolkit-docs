@@ -2,16 +2,34 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Put <SkillLink name="explain-in-simple-language" /> before your question, or run it on its own
-  when an answer is hard to follow. The agent then drops its own shorthand, names things concretely,
-  uses plain words and puts one idea in each sentence. Only the wording changes: the text stays as
-  precise as it was. The agent can also use the skill without being asked, including for documents a
-  teammate reads, like a <b class="sk">TICKET-REVIEW.md</b> or test steps. For texts that should
-  also read as if a person typed them, there is <SkillLink name="use-conversational-language" />,
-  which builds on this skill.
+  An agent's answer can be correct and still hard to follow. It may mention files you never opened,
+  or use names you have never seen. With this skill, the agent explains the same thing in words you
+  understand right away. Only the wording changes: the answer stays as precise as it was.
+</p>
+<h2>When to use it</h2>
+<ul class="bullets">
+  <li><b>Before a question.</b> <span class="text-muted">Type <SkillLink name="explain-in-simple-language" />, then your question.</span></li>
+  <li><b>After an answer you didn't understand.</b> <span class="text-muted">Type only the command, and the agent explains its answer again.</span></li>
+  <li><b>For a text your teammates will read.</b> <span class="text-muted">Type the command, then ask for the text, for example a ticket review, a report or the steps of a manual test.</span></li>
+</ul>
+<p class="text-muted">
+  The agent can also use the skill without being asked.
+</p>
+<h2>How it works</h2>
+<ul class="bullets text-muted">
+  <li>Everything is called by its name, so you never have to guess what "the fallback" or "the second approach" refers to.</li>
+  <li>Common words replace fancy ones, and a technical term you may not know is explained.</li>
+  <li>Sentences are short, and each one makes a single point.</li>
+</ul>
+<slot />
+<h2>Related skills</h2>
+<p class="text-muted">
+  When this skill is installed, many other skills in the toolkit use it too. For example,
+  <SkillLink name="refine-ticket" /> uses it to word the questions it asks you, and
+  <SkillLink name="review-ticket" /> uses it to write the <b class="sk">TICKET-REVIEW.md</b>.
 </p>
 <p class="text-muted">
-  Other skills in the toolkit use it when it is installed, for example in the questions
-  <SkillLink name="refine-ticket" /> and <SkillLink name="create-implementation-plan" /> ask you,
-  and in the <b class="sk">TICKET-REVIEW.md</b> that <SkillLink name="review-ticket" /> writes.
+  For a text that should also sound as if you typed it, like a PR comment, use
+  <SkillLink name="use-conversational-language" />. It builds on this skill, so you don't need both
+  commands.
 </p>

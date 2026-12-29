@@ -22,7 +22,7 @@ const { title, description } = DOCS.corePrinciples;
       <div class="space-y-3 text-muted">
         {text.map((paragraph) => <p><LinkedLine text={paragraph} /></p>)}
       </div>
-      <div class="text-muted text-[13px] mt-5 mb-2">In the toolkit</div>
+      <div class="text-muted text-[13px] mt-5 mb-2">Skills that apply this idea</div>
       <div class="flex flex-wrap gap-1.5">
         {skills.map((n) => (
           <a href={`${base}/skills/${n}/`}

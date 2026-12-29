@@ -3,12 +3,29 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   With this skill the agent writes in simple, human language instead of fancy AI prose full
-  of — em dashes — and stock words like "leverage" or "seamless". It adapts the voice to the kind of
-  text, so a chat reply comes out more casual than a commit message, and keeps the meaning of what
+  of — em dashes — and stock words like "leverage" or "seamless". It keeps the meaning of what
   you asked it to say.
 </p>
+<h2>When to use it</h2>
+<p class="text-muted">
+  Use it for texts that go out under your name. Type <SkillLink name="use-conversational-language" />,
+  then your request, for example "Write a message to my colleagues on why we needed this refactor".
+  The agent can also apply the skill without being asked.
+</p>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b>Chat messages and PR comments.</b> <span class="text-muted">Short, casual and friendly, often a single sentence.</span></li>
+  <li><b>Commit messages and PR titles.</b> <span class="text-muted">Less casual, but still in everyday words.</span></li>
+  <li><b>Code comments.</b> <span class="text-muted">Quick notes like "don't reorder, auth must init first", instead of full sentences.</span></li>
+</ul>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
   Other skills use it too: <SkillLink name="handover" /> for your PR description,
   <SkillLink name="review-code-assistant" /> and <SkillLink name="refine-pr-review" /> for the
   comments and replies they draft for you.
+</p>
+<p class="text-muted">
+  To make the agent's answers to you easier to follow, use
+  <SkillLink name="explain-in-simple-language" />.
 </p>

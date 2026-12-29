@@ -19,19 +19,21 @@ const chip = 'font-mono text-[12px] bg-panel2 border border-border rounded px-1.
 <Base title={`${DOCS.rules.title} · agent-toolkit`} description={DOCS.rules.description} back>
   <PageHeader title={DOCS.rules.title} heading="Opt-in rules that apply in every session">
     <p class="text-muted mb-3">
-      A skill loads only when it's needed. A rule, once installed, loads into every session and
-      shapes every task your agent works on. That is why the rules are opt-in:
+      A rule is a file with instructions for your agent, for example to never commit or push unless
+      you ask. A skill loads only when it's needed, but a rule, once installed, loads into every
+      session and shapes every task your agent works on. That is why the rules are opt-in:
       <code class={chip}>./install.sh</code> leaves them out, and you choose the ones you want.
     </p>
     <p class="text-muted mb-3">
       To get them all, run <code class={chip}>./install-opinionated-rules.sh</code> in the
-      agent-toolkit folder you cloned. To get only some, link the rule files you want by hand.
+      agent-toolkit folder you cloned. To get only some, create a symlink by hand for each rule
+      file you want.
       <a class="more-link" target="_blank" rel="noopener" href={`${GITHUB_BLOB}/docs/install-rules.md`}>How to install the rules &rarr;</a>
     </p>
     <p class="text-muted">
-      The script puts the rules in a folder that your agent loads by itself at the start of every
-      session. Agent harnesses such as Claude Code have one. With an agent that has none, only the
-      skills apply.
+      Either way, the rules end up in a folder that your agent loads by itself at the start of every
+      session. Agent harnesses such as Claude Code have one. If your agent has none, the rules have
+      no effect, but the skills still work.
     </p>
   </PageHeader>
   <section class="px-6">

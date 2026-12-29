@@ -4,14 +4,23 @@ import SkillLink from '../SkillLink.astro';
 <p class="text-muted">
   A plan executed in one go leaves you with one large diff to review, and a structural mistake
   shows up only after everything is built. Give this skill the
-  <b class="sk">PLAN.md</b> that <SkillLink name="create-implementation-plan" /> wrote and it
-  splits the steps into small tasks. After each task the project still builds and its tests
-  pass. The tasks come in groups, and each group makes one PR. Where the plan allows it,
-  the first group already gives you something to click or run. Once you approve the split, the skill
-  adds the tasks to the end of the plan, each with a check that confirms it is done and a suggested
-  commit subject. The plan's own text stays as it was.
+  <b class="sk">PLAN.md</b> that <SkillLink name="create-implementation-plan" /> wrote, or any other
+  plan in a markdown file, and it splits the steps into small tasks. You review each task before the
+  agent starts the next one, so you can correct a mistake early.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>The agent shows you how it would split the plan. If it is unsure about something, it asks you and recommends an answer. For example, it may ask whether a small step should be a task of its own.</li>
+  <li>Once you approve the split, the agent adds the tasks to the end of the plan. The plan's own text stays as it was.</li>
+  <li>The agent prints the <SkillLink name="execute-plan-tasks" /> command. Run it in a fresh session to start the first task.</li>
+</ol>
+<h2>What you get</h2>
 <p class="text-muted">
-  It finishes by printing the <SkillLink name="execute-plan-tasks" /> command to run in a fresh
-  session.
+  Your plan now ends with a checklist of tasks:
 </p>
+<ul class="bullets text-muted">
+  <li>Each task has a suggested commit subject and a check that confirms the task is done.</li>
+  <li>After each task the project still builds and its tests pass.</li>
+  <li>The tasks come in groups, and each group makes one PR. Where the plan allows it, the first group already gives you something to click or run.</li>
+</ul>
+<slot />

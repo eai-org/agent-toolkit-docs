@@ -3,14 +3,27 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   The agent studies the code first and asks you only what the code can't settle, one question at a
-  time, each with a recommended answer. The <b class="sk">PLAN.md</b> it writes is
-  self-contained, so a fresh session can execute it without opening the requirements or the
-  ticket.
+  time, each with a recommended answer. For example, it may ask whether to extend an existing
+  service or create a new one.
+</p>
+<h2>When to use it</h2>
+<p class="text-muted">
+  Run it when you know what the task has to do and want to decide how to build it. Give it the
+  <b class="sk">REQUIREMENTS.md</b> that <SkillLink name="refine-ticket" /> wrote, or any other
+  requirements document.
+</p>
+<h2>What you get</h2>
+<p class="text-muted">
+  A <b class="sk">PLAN.md</b> with the implementation steps in order, the files each step touches
+  and the acceptance criteria. It is self-contained, so a fresh session can execute it without
+  opening the requirements or the ticket. While planning, the agent doesn't change your code.
 </p>
 <p class="text-muted">
-  It plans from the <b class="sk">REQUIREMENTS.md</b> that <SkillLink name="refine-ticket" />
-  wrote. When the plan is saved, you get the prompt that executes it, plus two optional
-  commands: <SkillLink name="split-plan-tasks" /> to break it into small tasks first, or
-  <SkillLink name="harden-artifact" /> to have a fresh session check it before anything is
-  built.
+  When the plan is saved, you get a prompt or a command for each way to continue:
 </p>
+<ul class="bullets">
+  <li><b>Execute the plan.</b> <span class="text-muted">A fresh session builds everything in the plan and runs your project's checks, without committing.</span></li>
+  <li><b>Split it into small tasks first.</b> <span class="text-muted"><SkillLink name="split-plan-tasks" /> does this, so you can review the work one task at a time.</span></li>
+  <li><b>Check it first.</b> <span class="text-muted">With <SkillLink name="harden-artifact" />, a fresh session looks for mistakes in the plan before anything is built.</span></li>
+</ul>
+<slot />

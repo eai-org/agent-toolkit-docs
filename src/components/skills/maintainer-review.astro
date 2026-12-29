@@ -2,18 +2,25 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Give it a link to the PR and it reads everything first: the description, every linked issue
-  and PR, and every comment, bot comments included. For each comment it checks two things: was
-  it answered, and does it still apply to the latest code. It never takes a claim like
-  "fixed in the latest push" as fact, whoever wrote it: it checks the code first.
+  Give it a link to the PR and it tells you whether the PR is ready to merge. If it isn't, you see
+  what blocks the merge, for example a bug or a failing check.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>The agent reads everything first: the description, every linked issue and PR, and every comment, bot comments included.</li>
+  <li>For each comment it checks two things: was it answered, and does it still apply to the latest code. It never takes a claim like "fixed in the latest push" as fact: it checks the code first.</li>
+  <li>It reviews the diff the same way <SkillLink name="review-code-assistant" /> does, so it reports a problem only when it has concrete evidence, such as an actual failure or a broken project convention.</li>
+  <li>A sub-agent with a clean context double-checks the findings, and the agent drops the ones that turn out to be wrong.</li>
+  <li>You get the verdict in the chat, with a line for each finding and comment, and the next action the agent recommends.</li>
+</ol>
+<h2>Good to know</h2>
+<ul class="bullets">
+  <li><b>Nothing gets posted, approved, merged or pushed until you say so.</b> <span class="text-muted">You see the wording of each comment first.</span></li>
+  <li><b>The agent can push a fix to the contributor's branch, if you ask.</b> <span class="text-muted">The fix is a new commit on top, so the contributor's own commits stay as they are.</span></li>
+</ul>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
-  Then it reviews the diff the same way <SkillLink name="review-code-assistant" /> does, and has
-  a sub-agent with fresh eyes double-check the findings before you see them. You get one verdict:
-  whether the PR can merge and, if not, what stands in the way. Nothing gets posted, approved or pushed until you
-  say so, and you see the wording first. If you ask, it can push a fix to the contributor's
-  branch, without ever rewriting their history.
-</p>
-<p class="text-muted">
-  Your own PR? That is what <SkillLink name="self-review" /> is for.
+  To review your own PR, use <SkillLink name="self-review" />. If you only want suggested comments,
+  without a verdict, use <SkillLink name="review-code-assistant" />.
 </p>

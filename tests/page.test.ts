@@ -19,10 +19,8 @@ const d = existsSync('dist/index.html') ? describe : describe.skip;
 const sentences = (text: string) => text.split(/[.!?](?=\s|$)/).filter((x) => x.trim());
 
 describe('the fixed sentence', () => {
-  test('names the five agents as examples and the publisher', () => {
-    for (const agent of AGENTS) expect(SITE_SENTENCE).toContain(agent);
-    expect(SITE_SENTENCE).toContain('such as');
-    expect(SITE_SENTENCE).toContain(PUBLISHER);
+  test('stays short: it names no agent', () => {
+    for (const agent of agentWords) expect(SITE_SENTENCE).not.toContain(agent);
   });
 });
 
@@ -556,7 +554,7 @@ d('catalogue page', () => {
     const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
     expect(headings).toEqual(['All skills']);
     expect(doc()).toContain('>Every skill, on one page</h2>');
-    expect(doc()).toContain('Everything the toolkit ships as a skill, group by group.');
+    expect(doc()).toContain('A skill is a set of instructions in a Markdown file.');
     expect(casts(doc())).toEqual([]);
   });
 

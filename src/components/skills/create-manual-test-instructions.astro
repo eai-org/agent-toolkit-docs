@@ -1,5 +1,16 @@
 <p class="text-muted">
-  Run it when you want to test your own change by hand, or when QA needs the test steps. The
-  <b class="sk">MANUAL-TEST.md</b> it writes is short and covers what changed, how to reach the
-  affected area, the behavior before and after, and what to verify, edge cases included.
+  Run it when you want to test your own change by hand, or when QA needs the test steps. Give it a
+  <b class="sk">TICKET.md</b>, a <b class="sk">REQUIREMENTS.md</b>, a branch or a PR link. If you
+  type only the command, it covers the changes on your current branch.
 </p>
+<h2>What you get</h2>
+<p class="text-muted">
+  The agent writes a short <b class="sk">MANUAL-TEST.md</b> with four parts:
+</p>
+<ul class="bullets text-muted">
+  <li>What changed, in one or two sentences.</li>
+  <li>How to get to the page or screen that changed.</li>
+  <li>How it behaved before, and how it should behave now.</li>
+  <li>What to verify, including edge cases such as an empty field.</li>
+</ul>
+<slot />

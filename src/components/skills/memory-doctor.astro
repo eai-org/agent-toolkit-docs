@@ -2,13 +2,23 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Your agent saves facts to its auto-memory on its own, and they load into every session's
-  context without you ever reviewing them. This skill goes through them with you, one entry at a
-  time, and recommends what to do with each: move it to a place you control (a doc, a skill, a
-  rule), archive it or keep it. Nothing changes without your confirmation. The aim is a memory that
-  stays close to empty, so that you decide what reaches your agent's context.
+  While you work, your agent may save what it learns to its auto-memory, for example "always mock
+  the clock in unit tests". Later sessions use that memory, but you rarely see what is in it, so
+  outdated and duplicated entries pile up. This skill goes through the memory with you, one entry
+  at a time, and recommends what to do with each. Nothing changes without your confirmation.
 </p>
+<h2>How it works</h2>
 <p class="text-muted">
-  When an entry moves to a doc, a skill or a rule, <SkillLink name="self-improve" /> writes it
-  there, and you approve the change as a diff.
+  Type <SkillLink name="memory-doctor" />, and the agent shows you a table with all the entries.
+  Then, for each one, you pick one of these options or type your own:
 </p>
+<ul class="bullets">
+  <li><b>Move it.</b> <span class="text-muted">For something worth keeping, like a convention your whole team should follow. <SkillLink name="self-improve" /> writes it into a doc, a skill or a rule, and you approve the change as a diff.</span></li>
+  <li><b>Archive it.</b> <span class="text-muted">For something outdated or already written elsewhere. Your agent stops loading it, but you can still get it back from an archive folder.</span></li>
+  <li><b>Keep it.</b> <span class="text-muted">For something useful that has no better place yet.</span></li>
+</ul>
+<p class="text-muted">
+  The aim is a memory that stays close to empty, so that you decide what reaches your agent's
+  context.
+</p>
+<slot />

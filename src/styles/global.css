@@ -38,6 +38,8 @@ body { @apply bg-bg text-text font-sans; }
 
 .kicker { @apply font-mono text-[11px] font-bold uppercase tracking-[0.18em] mb-2; }
 .bullets { @apply list-disc pl-5 space-y-1.5; }
+.steps { @apply list-decimal pl-5 space-y-1.5; }
+.skill-text h2 { @apply text-xl font-bold pt-5; }
 .sk { @apply font-mono text-[0.92em] font-bold; }
 .more-link { @apply font-mono text-[13px] text-blue no-underline hover:underline; }
 .sk-link { @apply text-blue no-underline hover:underline; }

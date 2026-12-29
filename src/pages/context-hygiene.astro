@@ -16,16 +16,22 @@ const { skills } = GROUPS.find((g) => g.slug === 'context-hygiene')!;
 >
   <PageHeader title="Context hygiene skills" heading="Keep your AI agent's context window sharp">
     <p class="text-muted mb-3">
-      An agent's reasoning is sharpest in the first part of its context window and degrades well
-      before the window is full, so load only what the session needs.
+      The context window holds everything your agent works with in a session: its instructions, your
+      messages and the files it reads. It fills up as you work. The agent's reasoning is sharpest in
+      the first part of the window and degrades well before the window is full, so load only what the
+      session needs.
+    </p>
+    <p class="text-muted mb-3">
+      Much of that first part is often used up before you even type: governing docs like AGENTS.md,
+      skill descriptions, MCP server instructions and auto-memory all load at startup.
     </p>
     <p class="text-muted">
-      Much of that first part is often used up before you even type: governing docs like AGENTS.md,
-      skill descriptions, MCP servers and auto-memory all load at startup. To keep that load small,
-      run these three skills from time to time. <SkillLink name="context-checkup" /> measures what
-      loads and suggests trims. <SkillLink name="memory-doctor" /> moves what your agent saved in
-      its memory to a place you control, or archives it. <SkillLink name="agentify-project" /> gives
-      your project a lean setup, where detail docs load only when a task needs them.
+      To keep that load small, run these three skills from time to time.
+      <SkillLink name="context-checkup" /> measures what loads and suggests what to cut, for example
+      an MCP server you don't use. <SkillLink name="memory-doctor" /> moves the notes your agent saved
+      in its memory to a place you control, such as your project's docs, or archives them.
+      <SkillLink name="agentify-project" /> gives your project a lean setup: a short AGENTS.md, with
+      the details in separate docs that load only when a task needs them.
     </p>
   </PageHeader>
   <LeadDemo skill="context-checkup" />

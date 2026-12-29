@@ -7,9 +7,21 @@ import SkillLink from '../SkillLink.astro';
   requirement gets its own verdict, with a short note and the <b class="sk">file:line</b> where it
   was checked.
 </p>
+<h2>What you get</h2>
 <p class="text-muted">
   The report goes into a <b class="sk">TICKET-STATUS.md</b>. It starts with the count of each
-  verdict and the requirements that need attention. Give it a ticket link and it fetches the
-  ticket first, with <SkillLink name="fetch-ticket" />. Apart from that, the report is the only
-  file it writes: your code and the ticket stay untouched.
+  verdict and the requirements that need attention. There are four verdicts:
 </p>
+<ul class="bullets">
+  <li><b>Done.</b> <span class="text-muted">The code does what the ticket asks.</span></li>
+  <li><b>Partial.</b> <span class="text-muted">Part of it is built, and the note says what is missing.</span></li>
+  <li><b>Not done.</b> <span class="text-muted">It isn't built yet, or it works differently from what the ticket asks.</span></li>
+  <li><b>Not verifiable.</b> <span class="text-muted">The agent can't tell from the code alone, for example when the ticket asks for a manual deploy step.</span></li>
+</ul>
+<h2>Good to know</h2>
+<ul class="bullets text-muted">
+  <li>Give it the <b class="sk">TICKET.md</b> that <SkillLink name="fetch-ticket" /> saved, or a ticket URL, which it fetches first.</li>
+  <li>It reads the code you have checked out, uncommitted changes included, and asks you before it runs anything. To check another branch or a PR, name it in the command.</li>
+  <li>Your code and the ticket in your tracker stay untouched. Apart from the fetched ticket, the report is the only file it writes.</li>
+</ul>
+<slot />

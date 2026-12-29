@@ -2,18 +2,29 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Run it before a refinement meeting with your team, or just before you start on a ticket. It
-  compares the ticket with the codebase, then writes a walkthrough of the feature in the voice of a
-  senior developer briefing a colleague. It lists only the questions worth taking to
-  whoever owns the requirements: small details that are easy to change later are left out, and so is
-  any question the skill can answer itself from the code, the tracker, the designs or the docs. If a
-  gap belongs to another team or another
-  repo, you get a message ready to send to its owner.
+  Run it before a refinement meeting with your team, or just before you start on a ticket. Give it
+  the <b class="sk">TICKET.md</b> that <SkillLink name="fetch-ticket" /> saved, or a ticket URL,
+  which it fetches first. The agent compares the ticket with the codebase, then writes the review.
+  If a feature is split over several tickets, give the agent all of them, and you get one review of
+  the whole feature.
 </p>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b>A verdict.</b> <span class="text-muted">Either the ticket looks ready to pick up, or some questions need an answer before you start.</span></li>
+  <li><b>A walkthrough of the feature.</b> <span class="text-muted">It tells you what the user sees and does, and why the feature exists, the way a senior developer would brief a colleague.</span></li>
+  <li><b>The questions to ask.</b> <span class="text-muted">You get only the ones worth asking your product owner, or whoever owns the requirements, each with a note on why it matters. Small details that are easy to change later are left out, and so is any question the agent can answer itself from the code, the tracker, the designs or the docs.</span></li>
+  <li><b>Messages for other teams.</b> <span class="text-muted">If something has to be fixed by another team or in another repo, you get a message ready to send to its owner.</span></li>
+</ul>
+<p class="text-muted">
+  You decide what to send. The agent never changes your code, and never edits the ticket in your
+  tracker or comments on it.
+</p>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
   To check that you understood the feature before you build it, run
   <SkillLink name="verify-understanding" /> on the review. <SkillLink name="refine-ticket" /> reads
   the review too, and first checks with you whether its questions have been answered. When the code
-  already seems to do what the ticket asks, the review suggests
+  already seems to do what the ticket asks, the agent suggests
   <SkillLink name="check-ticket-implementation" /> as the next step.
 </p>

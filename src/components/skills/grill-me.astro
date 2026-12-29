@@ -6,12 +6,20 @@ import SkillLink from '../SkillLink.astro';
   The agent looks up the facts in the code and asks you only for the decisions. At the end you get a
   short list of the settled decisions to paste into your plan or ticket.
 </p>
+<h2>Good to know</h2>
+<ul class="bullets">
+  <li><b>You can end the interview early.</b> <span class="text-muted">Tell the agent to decide the rest. It takes its recommended answer for every open question and marks those answers as provisional in the list.</span></li>
+  <li><b>The agent waits for your OK.</b> <span class="text-muted">At the end it asks you to confirm the decisions, and it doesn't act on them until you do.</span></li>
+</ul>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
-  To get a file instead, use <SkillLink name="refine-ticket" />: it runs the same interview on a
-  ticket or a raw idea and saves a <b class="sk">REQUIREMENTS.md</b>.
+  To get a file instead of a list, use <SkillLink name="refine-ticket" />: it runs the same interview
+  on a ticket or a raw idea and saves a <b class="sk">REQUIREMENTS.md</b>.
   <SkillLink name="create-implementation-plan" /> then does the same for the technical decisions and
   saves a <b class="sk">PLAN.md</b>.
 </p>
+<h2>Credits</h2>
 <p class="text-muted">
   This skill was originally created by
   <a class="more-link" target="_blank" rel="noopener" href="https://github.com/mattpocock">Matt Pocock</a>.

@@ -2,14 +2,31 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  It works whether your project has no agent setup yet or a half-finished one. The skill audits what
-  you have, then moves it step by step to one setup that every teammate's agent can share. The short
-  AGENTS.md links to detail docs that load only when needed, and a CLAUDE.md pointer is added only
-  where Claude Code still needs one. Each step waits for your approval, and the skill never commits. Run
-  <b class="sk">/agentify-project audit</b> at any time to check what no longer matches that setup.
+  When your team uses different agents, the project can end up with a separate instruction file for
+  each one, such as CLAUDE.md and GEMINI.md. This skill gives the project one setup that every
+  teammate's agent can share. It works whether your project has no agent setup yet or a
+  half-finished one.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>Type <SkillLink name="agentify-project" />, and the agent checks what your project already has, without changing anything.</li>
+  <li>It lists what it would improve, and you choose the changes you want.</li>
+  <li>It applies them step by step, and each step waits for your approval. It never commits.</li>
+</ol>
 <p class="text-muted">
-  When it's done, it suggests <SkillLink name="memory-doctor" /> to move what your agent saved in
-  its memory into the new docs, and <SkillLink name="context-checkup" /> to measure what now loads
-  at startup.
+  Run <b class="sk">/agentify-project audit</b> at any time to check the setup again. The audit only
+  reports what needs fixing, such as a broken link in AGENTS.md.
+</p>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b>A short AGENTS.md.</b> <span class="text-muted">It keeps only what every session needs, such as your build and test commands. The details move to linked docs, which the agent opens only when a task needs them.</span></li>
+  <li><b>No CLAUDE.md in most cases.</b> <span class="text-muted">Its content moves to AGENTS.md, which recent versions of Claude Code read directly. A file for another agent, like GEMINI.md, stays but usually only points to AGENTS.md.</span></li>
+  <li><b>Shared skills.</b> <span class="text-muted">Your project's skills move to one folder, <b class="sk">.agents/skills</b>, with links for the agents that look for them somewhere else.</span></li>
+</ul>
+<slot />
+<h2>Related skills</h2>
+<p class="text-muted">
+  When the setup is done, this skill suggests <SkillLink name="memory-doctor" /> to move what your
+  agent saved in its memory into the new docs, and <SkillLink name="context-checkup" /> to measure
+  what now loads at startup.
 </p>

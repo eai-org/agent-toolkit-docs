@@ -10,17 +10,20 @@ const steps = [
 ---
 <p class="text-muted">
   Run it on a plan that <SkillLink name="split-plan-tasks" /> broke into tasks, in a fresh
-  session for each task. The session does that task and nothing beyond it, then runs the check the
-  plan gives for it and your project's own checks. Then you review and commit: the agent never
-  commits or pushes. If it has to make a small deviation from the plan, it writes down what changed
-  and why in a <b class="sk">DECISIONS.md</b> next to the plan.
+  session for each task. The agent does that task and nothing beyond it, then runs the check that
+  the plan lists for this task, plus your project's own checks, such as lint and tests. Then you
+  review and commit: the agent never commits or pushes.
 </p>
+<h2>How it works</h2>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  When a task is done, you get the command for the next one. A finished group of tasks makes one PR,
-  so the skill suggests running <SkillLink name="self-review" /> before the next group starts. If a
-  task's approach fails twice, or the task needs a bigger change than the plan describes, the
-  agent stops and recommends going back to the plan:
-  <SkillLink name="create-implementation-plan" /> to plan again from the requirements, or
-  <SkillLink name="harden-artifact" /> to have a fresh session check the plan.
+  When a task is done, you get the command for the next one. The tasks come in groups, and each
+  group makes one PR. After the last task of a group, the agent suggests running
+  <SkillLink name="self-review" /> to check the whole group before you start the next one.
 </p>
+<h2>When the plan doesn't work as written</h2>
+<ul class="bullets">
+  <li><b>A small deviation.</b> <span class="text-muted">The agent writes down what changed and why in a <b class="sk">DECISIONS.md</b> next to the plan. The sessions that do the later tasks read it too.</span></li>
+  <li><b>A bigger problem.</b> <span class="text-muted">If two attempts at a task fail, or the task needs a bigger change than the plan describes, the agent stops and recommends going back to the plan. You can plan again from the requirements with <SkillLink name="create-implementation-plan" />, or have a fresh session check the plan with <SkillLink name="harden-artifact" />.</span></li>
+</ul>
+<slot />

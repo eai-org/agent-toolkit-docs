@@ -2,12 +2,19 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Give it a PR link. It saves all the feedback in one self-contained <b class="sk">PR-REVIEW.md</b>,
-  whether the PR lives on GitHub, Azure DevOps or another platform your agent has an MCP server or
-  CLI for. Fetching is all it does:
-  you go through the comments in a fresh session, with <SkillLink name="refine-pr-review" />.
+  Give it a PR link. It saves all the feedback in one <b class="sk">PR-REVIEW.md</b>, together with
+  the code that each inline comment is about. Then open a fresh session and run
+  <SkillLink name="refine-pr-review" /> with the saved file, to decide with the agent what to do
+  about each comment.
 </p>
 <p class="text-muted">
-  It is for the feedback on your own PR. To review someone else's, use
+  This skill is for the feedback on your own PR. To review someone else's, use
   <SkillLink name="review-code-assistant" /> or <SkillLink name="maintainer-review" />.
 </p>
+<h2>Good to know</h2>
+<ul class="bullets">
+  <li><b>It only collects the feedback.</b> <span class="text-muted">The agent never replies to a comment, resolves a thread or changes your code.</span></li>
+  <li><b>Resolved threads and bot comments are included.</b> <span class="text-muted">The file marks which threads are resolved, and lists the bot comments separately.</span></li>
+  <li><b>It works with GitHub, Azure DevOps and other platforms.</b> <span class="text-muted">Your agent needs an MCP server or a CLI for the platform, such as <b class="sk">gh</b> for GitHub.</span></li>
+</ul>
+<slot />

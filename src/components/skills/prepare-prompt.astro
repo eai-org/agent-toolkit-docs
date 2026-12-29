@@ -3,14 +3,25 @@ import SkillLink from '../SkillLink.astro';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 ---
 <p class="text-muted">
-  Run it when you want a fresh session to continue your work, check it, or pick up what was left
-  open. The prompt points to files instead of pasting them, and the skill checks every path and
-  command in it. When the next session is meant to check the work, the prompt leaves out your
-  current session's own conclusions, so they can't influence the check.
+  A fresh session knows nothing about the conversation you just had. Type
+  <SkillLink name="prepare-prompt" /> and say in one line what the next session should do. The agent
+  takes the rest from your current session, and asks you only if something is unclear.
 </p>
+<h2>When to use it</h2>
+<ul class="bullets">
+  <li><b>To continue your work.</b> <span class="text-muted">The prompt says what is still open, what was decided and which approaches were already ruled out, so the next session doesn't try them again.</span></li>
+  <li><b>To check your work.</b> <span class="text-muted">The prompt leaves out your current session's own conclusions, so they can't influence the check.</span></li>
+</ul>
 <p class="text-muted">
   You don't need it between the phases of the
   <a class="sk-link" href={`${base}/task-workflow/`}>task workflow</a>: skills like
   <SkillLink name="refine-ticket" />, <SkillLink name="create-implementation-plan" /> and
   <SkillLink name="harden-artifact" /> already end with a ready command for the next session.
 </p>
+<h2>What you get</h2>
+<p class="text-muted">
+  The agent prints the prompt in the chat, ready to copy, and writes no file unless you ask. The
+  prompt stays short because it points to files instead of pasting their content. Before printing
+  it, the agent checks every path and command in it.
+</p>
+<slot />
