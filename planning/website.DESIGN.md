@@ -244,10 +244,13 @@ centered `↓ label` lines between them (unlike the RPAC strip, which hides its 
 `/skills/<name>/`, one per toolkit skill (`src/pages/skills/[name].astro`), in the standard
 shell with the back-arrow wordmark. In order, a part left out when it has nothing to show:
 
-1. Header, centered: the category's kicker in its hue, linking the category page (none for a
-   skill in no category); the skill name as the only h1, mono, `text-2xl` on phones up to
-   `text-4xl` from `md`, breaking anywhere so the longest name fits a phone; the muted catalogue
-   line, with its chip before and its inline-code command after when it has them.
+1. Header, left-aligned with the text below: the category's kicker in its hue, linking the
+   category page (none for a skill in no category); the skill name as the only h1, mono, `text-2xl`
+   on phones up to `text-4xl` from `md`, breaking anywhere so the longest name fits a phone; its
+   chip, if any, on its own line; the catalogue line as subtitle, larger and brighter than the
+   muted text below: text colour, `text-lg`, `text-xl` from `md`, first letter
+   capitalised by CSS (the data stays a lowercase fragment), its inline-code command, if any, at
+   the end.
 2. Text: the skill's hand-written component in a `.skill-text` wrapper, muted paragraphs; on five
    pages a diagram follows the paragraph that explains the hand-over (Diagrams, below).
 3. Demo, when the skill has one.
