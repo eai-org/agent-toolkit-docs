@@ -1387,7 +1387,8 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
        opt-in: you install only the ones you want.
   2. Install with one command. Line: Clone the repository and run its installer: Then the install
      box of the skill pages (the §1 command, `copy` button). Then: The installer links every skill
-     into your agent's skills folder, so the skills are available in all your projects.
+     into your agent's skills folder, so the skills are available in all your projects. Keep
+     the folder you cloned: the links point to the files in it.
   3. Check that it works. Start a new session and type `/`. The skills are now among the commands,
      for example /fetch-ticket and /explain-in-simple-language.
   4. Stay up to date. On agent harnesses such as Claude Code, the installer also adds a hook, a
