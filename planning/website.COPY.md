@@ -1507,8 +1507,8 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
        use-conversational-language
 - Last section, h2 `A toolkit, not a framework` (`id="a-toolkit-not-a-framework"`): the §4 intro
   and comparison panels, then (muted): With agent-toolkit you always know what loaded into your
-  agent's context, and why. In return you have to know your toolkit, and that starts with
-  installing only the parts you have checked yourself.
+  agent's context, and why. In return you have to know your toolkit, so read a skill
+  before you rely on it.
 
 ## 21. Opinionated rules page (2026-12-29)
 
