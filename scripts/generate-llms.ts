@@ -2,6 +2,7 @@ import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { GROUPS } from '../src/data/groups';
 import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, CATALOGUE_TITLE, SNIPPET, catalogueLine } from '../src/data/catalogue';
+import { DOCS } from '../src/data/docs';
 import { FAQ } from '../src/data/faq';
 import { HOME_DESCRIPTION } from '../src/data/site';
 import { toolkitDir, readToolkit } from '../src/lib/toolkit';
@@ -47,10 +48,16 @@ const install = [
 
 const faq = ['## FAQ', ...FAQ.map(({ q, a }) => `### ${q}\n\n${a}`)].join('\n\n');
 
+const docsPage = ({ path, title, description }: { path: string; title: string; description: string }) =>
+  `- [${title}](${SITE}${BASE}/${path}): ${description}`;
+
 const pages = [
   `- [agent-toolkit](${SITE}${BASE}/): ${HOME_DESCRIPTION}`,
+  docsPage(DOCS.gettingStarted),
+  docsPage(DOCS.corePrinciples),
   ...GROUPS.map((g) => `- [${g.title}](${SITE}${BASE}/${g.slug}/): ${g.line}`),
   `- [${CATALOGUE_TITLE}](${SITE}${BASE}/skills/): ${CATALOGUE_DESCRIPTION}`,
+  docsPage(DOCS.rules),
   `- [FAQ](${SITE}${BASE}/faq/)`,
   `- [About us](${SITE}${BASE}/about/)`,
 ];

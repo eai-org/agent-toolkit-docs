@@ -1,9 +1,9 @@
 import { createHash } from 'node:crypto';
 
-export const CATALOGUE_TITLE = 'Skills and rules';
+export const CATALOGUE_TITLE = 'All skills';
 
 export const CATALOGUE_DESCRIPTION =
-  'Every skill and rule in agent-toolkit on one page, each with a short description. Skills link to their own page and to their source on GitHub.';
+  'Every skill in agent-toolkit on one page, each with a short description, a link to its own page and its source on GitHub.';
 
 export interface CatalogueLine {
   /** the row text: a lowercase fragment with no trailing period */

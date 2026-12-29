@@ -61,24 +61,71 @@ Demos depict a Claude Code-like agent app, never a bash shell (no `$` prompts):
 ## Layout system
 
 - Single centered column, `max-width` ~960px, sections separated by 1px `--border` lines,
-  generous vertical padding. No sidebars, no split panes. Separators sit on the inner
-  `max-w-page` div, spanning the content column, never the full viewport (site-wide since the
-  2026-08-02 merge); only the site footer keeps a full-width border.
+  generous vertical padding. No split panes. The homepage, `/about` and the 404 page are that
+  column alone; a page the docs sidebar lists shows it beside the column (2026-12-29, see "Docs
+  sidebar"). Separators sit on the inner `max-w-page` div, spanning the content column, never the
+  full viewport (site-wide since the 2026-08-02 merge); only the site footer and the small-screen
+  docs bar keep a full-width border.
 - Footer (2026-12-21), on every page: centered, 13px muted, the fixed "what is it" sentence (sans,
   max 640px), then the mono line `agent-toolkit · MIT · FAQ`, FAQ an underlined link to `/faq/`.
 - Section pattern (homepage, category and skill pages alike): kicker → heading → ≤3 short lines →
   optional panel/quote → optional demo → mono `more →` link. Never long prose.
 - Only grids: principles panes (2-col), comparison (2-col), group cards (2-col on the homepage,
   3-col compact in the group-page footer). All stack on mobile like the deck's `.cols`.
-- Nav: sticky minimal bar in the page column — mono green wordmark linking home (prefixed with a
-  ← arrow on group pages), theme toggle, `Skills` and `About us` links, GitHub link with star count, green install button
-  anchoring to the hero install terminal from every page. Nothing else, no hamburger, no
-  dropdowns. Below `md` the star count hides; below `sm` the wordmark, links and install button
-  shrink to 12-13px, the page gutter is 1rem, the back arrow hides, GitHub is the 16px Lucide icon
-  (`aria-label="GitHub"`) and `About us` reads `About`, so the bar fits 360px in one row.
+- Nav: sticky minimal bar in the page column — mono green wordmark linking home (prefixed with a ←
+  arrow on group pages), theme toggle, `Docs` (to `/getting-started/`, in place of `Skills` since
+  2026-12-29) and `About us` links, GitHub link with star count, green install button anchoring to
+  the hero install terminal from every page. Nothing else: the bar itself has no hamburger and no
+  dropdowns. A page with the docs sidebar adds the folding bar under it, and from 1024px its nav is
+  as wide as the sidebar block (see "Docs sidebar"). Below `md` the star count hides; below `sm` the
+  wordmark, links and install button shrink to 12-13px, the page gutter is 1rem, the back arrow
+  hides, GitHub is the 16px Lucide icon (`aria-label="GitHub"`) and `About us` reads `About`, so the
+  bar fits 360px in one row.
 - Motion: per DECISIONS — demo players only, plus CSS blinking cursor after the hero h1.
 - Anchors: `html { scroll-padding-top: 4rem }`, so an in-page target stops below the sticky nav
   (2026-10-13).
+
+## Docs sidebar (2026-12-29)
+
+A page shows the sidebar exactly when the tree lists it: `/getting-started/`, `/core-principles/`,
+`/faq/`, `/skills/`, `/rules/`, the group pages and the skill pages. `Base.astro` decides it from
+the page's path (`placeOf` in `src/lib/sidebar.ts`); no page passes a prop. The layout with the
+sidebar is provisional: Francesco judges it on the PR preview.
+
+- Tree (`SidebarTree.astro`, built by `sidebarTree`): three section titles. `Start here` holds
+  Getting started, Core principles and FAQ; `Skills` holds All skills, then one group per `GROUPS`
+  entry under its kicker, then `Miscellaneous` when a toolkit skill sits in no group; `Rules`
+  holds Opinionated rules. A group lists its skills in `GROUPS` order, each linking
+  `/skills/<name>/`. Task workflow lists them under the phase titles Ticket, Refine, Plan, Act,
+  Consolidate and Any time (`WORKFLOW_SECTIONS`), so harden-artifact shows under Refine and Plan,
+  and self-review under Consolidate and in Fresh eyes review. No rule, no About us, no homepage
+  section.
+- Folding: a group is a `<details>`, open exactly when it holds the current page. Its name is a
+  link inside the `<summary>` (plain text for `Miscellaneous`, which has no page); the rest of the
+  row, chevron included, folds it. No script.
+- Current page: every entry of the page is a `<span aria-current="page">`, green and bold, never
+  a link (two entries on harden-artifact and self-review).
+- Colours: entries muted, the text colour on hover; section titles in the text colour; green only
+  on the current page; no group hue. Section and phase titles share the kicker look (mono 11px,
+  bold, uppercase, tracked) through `.side-title` and `.side-phase`, never the `kicker` class. A
+  phase title is muted and sits with its group's skills behind a hairline, with a gap above, no
+  hover style and no link. Skill names are mono 12px and wrap, never truncated. Nothing animates.
+- From 1024px (`lg`): a 16rem column left of the page column, sticky under the nav (`top-14`), at
+  most as tall as the window and scrolling on its own, so every entry stays reachable. Column and
+  page form one centred block, `max-w-shell` (79rem: the column, the 60rem page and its 3rem of
+  side padding), and the nav takes the same width. In a narrower window the page column shrinks:
+  45rem at 1024px, 60rem from 1264px.
+- In view: an inline script after the column sets the column's `scrollTop` when the current entry
+  is below its visible part, never `scrollIntoView` (it can move the page) and never smoothly. It
+  needs the styles, so the stylesheet links stay in `<head>`: the `<noscript>` line of
+  `Base.astro` sits above `<title>`, because lower down Astro writes them after `</body>`.
+- Below 1024px: no column. A `<details class="side-bar">` directly under the nav, in the normal
+  flow and not sticky, shows where the page sits (`Task workflow › refine-ticket`: a page under
+  its section title, a skill under its home group) and unfolds the same tree, pushing the page
+  down. So each page renders the tree twice, one copy hidden at any width: CSS cannot force a
+  `<details>` open in every browser.
+- The sidebar holds no `id`, `<section>`, `class="kicker"`, `<b class="sk">` or
+  `aria-current="step"`: tests scan whole pages for those.
 
 ## Homepage (approved skeleton; final copy in `website.COPY.md`)
 
@@ -93,11 +140,13 @@ demos live on the skill pages. Block order:
    and README links → star line (orange ★, link to the repo).
 2. The problem (pink): "Different projects, same repetitive tasks", 3 bullets, quote panel.
 3. What's inside (blue, anchor `#whats-inside`): "Skills for everyday software engineering",
-   seven group cards in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill and rule →` link to `/skills/`.
-4. Principles (green): six panes in a 2-col grid, three inline Medium links, no footer link.
-5. Philosophy (green): "A toolkit, not a framework", comparison panels, no quote.
+   seven group cards in a 2-col grid (Productivity last, orange), each linking its group page (copy in `website.COPY.md` §2b), then a muted "Looking for one skill by name?" line with an `Every skill →` link to `/skills/`.
+4. Principles (green): six panes in a 2-col grid, three inline Medium links, then a
+   `The principles in full →` link to `/core-principles/` (2026-12-29).
+5. Philosophy (green): "A toolkit, not a framework", comparison panels, no quote, then a
+   `Why we chose a toolkit →` link to `/core-principles/#a-toolkit-not-a-framework` (2026-12-29).
 6. Opinionated rules (pink, short: no heading, no demo, a muted use-my-mothertongue line with
-   its GitHub link after the bullets, footer link to `/skills/#rules`, same tab).
+   its GitHub link after the bullets, footer link to `/rules/`, same tab).
 7. Share your feedback (green, centered): kicker + one line + "Open an issue →" (GitHub issues).
 8. Footer: the fixed sentence, then the mono line `agent-toolkit · MIT · FAQ` (see "Footer"
    above). No standalone install section (hero covers it, nav install button anchors to the
@@ -130,7 +179,7 @@ their skills and link each to its page. In the standard shell (copy in `website.
 7. Page-level article link where the copy defines one, as a slim closing block.
 8. "Keep going" footer (`KeepGoing.astro`): the next two groups in order, wrapping, as compact
    2-col cards (kicker + one-line title, long titles swapped for their `short` stand-in; no group
-   sets one), plus an `All groups →` link to the homepage grid and an `Every skill and rule →`
+   sets one), plus an `All groups →` link to the homepage grid and an `Every skill →`
    link to `/skills/`.
 
 /task-workflow deviations (RPAC revamp 2026-08-02, phases 2026-10-13, rows 2026-12-21): the
@@ -138,11 +187,16 @@ skill rows sit in the phase sections, not in one list. A five-stage flow strip
 (`RpaFlow.astro`, Consolidate purple) is the page's map: each box is a `<div class="stage">`
 whose phase title links its phase section (`/task-workflow/#ticket`, `#refine`, `#plan`, `#act`,
 `#consolidate`, no smooth scroll) and whose skill commands link their skill pages (mono
-`<b class="file">` inside the link, file names the same without a link); horizontal with arrows
-from `lg` (1024px), stacked full width without arrows below `lg` (phones and tablets). Then the
-phase sections (`PhaseHeading.astro`: kicker in the stage hue + sans h2, border-t py-10, `id`
-per phase), each holding its muted line, if any, and the rows of its skills: Ticket; Refine,
-followed by the lead demo; Plan; Act, followed by the non-skill block "Execute the plan"
+`<b class="file">` inside the link, file names the same without a link); the Refine box ends
+like the Plan box, on `Optional: /harden-artifact checks it with fresh eyes` (2026-12-29).
+Horizontal with arrows when its column is at least 56rem wide, stacked full width without arrows
+in a narrower one (a container query since 2026-12-29: beside the sidebar the row needs a 1200px
+window). Then the phase sections (`PhaseHeading.astro`: kicker in the stage hue + sans h2,
+border-t py-10, `id` per phase), each holding its muted line, if any, and the rows of its skills,
+read from `WORKFLOW_SECTIONS` in `src/data/workflow.ts`: Ticket; Refine (refine-ticket and
+harden-artifact, 2026-12-29), followed by the lead demo; Plan (create-implementation-plan and
+harden-artifact, whose row here keeps `id="harden-artifact"`: its Refine row has none); Act,
+followed by the non-skill block "Execute the plan"
 (neutral-foreground mono h3, demo 10, no GitHub link, id `execute-the-plan`) and a section with
 the muted label `Or one task at a time` over the split-plan-tasks and execute-plan-tasks rows;
 Consolidate, opening on one muted sentence that links self-review, with an inline
@@ -171,12 +225,13 @@ override the margin), a smaller vertically centered Reviewing session box (pink)
 right, joined by two diagonal SVG arrows (muted currentColor stroke, marker arrowheads) —
 out of the tall box's upper edge, back into its lower edge — each with a muted label rotated
 along it; the desktop layout is a fixed-aspect relative container with absolutely positioned
-boxes so the percentage-anchored arrows stay attached at any width — 900/175 at lg (keeps the
-gap between the tall box's two texts at roughly 3-4 line breaks, per user 2026-08-15) and a
-taller 900/210 in the md range, where the wrapped texts need the room (the SVG viewBox stays
+boxes so the percentage-anchored arrows stay attached at any width — 900/175 when its column is
+at least 60rem wide (a container query since 2026-12-29; keeps the gap between the tall box's two
+texts at roughly 3-4 line breaks, per user 2026-08-15) and a taller 900/210 in a narrower column,
+where the wrapped texts need the room (the SVG viewBox stays
 900x175 and stretches, which shifts the arrow angles a couple of degrees there); below md
 it swaps for three stacked boxes (the judging text as its own Authoring session box) with
-centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows below lg, on phones and tablets). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as the closing part of its text: no heading, its first paragraph opens with the bold lead-in "More than a code reviewer."
+centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows when it stacks). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as the closing part of its text: no heading, its first paragraph opens with the bold lead-in "More than a code reviewer."
 
 /talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations that are easy to follow" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply both skills automatically" and a muted line, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
 
@@ -196,19 +251,19 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
 3. Demo, when the skill has one.
 4. Link row: mono `Read the SKILL.md →` (GitHub, new tab), then the skill's article or source
    links (new tab; an internal one same tab).
-5. `Where it fits in the task workflow` (h2), for the 8 skills on the main path only: the flow
-   strip with the box of the skill's phase marked `aria-current="step"` and filled
-   (`bg-panel2`). It sits below the text and demo, so a phone does not open on five stacked
-   boxes.
+5. `Where it fits in the task workflow` (h2), for the 8 skills on the main path only: the flow strip
+   with the box of every phase that lists the skill marked `aria-current="step"` and filled
+   (`bg-panel2`): one box, or Refine and Plan on harden-artifact (2026-12-29). It sits below the
+   text and demo, so a phone does not open on five stacked boxes.
 6. `Needs` (h2): a row per skill it needs, direct or not (name linking its page, catalogue line).
 7. `Used by` (h2): the skills, then the rules that need it directly, as rows. A rule links its
    block on its category page, or its file on GitHub when no category lists it.
-8. `Install the whole toolkit (recommended)` (h2): the hero's install box look without its
-   comment line (the command in green inside `<code>`, scrolling sideways when long, the copy
-   button `CopyButton.astro` beside it), left-aligned, full content column width, holding the hero's command
-   (`INSTALL_COMMAND` in `src/data/site.ts`), then an `Other ways to install →` more-link to the
-   homepage `#install`. Then `Install only this skill` (h2), its own section, the same box with
-   the skill's `npx skills add` command.
+8. `Install the whole toolkit (recommended)` (h2): the hero's install box look without its comment
+   line (the command in green inside `<code>`, scrolling sideways when long, the copy button
+   `CopyButton.astro` beside it), left-aligned, full content column width, holding the hero's
+   command (`INSTALL_COMMAND` in `src/data/site.ts`), then an `Other ways to install →` more-link to
+   `/getting-started/#other-ways` (2026-12-29). Then `Install only this skill` (h2), its own
+   section, the same box with the skill's `npx skills add` command.
 9. `More in <category kicker>` (h2): the category's other skills as chips (`bg-panel2`, bordered,
    mono 12px) linking their pages.
 10. `Next step:` and a link to the next skill of the workflow, as a slim closing block.
@@ -236,38 +291,64 @@ an embed. Five pages have one, where the point is who hands what to whom:
 
 The last four use `FlowStrip.astro`: `steps` (`title`, `hue`, `text`) render as `.stage` boxes,
 the title bold in the box's border hue, the text through `LinkedLine`; a row with `→` between the
-boxes from `lg`, stacked with `↓` between them below it.
+boxes in a column of at least 56rem, stacked with `↓` between them in a narrower one.
 
 ## 404 page, FAQ page, sitemap and preview pictures (2026-12-21)
 
-`404.html`: standard shell, PageHeader (h1 + h2 + one muted line), two more-links to the
-homepage and `/skills/`; `noindex`. `sitemap.xml` lists the content pages and every page links
-it from `<head>`.
+`404.html`: standard shell, PageHeader (h1 + h2 + one muted line), two more-links, to the homepage
+and, as `Every skill →`, to `/skills/`; `noindex`. `sitemap.xml` lists the content pages and every
+page links it from `<head>`.
 
 `/faq/`: back-arrow shell, PageHeader with the h1 `FAQ` and no h2 of its own, then one block per
 question: the question as a `text-xl` h2, the muted answer (commands as inline code), and its
-mono more-link when it has one. Reached from the footer only.
+mono more-link when it has one. Reached from the footer and the docs sidebar.
 
 Skill card (`assets/skill-card.svg`, rendered to `public/og/<name>.png`): 1200x630 on `#0D1117`,
 the social card's mono font, two centered bold texts and nothing else: a small green tracked
 `RPAC` kicker (the 8 workflow skills only) over `/<name>` in `#E6EDF3`, at most 90px, smaller for
 a long name so it keeps an 80px margin each side.
 
-/rules (still deferred) would frame everything as opt-in; its demo shows a rule steering behavior
-(git-read-only-by-default declining an unrequested push and asking for confirmation).
-
 ## About page (2026-08-03)
 
-`/about`, a nav page link (after `Skills`, before GitHub, on every page).
+`/about`, a nav page link (after `Docs`, before GitHub, on every page).
 Standard shell: back-arrow wordmark, PageHeader (h1 + h2 + muted intro), then a 3-col grid
 (stacks on mobile) of channel cards in the group-card look — Medium green, Discord purple,
 LinkedIn blue, each an external link closing on a mono blue action line — then a
 hairline-separated Free software block (orange kicker) ending on the repo link. No demos, no
 Keep-going footer. Copy in COPY §15.
 
-## Catalogue page (2026-10-10)
+## Catalogue page (2026-10-10, skills only 2026-12-29)
 
-`/skills/`, a category-page variant: back-arrow shell, PageHeader (h1 + h2 + muted intro), no KeepGoing, no demo. One `py-10` hairline section per group (hue kicker, h2 linking the group page, bullet rows, `Open /<slug> →`), an "Also in the toolkit" section only when a skill sits in no category, then `#rules`: pink kicker, no h2, intro with the install command as a `whitespace-nowrap` code chip, one row per rule, the mothertongue snippet row last. Row: blue mono name link (a skill to its page; a rule to its block on its category page, else to GitHub), muted line with its skill names linked, then `Read the SKILL.md →` for every skill and `Read the rule →` for a placed rule. A row may also carry an optional `.chip` beside the name (mono, 12px, bold like the Hero chips, no hue) and an optional inline-code command at the end of its line (the `Rules.astro` code style, `whitespace-nowrap`); both render only when set in `src/data/catalogue.ts`. The run-nx-checks row uses both (chip `Nx workspaces only`, command `./install.sh --exclude run-nx-checks`).
+`/skills/`, a category-page variant: back-arrow shell, PageHeader (h1 `All skills` + h2 + muted intro), no KeepGoing, no demo. One `py-10` hairline section per group (hue kicker, h2 linking the group page, bullet rows, `Open /<slug> →`), a "Miscellaneous" section only when a skill sits in no category, then a slim closing section (`py-8`) of one muted line that links `/rules/` and carries `id="rules"`, so an old link to the rules list still lands on its way there. Skills only since 2026-12-29: the rules list moved to `/rules/`. Row: blue mono name link to the skill's page, muted line with its skill names linked, then `Read the SKILL.md →`. A row may also carry an optional `.chip` beside the name (mono, 12px, bold like the Hero chips, no hue) and an optional inline-code command at the end of its line (the `Rules.astro` code style, `whitespace-nowrap`); both render only when set in `src/data/catalogue.ts`. The run-nx-checks row uses both (chip `Nx workspaces only`, command `./install.sh --exclude run-nx-checks`).
+
+## Docs pages (2026-12-29)
+
+`/getting-started/`, `/core-principles/` and `/rules/`: back-arrow shell with the sidebar, a
+PageHeader (h1 + h2 + intro), then hairline sections with a sans h2 (`DocSection.astro`). No demo,
+no "Keep going". Titles and meta descriptions in `src/data/docs.ts` (`DOCS`), copy in COPY §19 to
+§21.
+
+- `/getting-started/`, seven sections: "What is agent-toolkit?" (the FAQ answer read from
+  `src/data/faq.ts`, then a skill and a rule as two bullets, bold lead plus muted detail); the
+  install box of the skill pages; "Check that it works"; "Stay up to date" (the update hook, its
+  two switches as code chips, a more-link to the toolkit's `docs/auto-update.md`); "Add the opt-in
+  rules" (a more-link to `/rules/`); "Other ways to install" (`id="other-ways"`: the hero's four
+  links, from `INSTALL_DOCS` in `src/data/site.ts`, each with a muted line); "Where to go next"
+  (three more-links, each with a muted line).
+- `/core-principles/`: one section per idea of `src/data/principles.ts`, which also feeds the
+  homepage grid. Each holds its paragraphs with skill names linked, a muted `In the toolkit` label
+  over its skills as chips (the look of the skill pages' "More in" chips) and, for the three ideas
+  the homepage ties to an article, a new-tab `Read "<article title>" →` more-link. Then "A
+  toolkit, not a framework" (`id="a-toolkit-not-a-framework"`): the homepage's intro and
+  comparison panels (`FrameworkComparison.astro`, shared with the homepage) and a muted paragraph
+  on the trade-off.
+- `/rules/`: three muted intro paragraphs (why rules are opt-in; the install script as a code
+  chip, with a new-tab more-link to the toolkit's `docs/install-rules.md`; which agents load
+  rules), then one hairline section of `CatalogueRow.astro` rows: every toolkit rule in toolkit
+  order, the mothertongue snippet last. A rule links its block on its category page and gets
+  `Read the rule →`, or links its file on GitHub when no category lists it. Possible later
+  addition: a demo of a rule steering behavior (git-read-only-by-default declining an unrequested
+  push and asking for confirmation).
 
 ## Demo lineup (v1, one spec file each)
 
@@ -370,7 +451,8 @@ also close on a muted `Next:` line naming the next step, without the `/clear`. D
 instead on the two prompts harden-artifact prints, muted, with no `Next:` and no `/clear`. Every
 toolkit skill has a demo (thirty-four specs); the workflow band has a static figure instead.
 
-The git-read-only-by-default demo was tied to the /rules page and is deferred with it.
+`/rules/` shipped without a demo; a git-read-only-by-default demo stays a possible later addition
+to it (see "Docs pages").
 
 ## Copy status
 

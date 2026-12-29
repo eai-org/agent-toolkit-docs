@@ -7,6 +7,14 @@ export const REPO_URL = 'https://github.com/eai-org/agent-toolkit';
 
 export const INSTALL_COMMAND = 'git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh';
 
+/** the other ways to install, as the hero and /getting-started/ link them */
+export const INSTALL_DOCS = {
+  agentwheel: `${REPO_URL}/blob/main/docs/install-with-agentwheel.md`,
+  skillsSh: `${REPO_URL}/blob/main/docs/install-skills.md#install-via-skillssh`,
+  plugin: `${REPO_URL}/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace`,
+  readme: `${REPO_URL}#how-to-install-the-skills`,
+};
+
 export const agentList = `${AGENTS.slice(0, -1).join(', ')} and ${AGENTS.at(-1)}`;
 
 /** the "what is it" sentence in every page's footer */

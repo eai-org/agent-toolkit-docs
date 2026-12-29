@@ -1,7 +1,7 @@
 ---
 import DemoPlayer from '../DemoPlayer.astro';
 import CopyButton from '../CopyButton.astro';
-import { INSTALL_COMMAND as clone } from '../../data/site';
+import { INSTALL_COMMAND as clone, INSTALL_DOCS } from '../../data/site';
 ---
 <section class="text-center px-6 pt-14 pb-16">
   <div class="mb-8">
@@ -34,10 +34,10 @@ import { INSTALL_COMMAND as clone } from '../../data/site';
   </p>
   <p class="font-mono text-[13px] text-muted mt-2">
     Other ways to install:
-    <span class="whitespace-nowrap"><a class="more-link" href="https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md">agentwheel</a> ·</span>
-    <span class="whitespace-nowrap"><a class="more-link" href="https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-skillssh">skills.sh</a> ·</span>
-    <span class="whitespace-nowrap"><a class="more-link" href="https://github.com/eai-org/agent-toolkit/blob/main/docs/install-skills.md#install-via-claude-code-plugin-marketplace">Claude Code plugin</a> ·</span>
-    <a class="more-link whitespace-nowrap" href="https://github.com/eai-org/agent-toolkit#how-to-install-the-skills">README &rarr;</a>
+    <span class="whitespace-nowrap"><a class="more-link" href={INSTALL_DOCS.agentwheel}>agentwheel</a> ·</span>
+    <span class="whitespace-nowrap"><a class="more-link" href={INSTALL_DOCS.skillsSh}>skills.sh</a> ·</span>
+    <span class="whitespace-nowrap"><a class="more-link" href={INSTALL_DOCS.plugin}>Claude Code plugin</a> ·</span>
+    <a class="more-link whitespace-nowrap" href={INSTALL_DOCS.readme}>README &rarr;</a>
   </p>
   <p class="mt-5 text-[15px]">
     <span class="text-orange" aria-hidden="true">★</span>

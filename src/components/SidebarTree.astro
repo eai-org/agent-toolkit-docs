@@ -1,0 +1,43 @@
+---
+import { skillPath, type SidebarEntry, type SidebarSection } from '../lib/sidebar';
+interface Props {
+  tree: SidebarSection[];
+  /** the page's path under the site base, as the tree writes paths */
+  current: string;
+}
+const { tree, current } = Astro.props;
+const base = import.meta.env.BASE_URL.replace(/\/$/, '');
+type Group = Extract<SidebarEntry, { kind: 'group' }>;
+const isOpen = (group: Group) =>
+  group.path === current || group.lists.some((list) => list.skills.some((name) => skillPath(name) === current));
+---
+<nav class="side-tree" aria-label="Docs">
+  {tree.map((section) => (
+    <>
+      <div class="side-title">{section.title}</div>
+      <ul>
+        {section.entries.map((entry) => entry.kind === 'page' ? (
+          <li>{entry.path === current ? <span aria-current="page">{entry.label}</span> : <a href={`${base}/${entry.path}`}>{entry.label}</a>}</li>
+        ) : (
+          <li>
+            <details open={isOpen(entry)}>
+              <summary>{!entry.path ? <span>{entry.label}</span>
+                : entry.path === current ? <span aria-current="page">{entry.label}</span>
+                : <a href={`${base}/${entry.path}`}>{entry.label}</a>}</summary>
+              {entry.lists.map((list) => (
+                <>
+                  {list.title && <div class="side-phase">{list.title}</div>}
+                  <ul>
+                    {list.skills.map((name) => (
+                      <li>{skillPath(name) === current ? <span aria-current="page">{name}</span> : <a href={`${base}/${skillPath(name)}`}>{name}</a>}</li>
+                    ))}
+                  </ul>
+                </>
+              ))}
+            </details>
+          </li>
+        ))}
+      </ul>
+    </>
+  ))}
+</nav>

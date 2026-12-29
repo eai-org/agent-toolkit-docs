@@ -1,0 +1,13 @@
+---
+interface Props {
+  heading: string;
+  id?: string;
+}
+const { heading, id } = Astro.props;
+---
+<section id={id} class="px-6">
+  <div class="max-w-page mx-auto border-t border-border py-10">
+    <h2 class="text-2xl font-bold mb-3">{heading}</h2>
+    <slot />
+  </div>
+</section>

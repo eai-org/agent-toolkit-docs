@@ -7,26 +7,30 @@ URLs and titles 2026-08-01; group cards (§2b), slimmed homepage and the four re
 descriptions 2026-08-02. `website.DESIGN.md` holds layout/visuals, `website.DECISIONS.md` the tech
 and scope. The site is a homepage overview, seven category pages (the site's copy calls them groups;
 §5-§10 and §14), one page per skill (§14), an About page (§15), the generated catalogue `/skills/`
-(§16), a 404 page (§17) and a FAQ page (§18). Every page ends on the footer (§13). Homepage block order: §1 hero, §2 problem, §2b card grid, §3 principles,
-§4 philosophy, §11 rules, §12 feedback. Each skill's text and demo live on its skill page; §5-§10
-and §14 give them, with what each category page holds. In those texts every skill name, with or
-without its slash, is a link to that skill's page (mono bold, blue), except the page's own name,
-which is plain mono bold. Bullet items render as the deck pattern: **bold lead** followed by a muted
-detail span (no literal dash between them). Skill names in bullets are mono. Demo lines: `>` input
-box, `✻` muted spinner, `⏺` agent output; numbered options with `❯` on the highlighted one and
-`(recommended)` in green. In voice demos the `⏺` is pink for the stiff AI reply and green for the
-human one. Under every demo a folded `Read this demo as text` holds the same lines as text,
+(§16), a 404 page (§17), a FAQ page (§18) and, since 2026-12-29, three docs pages: Getting started
+(§19), Core principles (§20) and Opinionated rules (§21). Every page the docs sidebar lists shows it
+(§22). Every page ends on the footer (§13). Homepage block order: §1 hero, §2 problem, §2b card
+grid, §3 principles, §4 philosophy, §11 rules, §12 feedback. Each skill's text and demo live on its
+skill page; §5-§10 and §14 give them, with what each category page holds. In those texts every skill
+name, with or without its slash, is a link to that skill's page (mono bold, blue), except the page's
+own name, which is plain mono bold. Bullet items render as the deck pattern: **bold lead** followed
+by a muted detail span (no literal dash between them). Skill names in bullets are mono. Demo lines:
+`>` input box, `✻` muted spinner, `⏺` agent output; numbered options with `❯` on the highlighted one
+and `(recommended)` in green. In voice demos the `⏺` is pink for the stiff AI reply and green for
+the human one. Under every demo a folded `Read this demo as text` holds the same lines as text,
 spinners left out.
 
 ## 0. Nav (every page)
 
 - Wordmark (mono green, links home): agent-toolkit — prefixed with a ← arrow on subpages
 - Theme toggle (icon-only: dark/light/system)
-- Skills, to `/skills/` (2026-10-10)
+- Docs, to `/getting-started/` (2026-12-29, in place of Skills)
 - About us, to `/about` (added 2026-08-03); below `sm` it reads `About`
 - Below `sm` the GitHub link is the 16px Lucide icon, `aria-label="GitHub"`, instead of the word
 - GitHub, with the star count appended (`★ 1,284`), to the repo
 - Install button, to the hero install terminal
+- Under the nav, below 1024px, on a page with the docs sidebar: the bar that shows where the page
+  sits (§22)
 
 ## 1. Hero (centered)
 
@@ -96,7 +100,7 @@ Demo window (traffic-light dots, two exchanges):
 | `/talking-to-humans` | Talking to humans (blue) | Make your agent write like a human | Your agent drafts PR comments and commit messages that read as if you typed them, and gives explanations you understand on the first read. |
 | `/productivity` | Productivity (orange) | Use your agent for more than code | Stress-test a plan or an idea question by question, brief the next session with a single prompt, and study a new topic in short lessons. |
 
-Under the grid (muted): Looking for one skill by name? [Every skill and rule →](`/skills/`)
+Under the grid (muted): Looking for one skill by name? [Every skill →](`/skills/`)
 
 The card count is derived from the page's `skills` and `rules` arrays in `src/data/groups.ts` as "N skills + M rules" (singular for one, the rules part only when the page has rules).
 
@@ -118,7 +122,8 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
      findings become lasting lessons in your skills and docs. [more
      →](https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd)
   6. **Versatile by design** Any project, any stack, team or solo.
-- No footer link (no /core-concepts page; the Medium links cover further reading).
+- Footer link (same tab, 2026-12-29): [The principles in full →](`/core-principles/`). The panes
+  come from `src/data/principles.ts`, which also feeds that page (§20).
 
 ## 4. Philosophy (green)
 
@@ -132,6 +137,8 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
   - `agent-toolkit` (green title): use only the parts you need / you drive, the agent assists /
     sharp context, predictable behavior
 - No trade-off quote.
+- Footer link (same tab, 2026-12-29): [Why we chose a toolkit
+  →](`/core-principles/#a-toolkit-not-a-framework`)
 
 ## 5. Task workflow (green)
 
@@ -151,7 +158,8 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
   commands also mono).
   - **Ticket** (muted border): **/fetch-ticket** downloads the ticket from your tracker into
     **TICKET.md**, or you write the file by hand
-  - **Refine** (green): **/refine-ticket** defines the **WHAT** and outputs **REQUIREMENTS.md**
+  - **Refine** (green): **/refine-ticket** defines the **WHAT** and outputs **REQUIREMENTS.md**.
+    Optional: **/harden-artifact** checks it with fresh eyes (2026-12-29)
   - **Plan** (blue): **/create-implementation-plan** defines the **HOW** and outputs
     **PLAN.md**. Optional: **/harden-artifact** checks it with fresh eyes
   - **Act** (orange): a fresh session executes the plan, writing code and running checks. Or task
@@ -161,19 +169,19 @@ The card count is derived from the page's `skills` and `rules` arrays in `src/da
 - Phase sections (2026-10-13, rows since 2026-12-21; kicker in the stage hue + sans h2, then the
   rows of the phase's skills, each a name linking its skill page and its §16 line): Ticket / Start
   from the ticket: fetch-ticket, attach-to-ticket · Refine / Agree on what to build: refine-ticket,
-  then the lead demo under the muted line `See /refine-ticket in action:` · Plan / Decide how to
-  build it: create-implementation-plan, harden-artifact · Act / Build it, muted line: Execute the
-  whole plan with a plain prompt, or split it into small tasks and review each one before the next
-  starts. Then the "Execute the plan" block (§14) and, under the muted label `Or one task at a
-  time`, split-plan-tasks and execute-plan-tasks · Consolidate / Review and hand over, muted line:
-  Before you hand the code over, run /self-review: a sub-agent with a clean context reviews the
-  changes and catches what the session that wrote them misses. Inline link, same tab: [See the fresh
-  eyes review →](`/fresh-eyes-review/`). Then handover · Any time / Extra workflow skills, muted
-  line: Not part of the main flow, but useful when a task needs them. Then
-  create-manual-test-instructions, review-ticket, verify-understanding, check-ticket-implementation,
-  ensure-self-contained-doc. Then the plans-directory rule block (§14). The Consolidate muted line
-  carries `id="fresh-eyes-review"`, where the fresh-eyes-review block was, so old links to that
-  anchor still land.
+  harden-artifact (2026-12-29), then the lead demo under the muted line `See /refine-ticket in
+  action:` · Plan / Decide how to build it: create-implementation-plan, harden-artifact · Act /
+  Build it, muted line: Execute the whole plan with a plain prompt, or split it into small tasks and
+  review each one before the next starts. Then the "Execute the plan" block (§14) and, under the
+  muted label `Or one task at a time`, split-plan-tasks and execute-plan-tasks · Consolidate /
+  Review and hand over, muted line: Before you hand the code over, run /self-review: a sub-agent
+  with a clean context reviews the changes and catches what the session that wrote them misses.
+  Inline link, same tab: [See the fresh eyes review →](`/fresh-eyes-review/`). Then handover · Any
+  time / Extra workflow skills, muted line: Not part of the main flow, but useful when a task needs
+  them. Then create-manual-test-instructions, review-ticket, verify-understanding,
+  check-ticket-implementation, ensure-self-contained-doc. Then the plans-directory rule block (§14).
+  The Consolidate muted line carries `id="fresh-eyes-review"`, where the fresh-eyes-review block
+  was, so old links to that anchor still land.
 - After the rule block (2026-12-21): Add-on / The workflow band (kicker muted), two muted
   paragraphs: (1) The workflow band is a Claude Code add-on that shows the current task right above
   the prompt. The first row lists the task's steps, like ticket, requirements, plan, split and
@@ -781,7 +789,7 @@ only; do not reword it without asking.
 - After the bullets (muted, added 2026-10-09): Not a native English speaker? One more rule makes
   your agent talk to you in your own language, while everything it writes into the project
   stays in English. Link (`target="_blank"`): [Get the use-my-mothertongue rule →](https://github.com/eai-org/agent-toolkit/blob/main/docs/use-my-mothertongue-rule.md)
-- Footer link (same tab): [Check the full list of available rules →](`/skills/#rules`)
+- Footer link (same tab): [Check the full list of available rules →](`/rules/`)
 
 ## 12. Share your feedback (green, centered)
 
@@ -806,7 +814,7 @@ strip), then, where the category has a leading skill, the muted line
 `The skills in this group` over one row per skill (name linking the skill page, its §16 line),
 then the rule blocks (mono rule name, muted text, mono link `Read the rule →` to GitHub), then
 the page-level article link where §5-§10 defines one, then the closing "Keep going" footer: two
-§2b cards in compact form, plus an `All groups →` link and an `Every skill and rule →` link.
+§2b cards in compact form, plus an `All groups →` link and an `Every skill →` link.
 /task-workflow and /talking-to-humans spread their rows over their sections (§5, §10).
 
 - Page titles (2026-08-01, "Task workflow skills" is Francesco's wording, the rest drafted):
@@ -835,13 +843,14 @@ Top to bottom, a part left out when it has nothing to show:
   `./install.sh --exclude run-nx-checks`).
 - The text, then the demo, both below.
 - Links: `Read the SKILL.md →` (GitHub), then the skill's own links given with its text.
-- `Where it fits in the task workflow`: the §5 flow strip with the skill's phase marked. On
+- `Where it fits in the task workflow`: the §5 flow strip with every phase of the skill marked
+  (one box, or Refine and Plan on harden-artifact, 2026-12-29). On
   fetch-ticket, refine-ticket, create-implementation-plan, harden-artifact, split-plan-tasks,
   execute-plan-tasks, self-review and handover.
 - `Needs`: a row per skill it needs, direct or not.
 - `Used by`: a row per skill, then per rule, that needs it directly.
 - `Install the whole toolkit (recommended)`: a box with the homepage's install command and a
-  `copy` button; under it [Other ways to install →](`/#install`).
+  `copy` button; under it [Other ways to install →](`/getting-started/#other-ways`).
 - `Install only this skill`: a box with the command
   `npx skills add eai-org/agent-toolkit --skill <name> <needs...>` and a `copy` button, no
   comment line.
@@ -1287,14 +1296,14 @@ MIT license. You can read, use and change it. Link (mono blue,
   to the repo): Browse the source on GitHub →
 - No demos, no Keep-going footer.
 
-## 16. Skills and rules catalogue (2026-10-10)
+## 16. Skills catalogue (2026-10-10, skills only 2026-12-29)
 
-- Page `/skills/`, title `Skills and rules · agent-toolkit`; meta description `Every skill and rule in agent-toolkit on one page, each with a short description. Skills link to their own page and to their source on GitHub.`
-- h1 `Skills and rules`, h2 `Every skill and rule, on one page`; intro (muted): Everything the toolkit ships: the skills group by group, then the opinionated rules. Pick a name to open its page, or read its source on GitHub. The list is rebuilt from the toolkit repo every night.
+- Page `/skills/`, title `All skills · agent-toolkit`; meta description `Every skill in agent-toolkit on one page, each with a short description, a link to its own page and its source on GitHub.`
+- h1 `All skills`, h2 `Every skill, on one page`; intro (muted): Everything the toolkit ships as a skill, group by group. Pick a name to open its page, or read its source on GitHub. The list is rebuilt from the toolkit repo every night.
 - One section per group: hue kicker, h2 linking the group page, rows, `Open /<slug> →`.
-- "Also in the toolkit" (only when non-empty), intro: Skills that are not part of any group above.
-- Rules section (`#rules`), pink kicker `Opinionated rules`, no h2; intro: Rules load into every session, so they are opt-in and installed separately: get them all with `./install-opinionated-rules.sh` (code chip) or pick only the ones you want. The use-my-mothertongue snippet row comes last.
-- Rows: name link (a skill to its page, a rule to its block on its group page), muted line with its skill names linked, `Read the SKILL.md →` for every skill, `Read the rule →` only for a rule placed on a group page. The same lines head the skill pages and fill the rows of the category pages. Lines are in `src/data/catalogue.ts`; a name with none shows its frontmatter description, sanitized (run-nx-checks has a chip and an inline-code command, see its row below).
+- "Miscellaneous" (only when non-empty), intro: Skills that are not part of any group above.
+- Closing line (muted; it carries `id="rules"`, where the rules list was until 2026-12-29): The opt-in rules have a page of their own: [Opinionated rules →](`/rules/`)
+- Rows: name link to the skill's page, muted line with its skill names linked, `Read the SKILL.md →`. The same lines head the skill pages and fill the rows of the category pages. Lines are in `src/data/catalogue.ts`; a name with none shows its frontmatter description, sanitized (run-nx-checks has a chip and an inline-code command, see its row below).
 
 Skill lines. A skill page's meta description is "<name> is an agent-toolkit skill that <meta, else line>.", at most 160 characters; a skill with no line gets "<name> is an agent-toolkit skill: <first sentence of its sanitized description>." `llms.txt` lists each skill page with its line.
 
@@ -1333,6 +1342,191 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
 | use-conversational-language | gives your agent a human voice for PR comments, chat replies, commit messages and code comments, so they read as if you typed them | gives your agent a human voice, so PR comments and commit messages read as if you typed them |
 | verify-understanding | checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you from the TICKET-REVIEW.md | has you explain a feature in your own words and corrects you before you build it |
 
+## 17. 404 page (2026-12-21)
+
+- Title `Page not found · agent-toolkit`; meta description `This page does not exist. Go back to
+  the homepage, or look a skill up by name in the list of all skills.`; not indexed.
+- h1 `Page not found`, h2 `There is nothing at this address`; line (muted): The page may have
+  moved, or the link was mistyped. These two pages lead to everything on the site:
+- Links (mono blue, same tab): [Go to the homepage →](`/`) ·
+  [Every skill →](`/skills/`)
+
+## 18. FAQ page (2026-12-21)
+
+- Page `/faq/`, title `FAQ · agent-toolkit`; meta description `Answers to the common questions
+  about agent-toolkit: what it is, which AI coding agents it works with, how to install it and
+  whether it is free.` Reached from the footer (§13) and the docs sidebar (§22). Also in
+  `llms.txt` under `## FAQ`.
+- h1 `FAQ`; each question an h2, its answer muted, then its link (mono blue):
+  - What is agent-toolkit? A collection of small skills and opt-in rules for AI coding agents,
+    made by Engineering in the Age of AI. Each skill turns a repetitive daily task, like fetching
+    a ticket, planning a change or reviewing a PR, into something you start with one command,
+    while you keep making the decisions. You use only the parts you need, in any project and
+    tech stack.
+  - Which agents does it work with? It works with Claude Code, OpenCode, GitHub Copilot, Codex,
+    Kimi and others. The skills and rules are plain Markdown files, so nothing ties them to one
+    agent.
+  - How do I install it? Clone the repository and run `./install.sh`. The rules are opt-in and
+    install separately with `./install-opinionated-rules.sh`. You can also install with
+    agentwheel, skills.sh or the Claude Code plugin marketplace. Link: See the install options →
+    (`/getting-started/`)
+  - Is it free? Yes, it is free and open source, released under the MIT license. Link (new tab): Browse the source on GitHub →
+
+## 19. Getting started page (2026-12-29)
+
+- Page `/getting-started/`, title `Getting started · agent-toolkit`; meta description `Install
+  agent-toolkit with one command, check that your agent sees the skills, and learn how the daily
+  update and the opt-in rules work.` No demo. In `llms.txt` right after the homepage.
+- h1 `Getting started`, then seven sections, each heading an h2; texts muted, commands as code
+  chips, skill names linked:
+  1. What is agent-toolkit? The answer to the same question in §18, word for word (read from
+     `src/data/faq.ts`). Then two bullets, bold lead + muted detail:
+     - **A skill** is a set of instructions in a Markdown file. Your agent loads it when you type
+       its command, for example /refine-ticket, or when your task calls for it.
+     - **A rule** is an instruction file that loads into every session. That is why the rules are
+       opt-in: you install only the ones you want.
+  2. Install with one command. Line: Clone the repository and run its installer: Then the install
+     box of the skill pages (the §1 command, `copy` button). Then: The installer links every skill
+     into your agent's skills folder, so the skills are available in all your projects.
+  3. Check that it works. Start a new session and type `/`. The skills are now among the commands,
+     for example /fetch-ticket and /grill-me.
+  4. Stay up to date. On Claude Code, the installer also adds a hook, a command that runs when a
+     session starts. Once a day, the hook pulls the repo and reruns your install, so your skills
+     and rules stay up to date. Second paragraph: `./install.sh --no-auto-update` turns the hook
+     off, and the installer remembers your choice. `./install.sh --auto-update` turns it back on.
+     Link (new tab, the toolkit's `docs/auto-update.md`): How the daily update works, and how to
+     set it up for other agents →
+  5. Add the opt-in rules. A rule loads into every session and changes how your agent works on
+     every task. So `./install.sh` leaves the rules out, and you add them yourself. Second
+     paragraph: To get them all, run `./install-opinionated-rules.sh` in the agent-toolkit folder.
+     You can also pick only the ones you want. Link (same tab): [See the opinionated rules
+     →](`/rules/`)
+  6. Other ways to install (`id="other-ways"`). Four bullets, each a mono blue link (new tab, the
+     four URLs of the §1 hero line) and a muted line:
+     - agentwheel installs the skills and the rules together, for several agents at once.
+     - skills.sh installs the skills with `npx skills add eai-org/agent-toolkit`. To install one
+       skill alone, copy the command from that skill's page.
+     - Claude Code plugin installs all the skills together from the plugin marketplace. You then
+       type each skill as `/agent-toolkit:<skill>`.
+     - README holds the full install instructions.
+  7. Where to go next. Three bullets, each a mono blue link (same tab) and a muted line:
+     - [Core principles →](`/core-principles/`) the six ideas behind every skill, and why this is
+       a toolkit, not a framework.
+     - [Task workflow →](`/task-workflow/`) the skills that take a bug fix or a new feature from
+       ticket to reviewed code.
+     - [All skills →](`/skills/`) every skill on one page, group by group.
+
+## 20. Core principles page (2026-12-29)
+
+- Page `/core-principles/`, title `Core principles · agent-toolkit`; meta description `The six
+  ideas behind every agent-toolkit skill, from a sharp context window to a human in the loop, and
+  why it is a toolkit, not a framework.` No demo. In `llms.txt` after Getting started.
+- h1 `Core principles`, h2 `Core ideas behind every skill`; intro (muted): Every skill in the
+  toolkit follows the same six ideas. This page explains each one and names the skills that apply
+  it.
+- One section per idea, from `src/data/principles.ts`: the §3 name as h2, its paragraphs (muted,
+  skill names linked), the muted label `In the toolkit` over its skills as chips linking their
+  pages, then its article link (mono blue, new tab) where §3 has one:
+  1. Keep the context window sharp
+     - An agent reasons best in the first part of its context window, and its answers get worse well
+       before the window is full. Much of that first part is often used up before you even type:
+       governing docs like AGENTS.md, skill descriptions, MCP server instructions and auto-loaded
+       memory all load at startup.
+     - So every skill in the toolkit does one job, and loads only the instructions that job needs.
+       /compact-skill-creator and /compact-docs-writer keep your own skills and governing docs just
+       as compact. /context-checkup checks what auto-loads into every session and suggests how to
+       optimize it. /memory-doctor moves what your agent saved in its memory to a place you control,
+       or archives it.
+     - In the toolkit: context-checkup · memory-doctor · compact-skill-creator · compact-docs-writer
+     - Link: [Read "Keep your AI agent's context window sharp"
+       →](https://medium.com/engineering-in-the-age-of-ai/keep-your-ai-agents-context-window-sharp-7255d83a8949)
+  2. Offload to files, pick up fresh
+     - The longer a session runs, the more the agent loses focus. So the toolkit splits a task into
+       phases. Each phase saves its result to a Markdown file, and a fresh session picks that file
+       up with a clean context.
+     - /refine-ticket saves the requirements in REQUIREMENTS.md, /create-implementation-plan turns
+       them into PLAN.md, and /handover writes your PR description into HANDOVER.md. Before the next
+       phase starts, /harden-artifact can check the requirements or the plan in a fresh session.
+     - The same idea works outside the task workflow. /prepare-prompt writes the prompt that hands
+       your work to a new session, and /ensure-self-contained-doc makes sure a document holds
+       everything a fresh session needs.
+     - The thinking is saved separately from the code. If the implementation goes wrong, you throw
+       it away and restart from PLAN.md, which you can adjust first.
+     - In the toolkit: refine-ticket · create-implementation-plan · handover · harden-artifact ·
+       prepare-prompt · ensure-self-contained-doc
+     - Link: [Read "The Refine-Plan-Act-Consolidate pattern for agentic engineering"
+       →](https://medium.com/engineering-in-the-age-of-ai/the-refine-plan-act-pattern-for-agentic-ai-coding-59ee013e4427)
+  3. Human in the loop
+     - The agent recommends, and you decide. A skill that changes something, such as your docs, your
+       memory or another skill, shows you the change first and waits for your go-ahead.
+     - You can only decide on what you understand. So the skills word their questions and
+       explanations with /explain-in-simple-language, to be clear on the first read.
+     - Code reviews work the same way. /refine-pr-review goes through the feedback on your PR with
+       you, comment by comment, and you make the call on each one. /maintainer-review posts nothing
+       without your go-ahead. /self-improve shows every edit to a skill or doc as a diff, and
+       applies it only when you approve.
+     - In the toolkit: explain-in-simple-language · refine-pr-review · maintainer-review ·
+       self-improve
+  4. Never guess
+     - When something is unclear, the agent never guesses. What the code can answer, the agent looks
+       up in the code. What only you can decide, it asks you, one question at a time, each with a
+       recommended answer.
+     - /refine-ticket and /create-implementation-plan both work this way: they read the code first,
+       settle the open decisions with you, and only then save the requirements or the plan. This way
+       you catch a wrong assumption in REQUIREMENTS.md, before any code is written.
+     - /grill-me brings the same interview to any plan, design or idea of yours.
+     - In the toolkit: grill-me · refine-ticket · create-implementation-plan
+  5. Agents learn from their own mistakes
+     - When you correct your agent, the lesson lasts only until the session ends. The next session
+       makes the same mistake again, unless the lesson is saved in a file the agent reads.
+     - /self-improve finds the skill, rule or doc behind the mistake and proposes a compact edit
+       that would have prevented it. Nothing changes until you approve the edit.
+     - Review findings become lessons the same way. /refine-pr-review and /self-review offer to save
+       the lesson behind a finding you accepted, and /extract-pr-review-rules collects the
+       conventions your reviewers enforce in their PR comments.
+     - The lessons go into files your team controls, such as project docs, skills and rules. So one
+       person's correction improves the agent for the whole team.
+     - In the toolkit: self-improve · extract-pr-review-rules · refine-pr-review · self-review
+     - Link: [Read "My approach to agentic skills"
+       →](https://medium.com/engineering-in-the-age-of-ai/my-approach-to-agentic-skills-e08dc6c0d1cd)
+  6. Versatile by design
+     - The toolkit was built while working across projects and teams with different tech stacks,
+       ticket trackers and levels of AI adoption. A tool that works in only one of them is useless
+       in the others, so every skill has to work in any project and with any agent.
+     - No skill is tied to one product. /fetch-ticket downloads a ticket from Jira, GitHub, Azure
+       DevOps or a similar tracker, and /fetch-pr-review collects the comments on your pull request
+       in the same way. /agentify-project sets up a project for whichever agents your team uses.
+     - It works for a team as well as for one person. With /use-conversational-language, the PR
+       comments and commit messages your agent drafts read as if you typed them, which matters in a
+       team where not everyone works with AI.
+     - In the toolkit: fetch-ticket · fetch-pr-review · agentify-project ·
+       use-conversational-language
+- Last section, h2 `A toolkit, not a framework` (`id="a-toolkit-not-a-framework"`): the §4 intro
+  and comparison panels, then (muted): With agent-toolkit you always know what loaded into your
+  agent's context, and why. In return you have to know your toolkit, and that starts with
+  installing only the parts you have checked yourself.
+
+## 21. Opinionated rules page (2026-12-29)
+
+- Page `/rules/`, title `Opinionated rules · agent-toolkit`; meta description `The opt-in rules of
+  agent-toolkit. A rule applies in every session, so you choose which ones to install: all with one
+  script, or one by one.` No demo. In `llms.txt` after the catalogue.
+- h1 `Opinionated rules`, h2 `Opt-in rules that apply in every session`; intro, three muted
+  paragraphs, commands as code chips:
+  1. A skill loads only when it's needed. A rule, once installed, loads into every session and
+     shapes every task your agent works on. That is why the rules are opt-in: `./install.sh`
+     leaves them out, and you choose the ones you want.
+  2. To get them all, run `./install-opinionated-rules.sh` in the agent-toolkit folder you cloned.
+     To get only some, link the rule files you want by hand. Link (mono blue, new tab, the
+     toolkit's `docs/install-rules.md`): How to install the rules →
+  3. The script puts the rules in a folder that your agent loads by itself at the start of every
+     session. Such a folder is mostly a Claude Code feature: with an agent that has none, only the
+     skills apply.
+- Rows, one per toolkit rule in toolkit order, the use-my-mothertongue snippet last: name link (to
+  the rule's block on its group page, else to its file on GitHub), muted line with its skill names
+  linked, `Read the rule →` only for a rule placed on a group page. Lines are in
+  `src/data/catalogue.ts`; a rule with none shows its frontmatter description, sanitized.
+
 Rule lines:
 
 | rule | line |
@@ -1349,31 +1543,24 @@ Rule lines:
 | write-simple-explanations | applies /explain-in-simple-language whenever the agent asks you a question, explains something, gives you a recap or writes a document people read, like a ticket review or test steps |
 | use-my-mothertongue | a rule you copy and fill in yourself: your agent talks to you in your own language, while everything it writes into the project stays in English |
 
-## 17. 404 page (2026-12-21)
+## 22. Docs sidebar (2026-12-29)
 
-- Title `Page not found · agent-toolkit`; meta description `This page does not exist. Go back to
-  the homepage, or look a skill up by name in the list of every skill and rule.`; not indexed.
-- h1 `Page not found`, h2 `There is nothing at this address`; line (muted): The page may have
-  moved, or the link was mistyped. These two pages lead to everything on the site:
-- Links (mono blue, same tab): [Go to the homepage →](`/`) ·
-  [Every skill and rule →](`/skills/`)
+On every page it lists; layout in `website.DESIGN.md`. Labels are written as below; CSS shows the
+section and phase titles in capitals. The entry of the current page is plain text, not a link.
 
-## 18. FAQ page (2026-12-21)
-
-- Page `/faq/`, title `FAQ · agent-toolkit`; meta description `Answers to the common questions
-  about agent-toolkit: what it is, which AI coding agents it works with, how to install it and
-  whether it is free.` Reached from the footer (§13). Also in `llms.txt` under `## FAQ`.
-- h1 `FAQ`; each question an h2, its answer muted, then its link (mono blue):
-  - What is agent-toolkit? A collection of small skills and opt-in rules for AI coding agents,
-    made by Engineering in the Age of AI. Each skill turns a repetitive daily task, like fetching
-    a ticket, planning a change or reviewing a PR, into something you start with one command,
-    while you keep making the decisions. You use only the parts you need, in any project and
-    tech stack.
-  - Which agents does it work with? It works with Claude Code, OpenCode, GitHub Copilot, Codex,
-    Kimi and others. The skills and rules are plain Markdown files, so nothing ties them to one
-    agent.
-  - How do I install it? Clone the repository and run `./install.sh`. The rules are opt-in and
-    install separately with `./install-opinionated-rules.sh`. You can also install with
-    agentwheel, skills.sh or the Claude Code plugin marketplace. Link: See the install options →
-    (`/#install`)
-  - Is it free? Yes, it is free and open source, released under the MIT license. Link (new tab): Browse the source on GitHub →
+- Start here: Getting started (`/getting-started/`) · Core principles (`/core-principles/`) · FAQ
+  (`/faq/`)
+- Skills: All skills (`/skills/`), then one group per §2b card under its kicker, linking its page
+  and folding its skills (bare names, each linking its skill page): Task workflow · PR reviews ·
+  Fresh eyes review · Context & memory · Skill & doc authoring · Talking to humans · Productivity.
+  Last, Miscellaneous (no page): the toolkit skills in no group, such as run-nx-checks.
+- Task workflow lists its skills under the phase titles of §5: Ticket (fetch-ticket,
+  attach-to-ticket) · Refine (refine-ticket, harden-artifact) · Plan (create-implementation-plan,
+  harden-artifact) · Act (split-plan-tasks, execute-plan-tasks) · Consolidate (self-review,
+  handover) · Any time (create-manual-test-instructions, review-ticket, verify-understanding,
+  check-ticket-implementation, ensure-self-contained-doc).
+- Rules: Opinionated rules (`/rules/`)
+- Bar under the nav below 1024px, closed: the entry's parent, `›`, the page. A page goes under its
+  section title (`Start here › Getting started`, `Skills › All skills`, `Skills › Task workflow`,
+  `Rules › Opinionated rules`), a skill under its home group (`Task workflow › refine-ticket`,
+  `Fresh eyes review › self-review`, `Miscellaneous › run-nx-checks`).

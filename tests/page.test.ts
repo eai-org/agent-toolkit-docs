@@ -1,15 +1,17 @@
 import { existsSync, readdirSync } from 'node:fs';
 import { describe, expect, test } from 'vitest';
-import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, SNIPPET, catalogueLine } from '../src/data/catalogue';
-import { GROUPS, siblingsOf } from '../src/data/groups';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_LINES, CATALOGUE_TITLE, SNIPPET, catalogueLine } from '../src/data/catalogue';
+import { DOCS } from '../src/data/docs';
+import { GROUPS, MISCELLANEOUS, siblingsOf, unplacedSkills } from '../src/data/groups';
 import { FAQ } from '../src/data/faq';
 import { AGENTS, PUBLISHER, REPO_URL, SITE_SENTENCE } from '../src/data/site';
 import { SKILL_PAGES } from '../src/data/skill-pages';
 import { demoText, readSpec } from '../src/lib/demo-text';
 import { namePattern } from '../src/lib/link-names';
 import { contentPaths } from '../src/lib/pages';
+import { sidebarPaths, sidebarTree } from '../src/lib/sidebar';
 import { GITHUB_BLOB, readToolkit, toolkitExpected } from '../src/lib/toolkit';
-import { agentWords, baseFrom, casts, escape, escapeRegExp, layoutPages, metaDescription, read } from './helpers';
+import { agentWords, baseFrom, casts, escape, escapeRegExp, layoutPages, metaDescription, read, sectionOf } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
@@ -95,13 +97,29 @@ d('homepage', () => {
     expect(html).not.toContain(WORKFLOW_ARTICLE);
   });
 
-  test('the rules block links the full list on /skills/', () => {
+  test('the rules block links the rules page', () => {
     const html = read('dist/index.html');
-    const href = `href="${baseFrom()}/skills/#rules"`;
-    expect(html).toContain(href);
-    const tag = html.slice(html.lastIndexOf('<a', html.indexOf(href)), html.indexOf('>', html.indexOf(href)));
+    const from = html.slice(html.indexOf('>Opinionated rules</div>'));
+    const section = from.slice(0, from.indexOf('</section>'));
+    const href = `href="${baseFrom()}/rules/"`;
+    expect(section).toContain(href);
+    const tag = section.slice(section.lastIndexOf('<a', section.indexOf(href)), section.indexOf('>', section.indexOf(href)));
     expect(tag).not.toContain('target=');
     expect(html).not.toContain('tree/main#rules');
+    expect(html).not.toContain('skills/#rules');
+  });
+
+  test('the principles and the philosophy each link the principles page once', () => {
+    const html = read('dist/index.html');
+    const href = new RegExp(`href="${escapeRegExp(baseFrom())}/core-principles/[^"]*"`, 'g');
+    for (const heading of ['Core ideas behind every skill', 'A toolkit, not a framework']) {
+      const section = sectionOf(html, heading);
+      expect(section, heading).toBeDefined();
+      expect(section!.match(href) ?? [], heading).toHaveLength(1);
+    }
+    expect(sectionOf(html, 'A toolkit, not a framework')).toContain(
+      `href="${baseFrom()}/core-principles/#a-toolkit-not-a-framework"`,
+    );
   });
 
   test('whats-inside points to the catalogue', () => {
@@ -109,7 +127,7 @@ d('homepage', () => {
     const from = html.slice(html.indexOf('id="whats-inside"'));
     const section = from.slice(0, from.indexOf('</section>'));
     expect(section).toContain('Looking for one skill by name?');
-    expect(section).toContain('Every skill and rule');
+    expect(section).toContain('>Every skill &rarr;</a>');
     expect(section).toContain(`href="${baseFrom()}/skills/"`);
   });
 
@@ -164,10 +182,13 @@ d('FAQ page', () => {
     }
   });
 
+  // from <main on: the top bar and the sidebar link some of the same pages
   test('links what its answers point to', () => {
+    const main = doc().slice(doc().indexOf('<main'));
     for (const { more } of FAQ.filter((x) => x.more)) {
-      expect(doc()).toContain(`href="${more!.internal ? baseFrom() : ''}${more!.href}"`);
+      expect(main).toContain(`href="${more!.internal ? baseFrom() : ''}${more!.href}"`);
     }
+    expect(main).toContain(`href="${baseFrom()}/getting-started/"`);
   });
 });
 
@@ -210,6 +231,9 @@ d('site-wide', () => {
     'dist/skills/index.html',
     'dist/404.html',
     'dist/faq/index.html',
+    'dist/rules/index.html',
+    'dist/getting-started/index.html',
+    'dist/core-principles/index.html',
     ...GROUPS.map((g) => `dist/${g.slug}/index.html`),
   ];
 
@@ -231,6 +255,16 @@ d('site-wide', () => {
       expect(read(p), p).toContain('class="theme-toggle');
       // the pre-paint read has to stay inline in <head>, a bundled script runs too late
       expect(read(p), p).toMatch(/<script>[^<]*localStorage\.getItem\('theme'\)/);
+    }
+  });
+
+  // an inline script in the body, like the sidebar's, runs before a stylesheet that is linked after it
+  test('every page links its stylesheets in the head', () => {
+    for (const p of layoutPages()) {
+      const html = read(p);
+      const links = [...html.matchAll(/<link rel="stylesheet"/g)].map((m) => m.index);
+      expect(links.length, p).toBeGreaterThan(0);
+      for (const at of links) expect(at, p).toBeLessThan(html.indexOf('<body'));
     }
   });
 
@@ -339,8 +373,20 @@ d('site-wide', () => {
     for (const p of layoutPages()) expect(read(p), p).toContain(`href="${baseFrom()}/about/"`);
   });
 
-  test('the nav reaches the catalogue from every page', () => {
-    for (const p of layoutPages()) expect(read(p), p).toContain(`href="${baseFrom()}/skills/"`);
+  test('the nav opens the docs from every page', () => {
+    const docs = new RegExp(`<a href="${escapeRegExp(baseFrom())}/getting-started/"[^>]*>Docs</a>`);
+    for (const p of layoutPages()) {
+      const html = read(p);
+      expect(html.slice(0, html.indexOf('</nav>')), p).toMatch(docs);
+    }
+  });
+
+  test('the homepage, the 404 page and every page with the sidebar link the catalogue', () => {
+    const paths = sidebarPaths(sidebarTree(readToolkit().skills.map((s) => s.name))).filter((path) => path !== 'skills/');
+    expect(paths.length).toBeGreaterThan(GROUPS.length);
+    for (const p of ['dist/index.html', 'dist/404.html', ...paths.map((path) => `dist/${path}index.html`)]) {
+      expect(read(p), p).toContain(`href="${baseFrom()}/skills/"`);
+    }
   });
 
   test('every page links the sitemap', () => {
@@ -446,6 +492,13 @@ d('sitemap', () => {
     expect(locs()).toEqual(paths.map((path) => `https://eai-org.github.io${baseFrom()}/${path}`));
   });
 
+  // the test above builds its list with contentPaths too, so it can't see a page that list lacks
+  test('lists every docs page', () => {
+    for (const { path } of Object.values(DOCS)) {
+      expect(locs(), path).toContain(`https://eai-org.github.io${baseFrom()}/${path}`);
+    }
+  });
+
   test('every listed page was built, and neither the 404 page nor a redirect is listed', () => {
     const root = `https://eai-org.github.io${baseFrom()}/`;
     for (const loc of locs()) {
@@ -486,6 +539,7 @@ d('old /conversational-language URL', () => {
 
 d('catalogue page', () => {
   const doc = () => read('dist/skills/index.html');
+  const main = () => doc().slice(doc().indexOf('<main'));
   const names = () => {
     const { skills, rules } = readToolkit();
     return { skills, rules };
@@ -496,72 +550,72 @@ d('catalogue page', () => {
   ];
 
   test('carries its title and meta description', () => {
-    expect(doc()).toContain('<title>Skills and rules · agent-toolkit</title>');
+    expect(doc()).toContain(`<title>${CATALOGUE_TITLE} · agent-toolkit</title>`);
     expect(doc()).toContain(`<meta name="description" content="${CATALOGUE_DESCRIPTION}">`);
   });
 
   test('has one h1, the heading and the intro', () => {
     const headings = [...doc().matchAll(/<h1[^>]*>([^<]*)<\/h1>/g)].map((m) => m[1]);
-    expect(headings).toEqual(['Skills and rules']);
-    expect(doc()).toContain('>Every skill and rule, on one page</h2>');
-    expect(doc()).toContain('Everything the toolkit ships: the skills group by group, then the opinionated rules.');
+    expect(headings).toEqual(['All skills']);
+    expect(doc()).toContain('>Every skill, on one page</h2>');
+    expect(doc()).toContain('Everything the toolkit ships as a skill, group by group.');
     expect(casts(doc())).toEqual([]);
   });
 
-  test('links every skill, rule and the snippet on GitHub', () => {
-    const { skills, rules } = names();
-    for (const s of skills) expect(doc(), s.name).toContain(`href="${GITHUB_BLOB}/skills/${s.name}/SKILL.md"`);
-    for (const r of rules) expect(doc(), r.name).toContain(`href="${GITHUB_BLOB}/rules/${r.name}.md"`);
-    expect(doc()).toContain(`href="${GITHUB_BLOB}/${SNIPPET.path}"`);
-    expect(doc()).toContain('id="rules"');
+  test('is about skills only: no title, heading or description mentions a rule', () => {
+    const title = doc().match(/<title>([^<]*)<\/title>/)![1];
+    const h1 = doc().match(/<h1[^>]*>([^<]*)<\/h1>/)![1];
+    const h2 = main().match(/<h2[^>]*>([^<]*)<\/h2>/)![1];
+    expect(h2).toBe('Every skill, on one page');
+    for (const text of [title, h1, h2, metaDescription(doc())!]) expect(text).not.toMatch(/rule/i);
   });
 
-  test('links every group, every skill to its page and every placed rule to its block', () => {
-    const { skills, rules } = names();
-    const known = new Set(rules.map((r) => r.name));
+  test('links every skill on GitHub', () => {
+    const { skills } = names();
+    for (const s of skills) expect(doc(), s.name).toContain(`href="${GITHUB_BLOB}/skills/${s.name}/SKILL.md"`);
+  });
+
+  test('keeps the old rules anchor once, on a line that links the rules page', () => {
+    const html = doc();
+    expect(html.split('id="rules"')).toHaveLength(2);
+    const from = html.lastIndexOf('<', html.indexOf('id="rules"'));
+    const tag = html.slice(from + 1).match(/^[a-z0-9]+/)![0];
+    const element = html.slice(from, html.indexOf(`</${tag}>`, from));
+    expect(element).toContain(`href="${baseFrom()}/rules/"`);
+  });
+
+  test('links every group and every skill to its page', () => {
+    const { skills } = names();
     for (const s of skills) {
       expect(doc(), s.name).toContain(
         `href="${baseFrom()}/skills/${s.name}/"><b class="sk">${s.name}</b>`,
       );
     }
-    for (const g of GROUPS) {
-      expect(doc(), g.slug).toContain(`href="${baseFrom()}/${g.slug}/"`);
-      for (const n of g.rules.filter((x) => known.has(x))) {
-        expect(doc(), n).toContain(`href="${baseFrom()}/${g.slug}/#${n}"`);
-        expect(read(`dist/${g.slug}/index.html`), n).toContain(`id="${n}"`);
-      }
-    }
+    for (const g of GROUPS) expect(main(), g.slug).toContain(`href="${baseFrom()}/${g.slug}/"`);
   });
 
-  test('shows every name once, rules only in the rules section', () => {
+  test('shows every skill once, and no row for a rule', () => {
     const { skills, rules } = names();
     const html = doc();
-    const rulesAt = html.indexOf('id="rules"');
-    for (const s of skills) {
-      const found = rowNames(html, s.name);
-      expect(found, s.name).toHaveLength(1);
-      expect(found[0].index!, s.name).toBeLessThan(rulesAt);
-    }
-    for (const n of [...rules.map((r) => r.name), SNIPPET.name]) {
-      const found = rowNames(html, n);
-      expect(found, n).toHaveLength(1);
-      expect(found[0].index!, n).toBeGreaterThan(rulesAt);
-    }
+    for (const s of skills) expect(rowNames(html, s.name), s.name).toHaveLength(1);
+    for (const n of [...rules.map((r) => r.name), SNIPPET.name]) expect(rowNames(html, n), n).toHaveLength(0);
+    for (const r of rules) expect(html, r.name).not.toContain(`href="${GITHUB_BLOB}/rules/${r.name}.md"`);
+    expect(html).not.toContain(`href="${GITHUB_BLOB}/${SNIPPET.path}"`);
   });
 
-  test('unplaced skills sit under Also in the toolkit', () => {
+  test(`unplaced skills sit under ${MISCELLANEOUS}`, () => {
     const { skills } = names();
-    const placed = new Set(GROUPS.flatMap((g) => g.skills));
-    const unplaced = skills.filter((s) => !placed.has(s.name));
-    const html = doc();
-    if (!unplaced.length) return expect(html).not.toContain('Also in the toolkit');
-    const from = html.indexOf('Also in the toolkit');
+    const unplaced = unplacedSkills(skills.map((s) => s.name));
+    const html = main();
+    const title = `>${MISCELLANEOUS}</div>`;
+    if (!unplaced.length) return expect(html).not.toContain(title);
+    const from = html.indexOf(title);
     const to = html.indexOf('id="rules"');
     expect(from).toBeGreaterThan(-1);
-    for (const s of unplaced) {
-      const at = rowNames(html, s.name)[0]?.index ?? -1;
-      expect(at, s.name).toBeGreaterThan(from);
-      expect(at, s.name).toBeLessThan(to);
+    for (const name of unplaced) {
+      const at = rowNames(html, name)[0]?.index ?? -1;
+      expect(at, name).toBeGreaterThan(from);
+      expect(at, name).toBeLessThan(to);
     }
   });
 
@@ -571,12 +625,9 @@ d('catalogue page', () => {
   });
 
   test('every row shows its line', () => {
-    const { skills, rules } = names();
+    const { skills } = names();
     // a line that names a skill holds a link, so compare the text without the tags
     const text = doc().replace(/<[^>]+>/g, '');
-    for (const i of [...skills, ...rules]) {
-      expect(text, i.name).toContain(escape(catalogueLine(i.name, i.description)));
-    }
-    expect(text).toContain(escape(SNIPPET.line));
+    for (const i of skills) expect(text, i.name).toContain(escape(catalogueLine(i.name, i.description)));
   });
 });

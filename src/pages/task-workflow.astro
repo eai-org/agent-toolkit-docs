@@ -10,8 +10,27 @@ import RpaFlow from '../components/RpaFlow.astro';
 import DemoPlayer from '../components/DemoPlayer.astro';
 import KeepGoing from '../components/KeepGoing.astro';
 import TerminalWindow from '../components/TerminalWindow.astro';
+import { WORKFLOW_SECTIONS } from '../data/workflow';
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name });
+const phase = (id: string, without: string[] = []) => {
+  const section = WORKFLOW_SECTIONS.find((s) => s.id === id)!;
+  return {
+    kicker: section.label,
+    rows: section.skills.filter((name) => !without.includes(name)).map((name) => ({
+      name,
+      page: `${base}/skills/${name}/`,
+      // a page can't repeat an id, so a skill under two phases keeps its anchor on the later one
+      id: WORKFLOW_SECTIONS.findLast((s) => s.skills.includes(name)) === section ? name : undefined,
+    })),
+  };
+};
+const ticket = phase('ticket');
+const refine = phase('refine');
+const plan = phase('plan');
+const act = phase('act');
+// the Consolidate text links self-review itself
+const consolidate = phase('consolidate', ['self-review']);
+const extra = phase('extra');
 ---
 <Base
   title="Task workflow · agent-toolkit"
@@ -37,25 +56,23 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
       sharp.
     </p>
   </PageHeader>
-  <PhaseHeading id="ticket" kicker="Ticket" color="muted" heading="Start from the ticket">
+  <PhaseHeading id="ticket" kicker={ticket.kicker} color="muted" heading="Start from the ticket">
     <ul class="bullets mt-4">
-      <CatalogueRow {...row('fetch-ticket')} />
-      <CatalogueRow {...row('attach-to-ticket')} />
+      {ticket.rows.map((row) => <CatalogueRow {...row} />)}
     </ul>
   </PhaseHeading>
-  <PhaseHeading id="refine" kicker="Refine" color="green" heading="Agree on what to build">
+  <PhaseHeading id="refine" kicker={refine.kicker} color="green" heading="Agree on what to build">
     <ul class="bullets mt-4">
-      <CatalogueRow {...row('refine-ticket')} />
+      {refine.rows.map((row) => <CatalogueRow {...row} />)}
     </ul>
   </PhaseHeading>
   <LeadDemo skill="refine-ticket" />
-  <PhaseHeading id="plan" kicker="Plan" color="blue" heading="Decide how to build it">
+  <PhaseHeading id="plan" kicker={plan.kicker} color="blue" heading="Decide how to build it">
     <ul class="bullets mt-4">
-      <CatalogueRow {...row('create-implementation-plan')} />
-      <CatalogueRow {...row('harden-artifact')} />
+      {plan.rows.map((row) => <CatalogueRow {...row} />)}
     </ul>
   </PhaseHeading>
-  <PhaseHeading id="act" kicker="Act" color="orange" heading="Build it">
+  <PhaseHeading id="act" kicker={act.kicker} color="orange" heading="Build it">
     <p class="text-muted mt-3">
       Execute the whole plan with a plain prompt, or split it into small tasks and review each one
       before the next starts.
@@ -73,29 +90,24 @@ const row = (name: string) => ({ name, page: `${base}/skills/${name}/`, id: name
     <div class="max-w-page mx-auto border-t border-border py-10">
       <div class="text-muted text-[13px] mb-3">Or one task at a time</div>
       <ul class="bullets">
-        <CatalogueRow {...row('split-plan-tasks')} />
-        <CatalogueRow {...row('execute-plan-tasks')} />
+        {act.rows.map((row) => <CatalogueRow {...row} />)}
       </ul>
     </div>
   </section>
-  <PhaseHeading id="consolidate" kicker="Consolidate" color="purple" heading="Review and hand over">
+  <PhaseHeading id="consolidate" kicker={consolidate.kicker} color="purple" heading="Review and hand over">
     <p id="fresh-eyes-review" class="text-muted mt-3">
       Before you hand the code over, run <SkillLink name="self-review" />: a sub-agent with a clean
       context reviews the changes and catches what the session that wrote them misses.
       <a class="more-link" href={`${base}/fresh-eyes-review/`}>See the fresh eyes review &rarr;</a>
     </p>
     <ul class="bullets mt-4">
-      <CatalogueRow {...row('handover')} />
+      {consolidate.rows.map((row) => <CatalogueRow {...row} />)}
     </ul>
   </PhaseHeading>
-  <PhaseHeading id="extra" kicker="Any time" color="muted" heading="Extra workflow skills">
+  <PhaseHeading id="extra" kicker={extra.kicker} color="muted" heading="Extra workflow skills">
     <p class="text-muted mt-3">Not part of the main flow, but useful when a task needs them.</p>
     <ul class="bullets mt-4">
-      <CatalogueRow {...row('create-manual-test-instructions')} />
-      <CatalogueRow {...row('review-ticket')} />
-      <CatalogueRow {...row('verify-understanding')} />
-      <CatalogueRow {...row('check-ticket-implementation')} />
-      <CatalogueRow {...row('ensure-self-contained-doc')} />
+      {extra.rows.map((row) => <CatalogueRow {...row} />)}
     </ul>
   </PhaseHeading>
   <SkillBlock name="plans-directory" color="green" rule level={3}>

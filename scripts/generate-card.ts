@@ -1,6 +1,6 @@
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { Resvg } from '@resvg/resvg-js';
-import { phaseOf } from '../src/data/workflow';
+import { phasesOf } from '../src/data/workflow';
 import { readToolkit } from '../src/lib/toolkit';
 import { skillCardSvg } from './lib/card';
 
@@ -15,6 +15,6 @@ const { skills } = readToolkit();
 rmSync('public/og', { recursive: true, force: true });
 mkdirSync('public/og', { recursive: true });
 for (const { name } of skills) {
-  writeFileSync(`public/og/${name}.png`, render(skillCardSvg(template, name, phaseOf(name) !== undefined)));
+  writeFileSync(`public/og/${name}.png`, render(skillCardSvg(template, name, phasesOf(name).length > 0)));
 }
 console.log(`public/og/ generated: ${skills.length} skill cards`);

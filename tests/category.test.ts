@@ -2,9 +2,9 @@ import { existsSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, test } from 'vitest';
 import { GROUPS, siblingsOf } from '../src/data/groups';
-import { RPAC } from '../src/data/workflow';
+import { RPAC, WORKFLOW_SECTIONS } from '../src/data/workflow';
 import { toolkitDir } from '../src/lib/toolkit';
-import { baseFrom, casts, read } from './helpers';
+import { baseFrom, casts, read, stageBox } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
@@ -160,7 +160,7 @@ d.each(categoryPages)('$slug page', ({ slug, title, description, pageTitle, head
     for (const sibling of siblingsOf(slug)) {
       expect(section, sibling.slug).toContain(`href="${baseFrom()}/${sibling.slug}/"`);
     }
-    expect(section).toContain('Every skill and rule');
+    expect(section).toContain('>Every skill &rarr;</a>');
     expect(section).toContain(`href="${baseFrom()}/skills/"`);
     expect(section).toContain(`href="${baseFrom()}/#whats-inside"`);
   });
@@ -186,6 +186,14 @@ d('task-workflow page', () => {
     expect(html).not.toContain('aria-current="step"');
   });
 
+  test('the Refine box of the strip names harden-artifact as the optional check', () => {
+    const box = stageBox(doc(), 'refine');
+    expect(box).toBeDefined();
+    expect(box).toContain('Optional:');
+    expect(box).toContain(`href="${baseFrom()}/skills/harden-artifact/"`);
+    expect(box).toContain('checks it with fresh eyes');
+  });
+
   test('the phase sections come in order, with Execute the plan inside Act', () => {
     const ORDER = ['ticket', 'refine', 'plan', 'act', 'execute-the-plan', 'consolidate', 'extra', 'plans-directory', 'workflow-band'];
     let pos = -1;
@@ -196,25 +204,33 @@ d('task-workflow page', () => {
     }
   });
 
-  test('every phase lists its skills between its heading and the next one', () => {
-    const PHASE_SKILLS: [string, string[]][] = [
-      ['ticket', ['fetch-ticket', 'attach-to-ticket']],
-      ['refine', ['refine-ticket']],
-      ['plan', ['create-implementation-plan', 'harden-artifact']],
-      ['act', ['split-plan-tasks', 'execute-plan-tasks']],
-      ['consolidate', ['handover']],
-      ['extra', [
-        'create-manual-test-instructions', 'review-ticket', 'verify-understanding',
-        'check-ticket-implementation', 'ensure-self-contained-doc',
-      ]],
-    ];
-    const html = doc();
+  // the name link of each row, which carries the anchor only on the last section that lists the skill
+  const sectionRows = (html: string) => {
     const at = (id: string) => html.indexOf(`<section id="${id}"`);
-    PHASE_SKILLS.forEach(([id, skills], i) => {
-      const end = i + 1 < PHASE_SKILLS.length ? at(PHASE_SKILLS[i + 1][0]) : at('plans-directory');
-      const rows = [...html.slice(at(id), end).matchAll(/<a id="([a-z0-9-]+)"/g)].map((m) => m[1]);
-      expect(rows, id).toEqual(skills);
+    return WORKFLOW_SECTIONS.map(({ id }, i) => {
+      const end = i + 1 < WORKFLOW_SECTIONS.length ? at(WORKFLOW_SECTIONS[i + 1].id) : at('plans-directory');
+      const links = html.slice(at(id), end)
+        .matchAll(/<a(?: id="[a-z0-9-]+")? class="text-blue no-underline hover:underline" href="[^"]*\/skills\/([a-z0-9-]+)\/">/g);
+      return [id, [...links].map((m) => m[1])] as [string, string[]];
     });
+  };
+
+  test('every phase lists the skills of its section between its heading and the next one', () => {
+    const rows = sectionRows(doc());
+    expect(rows).toEqual(
+      WORKFLOW_SECTIONS.map(({ id, skills }) => [id, id === 'consolidate' ? skills.filter((n) => n !== 'self-review') : skills]),
+    );
+    expect(Object.fromEntries(rows)).toMatchObject({
+      refine: ['refine-ticket', 'harden-artifact'],
+      plan: ['create-implementation-plan', 'harden-artifact'],
+    });
+  });
+
+  test('harden-artifact keeps one anchor, on its Plan row', () => {
+    const html = doc();
+    expect(html.split('id="harden-artifact"')).toHaveLength(2);
+    expect(html.indexOf('id="harden-artifact"')).toBeGreaterThan(html.indexOf('<section id="plan"'));
+    expect(html.indexOf('id="harden-artifact"')).toBeLessThan(html.indexOf('<section id="act"'));
   });
 
   test('the phase headings are h2 and the blocks under them h3', () => {

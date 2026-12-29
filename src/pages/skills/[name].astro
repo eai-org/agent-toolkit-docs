@@ -9,7 +9,7 @@ import SkillLink from '../../components/SkillLink.astro';
 import { CATALOGUE_LINES, catalogueLine, skillDescription } from '../../data/catalogue';
 import { GROUPS } from '../../data/groups';
 import { SKILL_PAGES } from '../../data/skill-pages';
-import { NEXT_STEP, phaseOf } from '../../data/workflow';
+import { NEXT_STEP, phasesOf } from '../../data/workflow';
 import { needsOf, usedBy } from '../../lib/relations';
 import { GITHUB_BLOB, readRequires, readToolkit } from '../../lib/toolkit';
 import { INSTALL_COMMAND } from '../../data/site';
@@ -52,7 +52,7 @@ const rulePage = (rule: string) => {
 
 const command = ['npx skills add eai-org/agent-toolkit --skill', name, ...needs].join(' ');
 const others = group ? group.skills.filter((n) => n !== name && skillByName.has(n)) : [];
-const phase = phaseOf(name);
+const phases = phasesOf(name);
 const next = NEXT_STEP[name];
 ---
 <Base title={`${name} · agent-toolkit`} description={skillDescription(name, description)} image={`/og/${name}.png`} back>
@@ -80,11 +80,11 @@ const next = NEXT_STEP[name];
       </p>
     </div>
   </section>
-  {phase && (
+  {phases.length > 0 && (
     <section class="px-6">
       <div class="max-w-page mx-auto border-t border-border py-10">
         <h2 class="text-xl font-bold mb-3">Where it fits in the task workflow</h2>
-        <RpaFlow current={phase} />
+        <RpaFlow current={phases} />
       </div>
     </section>
   )}
@@ -118,7 +118,7 @@ const next = NEXT_STEP[name];
         <code class="block flex-1 min-w-0 text-green overflow-x-auto whitespace-nowrap">{INSTALL_COMMAND}</code>
         <CopyButton text={INSTALL_COMMAND} />
       </div>
-      <p class="mt-3"><a class="more-link" href={`${base}/#install`}>Other ways to install &rarr;</a></p>
+      <p class="mt-3"><a class="more-link" href={`${base}/getting-started/#other-ways`}>Other ways to install &rarr;</a></p>
     </div>
   </section>
   <section class="px-6">

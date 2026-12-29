@@ -3,14 +3,24 @@ import { describe, expect, test } from 'vitest';
 import { CATALOGUE_LINES, skillDescription } from '../src/data/catalogue';
 import { GROUPS } from '../src/data/groups';
 import { SKILL_PAGES } from '../src/data/skill-pages';
-import { NEXT_STEP, RPAC, phaseOf } from '../src/data/workflow';
+import { NEXT_STEP, RPAC, phasesOf } from '../src/data/workflow';
 import { needsOf, usedBy } from '../src/lib/relations';
 import { GITHUB_BLOB, readRequires, readToolkit } from '../src/lib/toolkit';
 import { INSTALL_COMMAND } from '../src/data/site';
-import { agentWords, baseFrom, casts, escape, escapeAttr, metaDescription, read, sectionOf } from './helpers';
+import { agentWords, baseFrom, casts, escape, escapeAttr, metaDescription, read, sectionOf, stageBox } from './helpers';
 
 // per AGENTS.md the page checks only run when a build is present
 const d = existsSync('dist/index.html') ? describe : describe.skip;
+
+describe('workflow phases', () => {
+  test('harden-artifact belongs to Refine and Plan, every other workflow skill to one phase', () => {
+    expect(phasesOf('harden-artifact')).toEqual(['refine', 'plan']);
+    for (const name of new Set(RPAC.flatMap((p) => p.skills))) {
+      if (name !== 'harden-artifact') expect(phasesOf(name), name).toHaveLength(1);
+    }
+    expect(phasesOf('grill-me')).toEqual([]);
+  });
+});
 
 // vitest runs a skipped describe's body while collecting, so every read stays inside a test
 d('skill pages', () => {
@@ -45,7 +55,7 @@ d('skill pages', () => {
 
   test('every toolkit skill has a page, and /skills/ is still the catalogue', () => {
     eachSkill(() => {});
-    expect(read('dist/skills/index.html')).toContain('>Every skill and rule, on one page</h2>');
+    expect(read('dist/skills/index.html')).toContain('>Every skill, on one page</h2>');
   });
 
   test('the name is the only h1', () => {
@@ -108,7 +118,7 @@ d('skill pages', () => {
       expect(only, name).toBeDefined();
       expect(html.indexOf('>Install the whole toolkit'), name).toBeLessThan(html.indexOf('>Install only this skill'));
       expect(whole!.match(/<code[^>]*>([^<]*)<\/code>/)?.[1], name).toBe(escape(INSTALL_COMMAND));
-      expect(whole, name).toContain(`href="${base}/#install"`);
+      expect(whole, name).toContain(`href="${base}/getting-started/#other-ways"`);
       const command = ['npx skills add eai-org/agent-toolkit --skill', name, ...needsOf(name, requires.skills, known)].join(' ');
       expect(only!.match(/<code[^>]*>([^<]*)<\/code>/)?.[1], name).toBe(command);
       expect(only, name).not.toContain('# install');
@@ -217,20 +227,28 @@ d('skill pages', () => {
     }
   });
 
-  test('shows the flow strip exactly on the workflow skills, with their phase marked', () => {
+  test('shows the flow strip exactly on the workflow skills, with every phase of the skill marked', () => {
     eachSkill(({ name, html }) => {
-      const phase = phaseOf(name);
+      const phases = phasesOf(name);
       const boxes = [...html.matchAll(/<div class="stage [^"]*"( aria-current="step")?><a href="[^"]*\/task-workflow\/#([a-z]+)"/g)];
-      if (!phase) {
+      if (!phases.length) {
         expect(boxes, name).toEqual([]);
         expect(html, name).not.toContain('Where it fits in the task workflow');
         return;
       }
       expect(html, name).toContain('>Where it fits in the task workflow</h2>');
       expect(boxes.map((m) => m[2]), name).toEqual(RPAC.map((p) => p.phase));
-      expect(boxes.filter((m) => m[1]).map((m) => m[2]), name).toEqual([phase]);
-      expect(html.match(/aria-current="step"/g), name).toHaveLength(1);
+      expect(boxes.filter((m) => m[1]).map((m) => m[2]), name).toEqual(phases);
+      expect(html.match(/aria-current="step"/g), name).toHaveLength(phases.length);
     });
+  });
+
+  test('the Refine box of the strip names harden-artifact as the optional check', () => {
+    const box = stageBox(read(pagePath('fetch-ticket')), 'refine');
+    expect(box).toBeDefined();
+    expect(box).toContain('Optional:');
+    expect(box).toContain(`href="${baseFrom()}/skills/harden-artifact/"`);
+    expect(box).toContain('checks it with fresh eyes');
   });
 
   test('ends on a Next step link exactly when the workflow goes on', () => {

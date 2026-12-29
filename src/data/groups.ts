@@ -116,3 +116,12 @@ export function siblingsOf(slug: string): Group[] {
   if (i < 0) throw new Error(`unknown group: ${slug}`);
   return [GROUPS[(i + 1) % GROUPS.length], GROUPS[(i + 2) % GROUPS.length]];
 }
+
+/** the title over the toolkit skills that no group lists, in the sidebar and on /skills/ */
+export const MISCELLANEOUS = 'Miscellaneous';
+
+/** the given skill names that no group lists, in the order given */
+export function unplacedSkills(toolkitSkills: string[]): string[] {
+  const placed = new Set(GROUPS.flatMap((g) => g.skills));
+  return toolkitSkills.filter((name) => !placed.has(name));
+}

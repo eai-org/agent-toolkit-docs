@@ -2,36 +2,28 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CatalogueRow from '../components/CatalogueRow.astro';
-import { GROUPS } from '../data/groups';
-import { CATALOGUE_DESCRIPTION, CATALOGUE_TITLE, SNIPPET, catalogueLine } from '../data/catalogue';
+import { DOCS } from '../data/docs';
+import { GROUPS, MISCELLANEOUS, unplacedSkills } from '../data/groups';
+import { CATALOGUE_DESCRIPTION, CATALOGUE_TITLE, catalogueLine } from '../data/catalogue';
 import { GITHUB_BLOB, readToolkit } from '../lib/toolkit';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
-const { skills, rules } = readToolkit();
+const { skills } = readToolkit();
 const skillByName = new Map(skills.map((s) => [s.name, s]));
-
-const pageOf = new Map<string, string>();
-for (const g of GROUPS) for (const n of [...g.skills, ...g.rules]) pageOf.set(n, g.slug);
-const unplaced = skills.filter((s) => !pageOf.has(s.name));
+const unplaced = unplacedSkills(skills.map((s) => s.name)).map((name) => skillByName.get(name)!);
 
 const hue = {
   green: 'text-green', blue: 'text-blue', orange: 'text-orange',
   purple: 'text-purple', pink: 'text-pink',
 };
 const skillUrl = (name: string) => `${GITHUB_BLOB}/skills/${name}/SKILL.md`;
-const ruleUrl = (name: string) => `${GITHUB_BLOB}/rules/${name}.md`;
 const skillPage = (name: string) => `${base}/skills/${name}/`;
-const rulePage = (name: string) => {
-  const slug = pageOf.get(name);
-  return slug ? `${base}/${slug}/#${name}` : undefined;
-};
 ---
 <Base title={`${CATALOGUE_TITLE} · agent-toolkit`} description={CATALOGUE_DESCRIPTION} back>
-  <PageHeader title="Skills and rules" heading="Every skill and rule, on one page">
+  <PageHeader title={CATALOGUE_TITLE} heading="Every skill, on one page">
     <p class="text-muted">
-      Everything the toolkit ships: the skills group by group, then the opinionated rules. Pick a
-      name to open its page, or read its source on GitHub. The list is rebuilt from the toolkit
-      repo every night.
+      Everything the toolkit ships as a skill, group by group. Pick a name to open its page, or
+      read its source on GitHub. The list is rebuilt from the toolkit repo every night.
     </p>
   </PageHeader>
   {GROUPS.map((group) => (
@@ -53,7 +45,7 @@ const rulePage = (name: string) => {
   {unplaced.length > 0 && (
     <section class="px-6">
       <div class="max-w-page mx-auto border-t border-border py-10">
-        <div class="kicker text-text">Also in the toolkit</div>
+        <div class="kicker text-text">{MISCELLANEOUS}</div>
         <p class="text-muted">Skills that are not part of any group above.</p>
         <ul class="bullets my-4">
           {unplaced.map((s) => (
@@ -63,21 +55,12 @@ const rulePage = (name: string) => {
       </div>
     </section>
   )}
-  <section id="rules" class="px-6">
-    <div class="max-w-page mx-auto border-t border-border py-10">
-      <div class="kicker text-pink">Opinionated rules</div>
-      <p class="text-muted">
-        Rules load into every session, so they are opt-in and installed separately: get them
-        all with
-        <code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">./install-opinionated-rules.sh</code>
-        or pick only the ones you want.
+  <section class="px-6">
+    <div class="max-w-page mx-auto border-t border-border py-8">
+      <p id="rules" class="text-muted">
+        The opt-in rules have a page of their own:
+        <a class="more-link" href={`${base}/${DOCS.rules.path}`}>{DOCS.rules.title} &rarr;</a>
       </p>
-      <ul class="bullets my-4">
-        {rules.map((r) => (
-          <CatalogueRow rule name={r.name} line={catalogueLine(r.name, r.description)} github={ruleUrl(r.name)} page={rulePage(r.name)} />
-        ))}
-        <CatalogueRow name={SNIPPET.name} line={SNIPPET.line} github={`${GITHUB_BLOB}/${SNIPPET.path}`} />
-      </ul>
     </div>
   </section>
 </Base>

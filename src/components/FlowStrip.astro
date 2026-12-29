@@ -12,18 +12,20 @@ const color = {
   orange: 'text-orange', purple: 'text-purple', pink: 'text-pink',
 };
 ---
-<div class="flex flex-col items-stretch gap-1.5 my-4 lg:flex-row">
-  {steps.map((step, i) => (
-    <>
-      {i > 0 && (
-        <span class="self-center text-muted text-sm" aria-hidden="true">
-          <span class="max-lg:hidden">&rarr;</span><span class="lg:hidden">&darr;</span>
-        </span>
-      )}
-      <div class:list={['stage lg:flex-1 lg:basis-0', border[step.hue]]}>
-        <b class={color[step.hue]}>{step.title}</b>
-        <span><LinkedLine text={step.text} /></span>
-      </div>
-    </>
-  ))}
+<div class="@container my-4">
+  <div class="flex flex-col items-stretch gap-1.5 @4xl:flex-row">
+    {steps.map((step, i) => (
+      <>
+        {i > 0 && (
+          <span class="self-center text-muted text-sm" aria-hidden="true">
+            <span class="@max-4xl:hidden">&rarr;</span><span class="@4xl:hidden">&darr;</span>
+          </span>
+        )}
+        <div class:list={['stage @4xl:flex-1 @4xl:basis-0', border[step.hue]]}>
+          <b class={color[step.hue]}>{step.title}</b>
+          <span><LinkedLine text={step.text} /></span>
+        </div>
+      </>
+    ))}
+  </div>
 </div>
