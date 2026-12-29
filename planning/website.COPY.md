@@ -1522,7 +1522,7 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      To get only some, link the rule files you want by hand. Link (mono blue, new tab, the
      toolkit's `docs/install-rules.md`): How to install the rules →
   3. The script puts the rules in a folder that your agent loads by itself at the start of every
-     session. Such a folder is mostly a Claude Code feature: with an agent that has none, only the
+     session. Agent harnesses such as Claude Code have one. With an agent that has none, only the
      skills apply.
 - Rows, one per toolkit rule in toolkit order, the use-my-mothertongue snippet last: name link (to
   the rule's block on its group page, else to its file on GitHub), muted line with its skill names
