@@ -1404,13 +1404,15 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      You can also pick only the ones you want. Link (same tab): [See the opinionated rules
      →](`/rules/`)
   6. Other ways to install (`id="other-ways"`). Line: We recommend installing agent-toolkit with
-     `./install.sh`, but you can also use one of these alternatives: Then three bullets, each a mono
-     blue link (new tab, the three URLs of the §1 hero line) and a muted line:
+     `./install.sh`, but you can also use one of these alternatives: Then two bullets, each a mono
+     blue link (new tab, the URL of the §1 hero line) and a muted line:
      - skills.sh installs the skills with `npx skills add eai-org/agent-toolkit`. To install one
        skill alone, copy the command from that skill's page.
      - Claude Code plugin installs all the skills together from the plugin marketplace. You then
        type each skill as `/agent-toolkit:<skill>`.
-     - README holds the full install instructions.
+
+     Below the list (muted, README a mono blue link, new tab): The README holds the full install
+     instructions.
   7. Where to go next. Three bullets, each a mono blue link (same tab) and a muted line:
      - [Core principles →](`/core-principles/`) the six ideas behind every skill, and why this is
        a toolkit, not a framework.

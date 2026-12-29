@@ -333,8 +333,8 @@ no "Keep going". Titles and meta descriptions in `src/data/docs.ts` (`DOCS`), co
   install box of the skill pages; "Check that it works"; "Stay up to date" (the update hook, its
   two switches as code chips, a more-link to the toolkit's `docs/auto-update.md`); "Add the opt-in
   rules" (a more-link to `/rules/`); "Other ways to install" (`id="other-ways"`: a muted
-  intro line, then the hero's three links, from `INSTALL_DOCS` in `src/data/site.ts`, each with a
-  muted line); "Where to go next"
+  intro line, then the hero's three links, from `INSTALL_DOCS` in `src/data/site.ts`: two bullets,
+  each with a muted line, and the README in a muted line below them); "Where to go next"
   (three more-links, each with a muted line).
 - `/core-principles/`: one section per idea of `src/data/principles.ts`, which also feeds the
   homepage grid. Each holds its paragraphs with skill names linked, a muted `In the toolkit` label
