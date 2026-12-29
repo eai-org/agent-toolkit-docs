@@ -58,10 +58,10 @@ Demo window (traffic-light dots, two exchanges):
   `git clone https://github.com/eai-org/agent-toolkit.git && cd agent-toolkit && ./install.sh`
   (The sticky nav's install button anchors here from every page; the standalone "Get it" section
   was dropped.)
-- Below it (muted sans 13px, max 600px, added 2026-10-10): On Claude Code, the installer also adds a
-  hook that pulls the repo and reruns your install once a day, so your skills and rules stay up to
-  date. Turn it off with `./install.sh --no-auto-update`. (The command is an inline code chip, the
-  final period outside it.)
+- Below it (muted sans 13px, max 600px, added 2026-10-10): On agent harnesses such as
+  Claude Code, the installer also adds a hook that pulls the repo and reruns your install once a
+  day, so your skills and rules stay up to date. Turn it off with `./install.sh --no-auto-update`. (The
+  command is an inline code chip, the final period outside it.)
 - Below that, one mono line (added 2026-10-10, replaces the single 2026-07-27 link, Francesco's
   2026-10-10 decision): `Other ways to install:` muted, then four blue links, same tab:
   [agentwheel](https://github.com/eai-org/agent-toolkit/blob/main/docs/install-with-agentwheel.md) ·
@@ -1391,10 +1391,11 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      into your agent's skills folder, so the skills are available in all your projects.
   3. Check that it works. Start a new session and type `/`. The skills are now among the commands,
      for example /fetch-ticket and /explain-in-simple-language.
-  4. Stay up to date. On Claude Code, the installer also adds a hook, a command that runs when a
-     session starts. Once a day, the hook pulls the repo and reruns your install, so your skills
-     and rules stay up to date. Second paragraph: `./install.sh --no-auto-update` turns the hook
-     off, and the installer remembers your choice. `./install.sh --auto-update` turns it back on.
+  4. Stay up to date. On agent harnesses such as Claude Code, the installer also adds a hook, a
+     command that runs when a session starts. Once a day, the hook pulls the repo and
+     reruns your install, so your skills and rules stay up to date. Second paragraph:
+     `./install.sh --no-auto-update` turns the hook off, and the installer remembers your
+     choice. `./install.sh --auto-update` turns it back on.
      Link (new tab, the toolkit's `docs/auto-update.md`): How the daily update works, and how to
      set it up for other agents →
   5. Add the opt-in rules. A rule loads into every session and changes how your agent works on
