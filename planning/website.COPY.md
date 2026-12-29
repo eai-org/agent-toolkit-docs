@@ -1390,7 +1390,8 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      into your agent's skills folder, so the skills are available in all your projects. Keep
      the folder you cloned: the links point to the files in it.
   3. Check that it works. Start a new session and type `/`. The skills are now among the commands,
-     for example /fetch-ticket and /explain-in-simple-language.
+     for example /fetch-ticket and /explain-in-simple-language. Some agents use another key: in
+     Codex, type `$`.
   4. Stay up to date. On agent harnesses such as Claude Code, the installer also adds a hook, a
      command that runs when a session starts. Once a day, the hook pulls the repo and
      reruns your install, so your skills and rules stay up to date. Second paragraph:

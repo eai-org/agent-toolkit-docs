@@ -84,6 +84,7 @@ d('/getting-started/ page', () => {
     const install = sectionOf(doc(), 'Install with one command')!;
     expect(install.match(/<code[^>]*>([^<]*)<\/code>/)?.[1]).toBe(escape(INSTALL_COMMAND));
     expect(sectionOf(doc(), 'Check that it works')).toMatch(/<code[^>]*>\/<\/code>/);
+    expect(sectionOf(doc(), 'Check that it works')).toMatch(/<code[^>]*>\$<\/code>/);
     expect(sectionOf(doc(), 'Stay up to date')).toContain('./install.sh --no-auto-update');
     expect(sectionOf(doc(), 'Stay up to date')).toContain('./install.sh --auto-update');
     const rules = sectionOf(doc(), 'Add the opt-in rules')!;
