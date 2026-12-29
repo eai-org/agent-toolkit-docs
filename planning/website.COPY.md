@@ -1476,8 +1476,7 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      - /refine-ticket and /create-implementation-plan both work this way: they read the code first,
        settle the open decisions with you, and only then save the requirements or the plan. This way
        you catch a wrong assumption in REQUIREMENTS.md, before any code is written.
-     - /grill-me brings the same interview to any plan, design or idea of yours.
-     - In the toolkit: grill-me · refine-ticket · create-implementation-plan
+     - In the toolkit: refine-ticket · create-implementation-plan
   5. Agents learn from their own mistakes
      - When you correct your agent, the lesson lasts only until the session ends. The next session
        makes the same mistake again, unless the lesson is saved in a file the agent reads.

@@ -63,11 +63,10 @@ export const PRINCIPLES: Principle[] = [
   {
     name: 'Never guess',
     line: 'The agent reads the existing code first and asks you when in doubt.',
-    skills: ['grill-me', 'refine-ticket', 'create-implementation-plan'],
+    skills: ['refine-ticket', 'create-implementation-plan'],
     text: [
       'When something is unclear, the agent never guesses. What the code can answer, the agent looks up in the code. What only you can decide, it asks you, one question at a time, each with a recommended answer.',
       '/refine-ticket and /create-implementation-plan both work this way: they read the code first, settle the open decisions with you, and only then save the requirements or the plan. This way you catch a wrong assumption in REQUIREMENTS.md, before any code is written.',
-      '/grill-me brings the same interview to any plan, design or idea of yours.',
     ],
   },
   {
