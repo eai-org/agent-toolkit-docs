@@ -56,15 +56,17 @@ const phases = phasesOf(name);
 const next = NEXT_STEP[name];
 ---
 <Base title={`${name} · agent-toolkit`} description={skillDescription(name, description)} image={`/og/${name}.png`} back>
-  <section class="text-center px-6 pt-14 pb-10">
-    {group && (
-      <a href={`${base}/${group.slug}/`} class:list={['kicker inline-block no-underline hover:underline', hue[group.hue]]}>{group.kicker}</a>
-    )}
-    <h1 class="font-mono text-2xl sm:text-3xl md:text-4xl font-extrabold [overflow-wrap:anywhere]">{name}</h1>
-    <p class="max-w-[640px] mx-auto mt-3">
-      {entry?.chip && <Fragment><span class="chip font-mono text-[12px] font-bold">{entry.chip}</span>{' '}</Fragment>}
-      <span class="text-muted"><LinkedLine text={lineOf(name)} />{entry?.code && <Fragment>{' '}<code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">{entry.code}</code></Fragment>}</span>
-    </p>
+  <section class="px-6 pt-14 pb-8">
+    <div class="max-w-page mx-auto">
+      {group && (
+        <a href={`${base}/${group.slug}/`} class:list={['kicker inline-block no-underline hover:underline', hue[group.hue]]}>{group.kicker}</a>
+      )}
+      <h1 class="font-mono text-2xl sm:text-3xl md:text-4xl font-extrabold [overflow-wrap:anywhere]">{name}</h1>
+      {entry?.chip && <p class="mt-4"><span class="chip font-mono text-[12px] font-bold">{entry.chip}</span></p>}
+      <p class="mt-4 text-lg md:text-xl leading-snug md:leading-snug text-pretty first-letter:uppercase">
+        <LinkedLine text={lineOf(name)} />{entry?.code && <Fragment>{' '}<code class="font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap">{entry.code}</code></Fragment>}
+      </p>
+    </div>
   </section>
   <section class="px-6 pb-10">
     <div class="max-w-page mx-auto">
