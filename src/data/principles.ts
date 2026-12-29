@@ -57,7 +57,7 @@ export const PRINCIPLES: Principle[] = [
     line: 'The agent recommends, you decide. It explains each choice in plain words and waits for your go-ahead.',
     skills: ['explain-in-simple-language', 'refine-pr-review', 'maintainer-review', 'self-improve'],
     text: [
-      "The agent recommends, and you decide. A skill that changes something, such as your docs, your agent's memory or another skill, shows you the change first and waits for your go-ahead. /self-improve, for example, shows every edit to a skill or doc as a diff, and applies it only when you approve.",
+      "The agent recommends, and you decide. By default, a skill shows you the change before it edits a governing doc like AGENTS.md, your agent's memory or another skill, and waits for your go-ahead. /self-improve, for example, shows every edit to a skill or doc as a diff, and applies it only when you approve.",
       'You can only decide on what you understand, so the skills use /explain-in-simple-language to make their questions and explanations clear on the first read.',
       "Code reviews work the same way. /refine-pr-review goes through the feedback on your PR with you, comment by comment, and you make the call on each one. /maintainer-review reviews someone else's PR, and posts nothing without your go-ahead.",
     ],

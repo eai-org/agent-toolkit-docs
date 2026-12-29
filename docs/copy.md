@@ -41,7 +41,8 @@ the toolkit's `docs/core-philosophy.md`: no test compares them.
   their first five words.
 - One `<slot />`, where the page puts the demo under an `Example` h2.
 - h2s only where needed, in this order: `When to use it`, `How it works`, `What you get`, `Good to
-  know`, the slot, `Related skills`, `Credits`. Another one only for content none of them fits.
+  know`, the slot, `Related skills`, `Credits`. Another one only for content none of them fits,
+  like `What it comments on` on the review-code-assistant page.
 
 ## Skill names are links
 

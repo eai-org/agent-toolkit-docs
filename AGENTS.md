@@ -30,7 +30,8 @@ change. Task plans go in `planning/` (gitignored).
 
 Build and tests read the toolkit at `TOOLKIT_DIR`, default `../agent-toolkit`. In a git worktree
 that default points nowhere: set `TOOLKIT_DIR` to the `agent-toolkit` folder next to the main
-checkout, or the build fails and the tests skip their toolkit checks.
+checkout, or the build fails and the tests skip their toolkit checks. With `dist/` present or a
+wrong `TOOLKIT_DIR`, checks fail instead of skipping.
 
 ## Always
 

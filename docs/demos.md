@@ -4,8 +4,8 @@ Every demo is generated from `demos/specs/<nn>-<name>.yaml`; never edit or commi
 events a spec can hold are the `DemoEvent` type in `scripts/lib/cast.ts`.
 
 To add one: write the spec under the next free number, then name it in the skill's `demo` in
-`src/data/skill-pages.ts`, with the spec's `cols` and `rows`. A category page replays the demo of
-its leading skill through `LeadDemo`.
+`src/data/skill-pages.ts`, with the spec's `cols` and `rows` and a `label`, the demo's accessible
+name. A category page replays the demo of its leading skill through `LeadDemo`.
 
 - Realistic, but only what the skill really does: read its `SKILL.md` first, and end on its real
   hand-off (a muted `Next: ...`) only if it prints one.

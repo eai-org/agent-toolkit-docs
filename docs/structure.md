@@ -33,7 +33,7 @@ A rule goes in its category's `rules` and gets a block or bullet on that page. N
 
 A skill or rule name the site uses that the toolkit no longer has fails the tests, and with them
 the nightly deploy. After a rename in the toolkit, replace the old name everywhere in `src/`,
-`demos/specs/` and `tests/`, rename its text component, and add a redirect from
+`demos/specs/` and `tests/`. For a skill, also rename its text component and add a redirect from
 `/skills/<old-name>` to `/skills/<new-name>/` in `astro.config.mjs`, its target built on the base
 like the one there.
 
