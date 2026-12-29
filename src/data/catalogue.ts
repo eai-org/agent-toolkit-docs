@@ -21,12 +21,12 @@ export interface CatalogueLine {
 /** skills first, then rules */
 export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
   'agentify-project': {
-    line: 'gets your project ready for AI agents, whichever ones your team uses: a short AGENTS.md index, shared skills and the right gitignore entries, in a lean setup you can audit at any time',
+    line: 'gets your project ready for AI agents, whichever ones your team uses: it sets up a short AGENTS.md and shared skills, and can audit the setup at any time',
     meta: 'gets your project ready for AI agents, with one lean setup the whole team can share',
     desc: '552e2ad9',
   },
   'attach-to-ticket': {
-    line: 'saves a screenshot or file next to a fetched TICKET.md and references it there, or fills in an attachment /fetch-ticket could not download',
+    line: 'adds a screenshot or another file to a fetched TICKET.md, for example an attachment that /fetch-ticket could not download',
     meta: 'saves a screenshot or file next to a fetched TICKET.md and references it there',
     desc: '1dadadb0',
   },
@@ -44,7 +44,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'af377441',
   },
   'context-checkup': {
-    line: 'audits what auto-loads into your context window before you even type, and suggests reversible trims',
+    line: 'checks what auto-loads into your context window before you even type, and suggests what to cut, always in a way you can undo',
+    meta: 'checks what auto-loads into your context window before you even type, and suggests what to cut',
     desc: '02d5d186',
   },
   'create-implementation-plan': {
@@ -58,8 +59,8 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'bac11ee0',
   },
   'ensure-self-contained-doc': {
-    line: 'makes sure a document written for a fresh session stands on its own: a sub-agent with a clean context plans the work from it and reports what is missing, and the session that wrote it fills the gaps',
-    meta: 'makes sure a document you wrote for a fresh session stands on its own',
+    line: 'checks that a document written in your current session holds everything a fresh session needs to work from it, and fills in what is missing',
+    meta: 'makes sure a document holds everything a fresh session needs to work from it',
     desc: '75378cf1',
   },
   'execute-plan-tasks': {
@@ -73,7 +74,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'c5ee6174',
   },
   'extract-pr-review-rules': {
-    line: "lets your agent learn from a repo's PR review comments: it extracts the conventions your reviewers enforce and uses /self-improve to add the ones you approve to your project's docs",
+    line: "lets your agent learn from your reviewers: it collects the conventions they enforce in PR comments and adds the ones you approve to your project's docs",
     meta: 'collects the conventions reviewers enforce in PR comments and adds the ones you approve to your docs',
     desc: '87b58149',
   },
@@ -92,7 +93,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '1c3da5a6',
   },
   'generate-lessons': {
-    line: 'teaches you a new topic over many sessions: short HTML lessons in simple language, with diagrams and quizzes, saved in a workspace that keeps your goal and what you learned',
+    line: 'teaches you a new topic over many sessions: short HTML lessons in simple language, with diagrams and quizzes, each building on what you already learned',
     meta: 'teaches you a new topic over many sessions with short HTML lessons in simple language',
     desc: 'd5d04a67',
   },
@@ -102,18 +103,18 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '12b460c9',
   },
   handover: {
-    line: 'packages a finished change as a PR description ready to paste: what it does and why, the decisions worth knowing, where to look',
-    meta: 'packages a finished change as a PR description ready to paste, so reviewers get the decisions behind the diff',
+    line: 'writes the PR description for a finished change, ready to paste: what the change does and why, the decisions behind it and where the reviewer should look',
+    meta: 'writes the PR description for a finished change, so reviewers get the decisions behind the diff',
     desc: 'bbba69ab',
   },
   'harden-artifact': {
-    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket, the code and the related tickets in a fresh session, and you decide what to do with each finding that holds up',
+    line: 'checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session, and you decide what to do with each problem it finds',
     meta: 'checks a REQUIREMENTS.md or PLAN.md against the ticket and the code in a fresh session',
     desc: '5ff96054',
   },
   'maintainer-review': {
-    line: "reviews someone else's PR as the maintainer deciding whether it merges: every comment checked, every claim verified, nothing posted without your go-ahead",
-    meta: "reviews someone else's PR as the maintainer deciding whether it merges, posting nothing without your go-ahead",
+    line: "helps you decide whether to merge someone else's PR: it reviews the code, checks every comment on the PR and posts nothing without your go-ahead",
+    meta: "helps you decide whether to merge someone else's PR, and posts nothing without your go-ahead",
     desc: 'b104e8fb',
   },
   'memory-doctor': {
@@ -137,16 +138,16 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: 'cbb23048',
   },
   'review-code-assistant': {
-    line: 'prepares your review of a PR or branch: evidence-backed comments with file and line, nothing posted',
+    line: 'drafts comments for your review of a PR or branch, each with file, line and evidence, and never posts them',
     desc: '1215fe0d',
   },
   'review-ticket': {
-    line: 'tells you whether a ticket or a set of related tickets is ready to be picked up, and saves a feature walkthrough and the questions worth raising in a TICKET-REVIEW.md',
+    line: 'tells you whether a ticket or a set of related tickets is ready to be picked up, and saves a TICKET-REVIEW.md with a walkthrough of the feature and the questions worth raising',
     meta: 'tells you whether a ticket is ready to be picked up and lists the questions worth raising',
     desc: '8e0615be',
   },
   'run-nx-checks': {
-    line: 'formats, lints, type-checks, tests and builds the projects your change affects, fixes the failures that need no decision from you and reports the rest. Not on Nx? Leave it out with',
+    line: "formats, lints, type-checks, tests and builds the projects your change affects, fixes the failures that need no decision from you and reports the rest. If your repo doesn't use Nx, leave the skill out with",
     meta: 'formats, lints, type-checks, tests and builds the Nx projects your change affects and fixes the clear-cut failures',
     code: './install.sh --exclude run-nx-checks',
     chip: 'Nx workspaces only',
@@ -172,13 +173,13 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
     desc: '52f28dc4',
   },
   'verify-understanding': {
-    line: 'checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you from the TICKET-REVIEW.md',
+    line: 'checks that you understand a feature before you build it: you explain it in your own words, and the agent asks questions and corrects you, based on the TICKET-REVIEW.md that /review-ticket wrote',
     meta: 'has you explain a feature in your own words and corrects you before you build it',
     desc: '8870a683',
   },
 
   'compact-governing-docs': {
-    line: 'every edit to a skill or governing doc goes through /compact-skill-creator or /compact-docs-writer first',
+    line: 'the agent always uses /compact-skill-creator to write or edit a skill, and /compact-docs-writer for a governing doc like AGENTS.md, so both stay compact',
     desc: '37e708a6',
   },
   'git-read-only-by-default': {
@@ -223,7 +224,7 @@ export const CATALOGUE_LINES: Record<string, CatalogueLine> = {
 export const SNIPPET = {
   name: 'use-my-mothertongue',
   path: 'docs/use-my-mothertongue-rule.md',
-  line: 'a rule you copy and fill in yourself: your agent talks to you in your own language, while everything it writes into the project stays in English',
+  line: 'a rule you install by hand: copy it, fill in your language, and your agent talks to you in that language, while everything it writes into the project stays in English',
 };
 
 export const fingerprint = (description: string) =>

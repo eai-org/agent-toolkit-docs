@@ -2,13 +2,25 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Run it when your agent makes a mistake or doesn't behave the way you want. It finds the skill, doc
-  or check (a lint rule, for example) that should have prevented the mistake, or proposes a new one
-  if none fits. Then it shows you the lesson as a diff, and changes nothing until you approve.
+  When you correct your agent, the lesson usually lasts only until the session ends, and the next
+  session can make the same mistake again. Run this skill when your agent makes a mistake or doesn't
+  behave the way you want.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>You correct the agent as usual, then type <SkillLink name="self-improve" />.</li>
+  <li>The agent looks for what should have prevented the mistake: a skill, a doc such as your coding standards, or a check such as a lint rule. If none fits, it proposes a new one.</li>
+  <li>It shows you the change as a diff, and applies nothing until you approve.</li>
+</ol>
 <p class="text-muted">
-  Other skills use it too: <SkillLink name="memory-doctor" /> moves memory entries into the
-  right doc with it, and <SkillLink name="refine-pr-review" />,
-  <SkillLink name="self-review" /> and <SkillLink name="harden-artifact" /> offer it
-  when a review finding shows a lesson worth keeping.
+  The agent can also offer this on its own. When you correct it, it finishes your task first, then
+  asks if you want to save the lesson.
+</p>
+<slot />
+<h2>Related skills</h2>
+<p class="text-muted">
+  <SkillLink name="memory-doctor" /> uses this skill to move entries from your agent's memory into
+  the right doc, skill or rule. <SkillLink name="refine-pr-review" />,
+  <SkillLink name="self-review" /> and <SkillLink name="harden-artifact" /> offer it when a review
+  finding shows a lesson worth keeping.
 </p>

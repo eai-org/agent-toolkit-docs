@@ -355,6 +355,18 @@ pink demo replies, and the fresh-eyes-review copy Francesco worded himself (`web
 §7). A skill text never opens with the first five words of its catalogue line (tested), so the
 text adds to the line above it.
 
+Readability pass (2026-12-29, Francesco): the pages should read like proper documentation, friendly
+and easy, without cryptic AI-sounding sentences.
+
+- Skill texts got short parts under shared headings, with bullets and numbered steps in place of
+  dense paragraphs, and say what to type, when to use the skill and what comes out. The demo moved
+  under `Example`, before `Related skills`.
+- A change stays only where it beats the old text. Every reworded passage was compared with the old
+  one by a reviewer who did not know which was new, and the old wording came back wherever it was
+  better or as good.
+- The fresh-eyes-review copy was in scope this once, with Francesco's OK, for changes that clearly
+  help. The rule to ask him first stays.
+
 ## Marketing and measurement
 
 - Privacy-friendly, cookie-free analytics from day one: GoatCounter (decided in the design
@@ -365,13 +377,14 @@ text adds to the line above it.
   `SKILL.md` and the toolkit description; each rule with its description; the install commands;
   the FAQ questions and answers; the site's pages, FAQ and the three docs pages included.
 - Fixed sentence (2026-12-21): every page's footer says "agent-toolkit is a free, open-source
-  collection of skills and rules for AI coding agents such as Claude Code, OpenCode, GitHub Copilot,
-  Codex and Kimi, made by Engineering in the Age of AI." The agent names come from the
-  "Agent-agnostic" line of the toolkit's `docs/core-philosophy.md`, always as examples, never the
-  full list. That list appears only there, in the homepage's meta description and in the FAQ answer
-  about agents; naming one agent as a product (the Claude Code plugin in the install text) is fine
-  anywhere but a page title or a category or skill page description. No check keeps them in step
-  with the toolkit: reread that line when editing the sentence.
+  collection of skills and rules for AI coding agents". Shortened on 2026-12-29 (Francesco): a list
+  of agents at the bottom of every page looked ugly.
+- Agent names: they come from the "Agent-agnostic" line of the toolkit's
+  `docs/core-philosophy.md`, always as examples, never the full list. The list appears only in the
+  homepage's meta description and in the FAQ answer about agents; naming one agent as a product (the
+  Claude Code plugin in the install text) is fine anywhere but a page title or a category or skill
+  page description. No check keeps them in step with the toolkit: reread that line when editing
+  either.
 - Skill page meta description (2026-12-21): "<name> is an agent-toolkit skill that <meta or
   line>.", at most 160 characters, with a `meta` in `CATALOGUE_LINES` wherever the catalogue line
   does not complete that sentence or makes it too long. A skill with no entry gets "<name> is an

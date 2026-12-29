@@ -19,14 +19,24 @@ const { skills } = GROUPS.find((g) => g.slug === 'pr-review-assistants')!;
       AI helps developers push code faster, so there is more to review than ever. Code review has
       become the new bottleneck.
     </p>
+    <p class="text-muted mb-3">These skills assist you on both sides:</p>
+    <ul class="bullets text-muted mb-3">
+      <li>
+        <b>When others leave feedback on your PRs</b>, <SkillLink name="fetch-pr-review" /> saves
+        the comments to a file, and <SkillLink name="refine-pr-review" /> goes through them with
+        you, drafts the replies and lists the code changes you accept.
+      </li>
+      <li>
+        <b>When you review someone else's code</b>, <SkillLink name="review-code-assistant" />
+        suggests comments you can post, and <SkillLink name="maintainer-review" /> tells you whether
+        the PR is ready to merge.
+      </li>
+    </ul>
     <p class="text-muted">
-      These skills assist you on both sides: when <b>others leave feedback on your PRs</b>
-      (<SkillLink name="fetch-pr-review" />, <SkillLink name="refine-pr-review" />), and when
-      <b>you review someone else's code</b> (<SkillLink name="review-code-assistant" />,
-      <SkillLink name="maintainer-review" />). <SkillLink name="extract-pr-review-rules" /> turns
-      what your reviewers keep asking for into rules in your project's docs, for your agent to
-      follow. All five skills run locally and keep you in full control: the agent suggests, you decide, and
-      nothing reaches your teammates without your go-ahead.
+      <SkillLink name="extract-pr-review-rules" /> turns what your reviewers keep asking for into
+      rules in your project's docs, for your agent to follow. All five skills run locally and keep
+      you in full control: the agent suggests, you decide, and nothing reaches your teammates
+      without your go-ahead.
     </p>
   </PageHeader>
   <LeadDemo skill="refine-pr-review" />

@@ -15,7 +15,7 @@ const title = 'self-start font-bold no-underline hover:underline';
     <span class="arrow">&rarr;</span>
     <div class="stage border-blue" aria-current={step('plan')}><a href={section('plan')} class:list={[title, 'text-blue']}>Plan</a><span><SkillLink variant="file" name="create-implementation-plan" /> defines the <b>HOW</b> and outputs <b class="file">PLAN.md</b>. Optional: <SkillLink variant="file" name="harden-artifact" /> checks it with fresh eyes</span></div>
     <span class="arrow">&rarr;</span>
-    <div class="stage border-orange" aria-current={step('act')}><a href={section('act')} class:list={[title, 'text-orange']}>Act</a><span>a fresh session executes the plan, writing code and running checks. Or task by task with <SkillLink variant="file" name="split-plan-tasks" />, then <SkillLink variant="file" name="execute-plan-tasks" /></span></div>
+    <div class="stage border-orange" aria-current={step('act')}><a href={section('act')} class:list={[title, 'text-orange']}>Act</a><span>a fresh session executes the plan, writing code and running checks. Or <SkillLink variant="file" name="split-plan-tasks" /> breaks the plan into small tasks, and <SkillLink variant="file" name="execute-plan-tasks" /> implements them one at a time</span></div>
     <span class="arrow">&rarr;</span>
     <div class="stage border-purple" aria-current={step('consolidate')}><a href={section('consolidate')} class:list={[title, 'text-purple']}>Consolidate</a><span><SkillLink variant="file" name="self-review" /> checks the work with fresh eyes, then <SkillLink variant="file" name="handover" /> writes your PR description into <b class="file">HANDOVER.md</b></span></div>
   </div>

@@ -2,7 +2,7 @@ cols: 72
 rows: 9
 seed: 08-fetch-ticket
 events:
-  - input: https://yourproject.atlassian.net/browse/XX-1234
+  - input: https://github.com/yourorg/yourproject/issues/1234
     skill: /fetch-ticket
   - spinner: Downloading the ticket and its attachments…
   - output: Saved to 1234-users.TICKET.md, with its attachments and a list of linked tickets

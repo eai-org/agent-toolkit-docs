@@ -12,9 +12,9 @@
   type or see (`/create-implementation-plan`, `PR-REVIEW.md`), never an abstract stand-in ("the task
   workflow"), and show the same command in that skill's demo. Skill texts stop at what the reader
   needs to pick the skill; the mechanics stay behind the `Read the SKILL.md` link. The agents it
-  works with (Claude Code, Codex, ...) are listed only in the footer sentence (`src/data/site.ts`),
-  the homepage meta description and the FAQ answer about agents; no page title and no category,
-  skill or docs page (`DOCS`) description names one. The fresh-eyes-review copy in section 7 of
+  works with (Claude Code, Codex, ...) are listed only in the homepage meta description
+  (`src/data/site.ts`) and the FAQ answer about agents; no page title and no category, skill or docs
+  page (`DOCS`) description names one. The fresh-eyes-review copy in section 7 of
   `planning/website.COPY.md` (the `/fresh-eyes-review` page, `src/components/FreshEyesFlow.astro`,
   the skill's text) is Francesco's wording: ask him before rewording it.
 - Never guess a skill's behavior in copy or demo specs: read its `SKILL.md` in
@@ -30,6 +30,10 @@
   straight flow, while fresh-eyes-review reuses `src/components/FreshEyesFlow.astro`. An inline SVG
   is allowed only as `aria-hidden` decoration; never a script, an image file or an embed.
   `planning/website.DESIGN.md` lists the pages that have one, each with its reason.
+- A skill text holds one `<slot />`, where the page puts the demo under an `Example` h2. Its own
+  h2s, only where needed and in this order: `When to use it`, `How it works`, `What you get`,
+  `Good to know`, the slot, `Related skills`, `Credits`; another one only for content none of them
+  fits.
 - Category membership lives in the `skills` and `rules` arrays of `src/data/groups.ts` (skill rows
   and rule blocks or bullets, page order). The card count and the tests' link and rule-count checks
   derive from them; the per-page rows of `tests/category.test.ts` (title, description, headings,

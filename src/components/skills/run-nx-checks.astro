@@ -1,12 +1,17 @@
 <p class="text-muted">
   Run it before you commit, or ask for it in the prompt that executes your plan. Your uncommitted
-  edits count as part of the change. If the change affects too many projects, the
-  skill skips type-checking, tests and the build, and lists those projects so you can run it again
-  on a single one.
+  edits count as part of the change. At the end, you get a report with the result of every target,
+  every failure that is still open and every file the skill changed.
 </p>
+<h2>What it fixes</h2>
 <p class="text-muted">
-  It fixes only the failures that need no decision from you, like an auto-fixable lint error
-  or a missing import, then runs the step again. A failing test that may have found a real bug
-  stays as it is, so you can decide what to do. The final report covers every target, every
-  failure it left open and every file it changed.
+  The skill fixes simple failures, like an auto-fixable lint error or a missing import, then runs
+  the failed step again. A failing test that may have found a real bug stays as it is, so you can
+  decide what to do.
 </p>
+<h2>Good to know</h2>
+<ul class="bullets">
+  <li><b>One project only.</b> <span class="text-muted">Type its name after the command, for example <b class="sk">/run-nx-checks users-data</b>.</span></li>
+  <li><b>Large changes.</b> <span class="text-muted">If your change affects too many projects, for example more than 20 after an edit to a library they all use, the skill skips type-checking, tests and the build. It lists those projects, so you can run it again on a single one.</span></li>
+</ul>
+<slot />

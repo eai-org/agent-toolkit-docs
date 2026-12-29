@@ -3,12 +3,20 @@ import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
   Every session starts by loading your instruction files (CLAUDE.md, AGENTS.md and what they
-  import), skill descriptions, MCP servers and the memory index. This skill measures what each one
-  costs in tokens, then lists possible trims, starting with those that save the most and are
-  easiest to undo. It changes nothing without your approval.
+  import, plus your rules), skill descriptions, MCP servers and the memory index (MEMORY.md). All of
+  it takes up space in the context window, even when your task doesn't need it. Type
+  <SkillLink name="context-checkup" />, and the agent measures each part, so you can decide what is
+  worth keeping. It changes nothing without your approval.
 </p>
+<h2>What you get</h2>
+<ul class="bullets">
+  <li><b>A table of sizes.</b> <span class="text-muted">It shows roughly how many tokens each part costs, and whether it matters for your work.</span></li>
+  <li><b>A list of possible trims.</b> <span class="text-muted">A trim can be, for example, disabling an MCP server you don't use. The list starts with the trims that save the most and are easiest to undo. For each one, you see the exact edit, the rough savings and how to undo it.</span></li>
+</ul>
+<slot />
+<h2>Related skills</h2>
 <p class="text-muted">
-  When a trim is a job for another skill, it tells you which: <SkillLink name="agentify-project" />
-  for an AGENTS.md or CLAUDE.md that grew too long, <SkillLink name="memory-doctor" /> for a long
-  memory index.
+  When a trim is a job for another skill, the agent tells you which:
+  <SkillLink name="agentify-project" /> for an AGENTS.md or CLAUDE.md that grew too long,
+  <SkillLink name="memory-doctor" /> for a long memory index.
 </p>

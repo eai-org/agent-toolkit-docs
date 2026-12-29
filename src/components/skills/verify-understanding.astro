@@ -2,15 +2,24 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  Most skills in the toolkit write files for the next agent session. This one is for you. Run
-  it on the <b class="sk">TICKET-REVIEW.md</b> that <SkillLink name="review-ticket" /> wrote,
-  right after the review, or days later, just before you start coding. It asks you to explain the
-  feature in your own words: who uses it, what they see and do, why it exists, and what each
-  ticket adds. Then it asks about one weak spot at a time and corrects you, using only the
-  review and the tickets. When they don't settle a point, it says so instead of making up an
-  answer. Think of it as the last chat with your product owner before development starts.
+  Skills like <SkillLink name="refine-ticket" /> and
+  <SkillLink name="create-implementation-plan" /> write files for the next agent session. This one
+  is for you. Think of it as the last chat with your product owner before development starts.
 </p>
+<h2>When to use it</h2>
 <p class="text-muted">
-  It writes no files. At the end it gives you the
-  <SkillLink name="refine-ticket" /> command for each ticket.
+  Run it on the <b class="sk">TICKET-REVIEW.md</b> that <SkillLink name="review-ticket" /> wrote,
+  right after the review or days later, just before you start coding. If you only have a ticket, run
+  <SkillLink name="review-ticket" /> first.
 </p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>The agent asks you to explain the feature in your own words: who uses it, what they see and do, why it exists, and what each ticket adds.</li>
+  <li>Then it asks about the weak spots in your explanation, one at a time, and corrects you, using only the review and the tickets. If they leave a question open, the agent says so instead of making up an answer.</li>
+  <li>At the end it tells you what is still missing or unclear, and gives you the <SkillLink name="refine-ticket" /> command for each ticket you haven't refined yet.</li>
+</ol>
+<p class="text-muted">
+  The conversation is about what the feature does for its users, so the agent won't ask you about
+  architecture or other code details. The skill writes no files.
+</p>
+<slot />

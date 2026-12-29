@@ -204,8 +204,9 @@ the muted label `Or one task at a time` over the split-plan-tasks and execute-pl
 Consolidate, opening on one muted sentence that links self-review, with an inline
 `See the fresh eyes review →` more-link to `/fresh-eyes-review/` (same tab); "Extra workflow
 skills" (kicker `Any time`, muted), followed by the plans-directory rule block (mono h3); the
-workflow band section (`id="workflow-band"`, kicker `Add-on`, muted, h2 `The workflow band`): two
-muted paragraphs, a static figure, then a 13px muted credit line. The figure is a `TerminalWindow` (`max-w-demo`, left-aligned) holding plain
+workflow band section (`id="workflow-band"`, kicker `Add-on`, muted, h2 `The workflow band`): a
+muted paragraph, one bullet per row of the band, a muted paragraph, a static figure, then a 13px
+muted credit line. The figure is a `TerminalWindow` (`max-w-demo`, left-aligned) holding plain
 HTML in `text-text` (the terminal is always dark, so its text color must resolve inside it),
 `role="img"` with an `aria-label`, no cast: two `<code>` flex rows that wrap on narrow
 screens, as `band.tsx` lays them out. Row 1: orange `◆`, bold `RPAC`, the steps `☑ ticket ─
@@ -216,8 +217,8 @@ never render as emoji. The article link follows the band section.
 
 /skills-docs-authoring deviations (2026-08-02; each rule bullet carries `id="<rule-name>"`): the page-level article link renders in the intro
 as a more-link line instead of a closing block, and a compact rules subsection sits before the
-Keep-going footer — sans-serif h2, muted intro, bulleted mono rule names, each with its own
-`Read the rule →` link.
+Keep-going footer — sans-serif h2, muted intro ending on a more-link to `/rules/`, bulleted mono
+rule names, each with its own `Read the rule →` link.
 
 /fresh-eyes-review deviations (revamp 2026-08-14, diagram reshaped to the user's sketch
 2026-08-15): a round-trip flow diagram closing the intro (`FreshEyesFlow.astro`): one tall
@@ -233,9 +234,9 @@ texts at roughly 3-4 line breaks, per user 2026-08-15) and a taller 900/210 in a
 where the wrapped texts need the room (the SVG viewBox stays
 900x175 and stretches, which shifts the arrow angles a couple of degrees there); below md
 it swaps for three stacked boxes (the judging text as its own Authoring session box) with
-centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows when it stacks). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as the closing part of its text: no heading, its first paragraph opens with the bold lead-in "More than a code reviewer."
+centered `↓ label` lines between them (unlike the RPAC strip, which hides its arrows when it stacks). The `/fresh-eyes-review` command in the Authoring session box links the skill page. The "More than a code reviewer" part moved to the fresh-eyes-review skill page (2026-12-21), as a part of its text with an h2 of its own (2026-12-29).
 
-/talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations that are easy to follow" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply both skills automatically" and a muted line, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
+/talking-to-humans deviations (2026-10-10, rows 2026-12-21): no lead demo and no single skill list. Two subsections (hairline, sans-serif h2, muted intro), each closing on the row of its skill: "Texts that go out under your name" (use-conversational-language), then "Explanations that are easy to follow" (explain-in-simple-language), whose two-paragraph intro closes on the inline new-tab "Get the use-my-mothertongue rule →" more-link. Then a section with the sans-serif h2 "Rules that apply both skills automatically" and a muted paragraph ending on a more-link to `/rules/`, followed by the three rule blocks (mono h3). No page-level closing link: the voice article link sits on the use-conversational-language skill page.
 
 /productivity (2026-12-21): the plain shape, with no lead demo, no rules and no article link.
 
@@ -248,9 +249,12 @@ shell with the back-arrow wordmark. In order, a part left out when it has nothin
    skill in no category); the skill name as the only h1, mono, `text-2xl` on phones up to
    `text-4xl` from `md`, breaking anywhere so the longest name fits a phone; the muted catalogue
    line, with its chip before and its inline-code command after when it has them.
-2. Text: the skill's hand-written component in a `.skill-text` wrapper, muted paragraphs; on five
-   pages a diagram follows the paragraph that explains the hand-over (Diagrams, below).
-3. Demo, when the skill has one.
+2. Text: the skill's hand-written component in a `.skill-text` wrapper. A muted intro, then h2
+   parts (2026-12-29; names and order in `AGENTS.md`): muted paragraphs, `.bullets` with a bold
+   lead and a muted detail, `.steps` (numbered) for what happens in sequence. On five pages a
+   diagram opens `How it works` (Diagrams, below).
+3. Demo, when the skill has one: under the h2 `Example`, inside the text at its `<slot />`, so
+   `Related skills` and `Credits` come after it.
 4. Link row: mono `Read the SKILL.md →` (GitHub, new tab), then the skill's article or source
    links (new tab; an internal one same tab).
 5. `Where it fits in the task workflow` (h2), for the 8 skills on the main path only: the flow strip
@@ -283,11 +287,11 @@ an embed. Five pages have one, where the point is who hands what to whom:
   authoring and the reviewing session is the skill itself.
 - self-review: your session, the reviewer, your session again, `SELF-REVIEW.md`. The reviewer
   gets the branch and a goal summary, not the plan, and the report ends in the PR.
-- harden-artifact: the document, the fresh reviewer, your session, you, the next phase. Three
+- harden-artifact: the document, the fresh reviewer, the fresh session, you, the next phase. Three
   parties act in turn: the reviewer finds, the session tries to disprove, you decide.
-- ensure-self-contained-doc: the writing session, the fresh reader, its report, the writing
-  session again. The reader cannot open the document's sources unless the document links to
-  them, and only the writing session can fill the gaps.
+- ensure-self-contained-doc: your session, the fresh reader, its report, your session again. The
+  reader does not read the document's sources unless the document links to them, and only the
+  session that wrote it can fill the gaps.
 - execute-plan-tasks: `PLAN.md`, a fresh session, you, the next fresh session. One task per
   session, with your review and commit between two tasks.
 
@@ -333,18 +337,18 @@ no "Keep going". Titles and meta descriptions in `src/data/docs.ts` (`DOCS`), co
 - `/getting-started/`, seven sections: "What is agent-toolkit?" (the FAQ answer read from
   `src/data/faq.ts`, then a skill and a rule as two bullets, bold lead plus muted detail); the
   install box of the skill pages; "Check that it works"; "Stay up to date" (the update hook, its
-  two switches as code chips, a more-link to the toolkit's `docs/auto-update.md`); "Add the opt-in
-  rules" (a more-link to `/rules/`); "Other ways to install" (`id="other-ways"`: a muted
-  intro line, then the hero's three links, from `INSTALL_DOCS` in `src/data/site.ts`: two bullets,
-  each with a muted line, and the README in a muted line below them); "Where to go next"
-  (three more-links, each with a muted line).
+  two switches as code chips, how to update by hand, a more-link to the toolkit's
+  `docs/auto-update.md`); "Add the opt-in rules" (a more-link to `/rules/`); "Other ways to install"
+  (`id="other-ways"`: a muted intro line, then the hero's three links, from `INSTALL_DOCS` in
+  `src/data/site.ts`: two bullets, each with a muted line, and the README in a muted line below
+  them); "Where to go next" (three more-links, each with a muted line).
 - `/core-principles/`: one section per idea of `src/data/principles.ts`, which also feeds the
-  homepage grid. Each holds its paragraphs with skill names linked, a muted `In the toolkit` label
-  over its skills as chips (the look of the skill pages' "More in" chips) and, for the three ideas
-  the homepage ties to an article, a new-tab `Read "<article title>" →` more-link. Then "A
-  toolkit, not a framework" (`id="a-toolkit-not-a-framework"`): the homepage's intro and
-  comparison panels (`FrameworkComparison.astro`, shared with the homepage) and a muted paragraph
-  on the trade-off.
+  homepage grid. Each holds its paragraphs with skill names linked, a muted `Skills that apply this
+  idea` label over its skills as chips (the look of the skill pages' "More in" chips) and, for the
+  three ideas the homepage ties to an article, a new-tab `Read "<article title>" →` more-link. Then
+  "A toolkit, not a framework" (`id="a-toolkit-not-a-framework"`): the homepage's intro and
+  comparison panels (`FrameworkComparison.astro`, shared with the homepage) and a muted paragraph on
+  the trade-off.
 - `/rules/`: three muted intro paragraphs (why rules are opt-in; the install script as a code
   chip, with a new-tab more-link to the toolkit's `docs/install-rules.md`; which agents load
   rules), then one hairline section of `CatalogueRow.astro` rows: every toolkit rule in toolkit

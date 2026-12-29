@@ -9,23 +9,36 @@ const steps = [
 ] as const;
 ---
 <p class="text-muted">
-  The sub-agent looks for anything that would block the merge. It also checks the
+  The session that wrote a change can easily miss its own mistakes. The sub-agent sees your branch
+  for the first time, and it looks for anything that would block the merge. It also checks the
   changes against your project's own docs (contributing guide, code style) and looks for
   leftovers like debug prints and stray TODOs.
 </p>
+<h2>How it works</h2>
 <FlowStrip steps={[...steps]} />
 <p class="text-muted">
-  You go through the findings one at a time, each with a recommended answer. A finding you dismiss
-  needs a reason a maintainer can follow. The agent applies the fixes you choose, and a new round then
-  checks those fixes and what they touch, not the whole branch again.
+  You go through the findings one at a time, and the agent recommends one of three answers for
+  each:
 </p>
+<ul class="bullets">
+  <li><b>Fix.</b> <span class="text-muted">The agent changes the code right away.</span></li>
+  <li><b>Dismiss.</b> <span class="text-muted">The code stays as it is. Your reason goes into the report, so it should make sense to a maintainer.</span></li>
+  <li><b>Defer.</b> <span class="text-muted">You take care of it outside this PR, for example in a follow-up ticket. The report says where.</span></li>
+</ul>
 <p class="text-muted">
-  The report shows your reviewers at a glance how many findings came up and what you did with them.
-  Nothing is committed or pushed for
-  you, and the PR description itself is a job for <SkillLink name="handover" />. Someone else's
-  PR? That is what <SkillLink name="maintainer-review" /> is for.
+  If anything was fixed, a new round of review checks the fixes and what they touch, not the whole
+  branch again.
 </p>
+<h2>What you get</h2>
 <p class="text-muted">
-  Working through a plan task by task? <SkillLink name="execute-plan-tasks" /> suggests it
-  whenever a group of tasks is ready to become a PR.
+  The <b class="sk">SELF-REVIEW.md</b> report shows your reviewers at a glance how many findings came
+  up and what you did with them. The agent doesn't commit or push anything unless you ask. It
+  doesn't run your build, lint or tests either, so run them before you push.
 </p>
+<slot />
+<h2>Related skills</h2>
+<ul class="bullets text-muted">
+  <li>To write the PR description, use <SkillLink name="handover" />.</li>
+  <li>To review someone else's PR, use <SkillLink name="maintainer-review" />.</li>
+  <li>If you work through a plan with <SkillLink name="execute-plan-tasks" />, the agent suggests this review whenever a group of tasks is ready to become a PR.</li>
+</ul>

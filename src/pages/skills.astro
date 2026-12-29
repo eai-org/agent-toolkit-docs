@@ -2,6 +2,7 @@
 import Base from '../layouts/Base.astro';
 import PageHeader from '../components/PageHeader.astro';
 import CatalogueRow from '../components/CatalogueRow.astro';
+import SkillLink from '../components/SkillLink.astro';
 import { DOCS } from '../data/docs';
 import { GROUPS, MISCELLANEOUS, unplacedSkills } from '../data/groups';
 import { CATALOGUE_DESCRIPTION, CATALOGUE_TITLE, catalogueLine } from '../data/catalogue';
@@ -21,9 +22,13 @@ const skillPage = (name: string) => `${base}/skills/${name}/`;
 ---
 <Base title={`${CATALOGUE_TITLE} · agent-toolkit`} description={CATALOGUE_DESCRIPTION} back>
   <PageHeader title={CATALOGUE_TITLE} heading="Every skill, on one page">
+    <p class="text-muted mb-3">
+      A skill is a set of instructions in a Markdown file. Your agent loads it when you type its
+      command, for example <SkillLink name="fetch-ticket" />, or when your task calls for it.
+    </p>
     <p class="text-muted">
-      Everything the toolkit ships as a skill, group by group. Pick a name to open its page, or
-      read its source on GitHub. The list is rebuilt from the toolkit repo every night.
+      The skills are listed below, group by group. Pick a name to open its page, or read its source
+      on GitHub. The list is rebuilt from the toolkit repo every night.
     </p>
   </PageHeader>
   {GROUPS.map((group) => (

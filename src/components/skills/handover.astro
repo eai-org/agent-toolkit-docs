@@ -1,12 +1,26 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
 <p class="text-muted">
-  A reviewer who sees only the diff has to reconstruct the reasoning behind it. Give this skill a
-  ticket id, or nothing for the current task. It collects the decisions made along the way from the
-  ticket, the planning files and the session itself, and compares the plan with the actual diff. It
-  never makes up a reason: when nothing explains a deviation from the plan, it asks you once, and if
-  there is still no answer, it flags the gap for the reviewer.
+  A reviewer who sees only the diff has to reconstruct the reasoning behind it. Run this skill on a
+  finished change, before you open the PR, and the reviewer will find that reasoning in the
+  description.
+</p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>You type <SkillLink name="handover" /> with a ticket id, or without one for the current task.</li>
+  <li>The agent collects the decisions made along the way from the ticket, the planning files (like <b class="sk">PLAN.md</b>) and the session itself.</li>
+  <li>It compares the plan with the actual diff. When the code differs from the plan and nothing says why, it asks you. If you don't know the reason either, the description says that it is missing: the agent never makes one up.</li>
+</ol>
+<h2>What you get</h2>
+<p class="text-muted">
+  The result is a <b class="sk">HANDOVER.md</b> with the PR title on the first line and the
+  description below it. Each decision comes with its reason and the place in the code where the
+  reviewer can see it. The description also says which files need a careful review and what is still
+  open.
 </p>
 <p class="text-muted">
-  The result is a <b class="sk">HANDOVER.md</b> with the PR title and the description, which also
-  says what is still open. If your repo has a PR template, the description follows it, and the skill
-  ticks only the boxes it can back up.
+  If your repo has a PR template, the agent fills it in. It ticks only the checkboxes it has evidence
+  for, and leaves the others blank. You open the PR and paste the description yourself.
 </p>
+<slot />

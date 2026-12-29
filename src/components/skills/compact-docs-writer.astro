@@ -1,6 +1,19 @@
+---
+import SkillLink from '../SkillLink.astro';
+---
 <p class="text-muted">
-  A doc like AGENTS.md loads into every session, so every extra word costs tokens
-  each time. Give this skill a doc your agents read again and again, or ask it for a new one. It
-  shows you the change as a diff, with the word count before and after, so you can check that
-  nothing was lost, and applies it only after your approval.
+  A doc like <b class="sk">AGENTS.md</b> loads into every session, so every extra word costs tokens
+  each time. This skill cuts repetition, filler words, and instructions your agent would follow
+  without being told. It shows you the change as a diff, with the word count before and after, so
+  you can check that nothing was lost. It applies the change only after your approval.
 </p>
+<h2>When to use it</h2>
+<p class="text-muted">
+  Give this skill a doc your agents read again and again, or ask it for a new one. There is no need
+  to run it on a plan, or on any other doc you throw away after the task.
+</p>
+<p class="text-muted">
+  For a <b class="sk">SKILL.md</b>, use <SkillLink name="compact-skill-creator" /> instead. It also
+  takes care of the parts that only a skill has, such as its description.
+</p>
+<slot />

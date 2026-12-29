@@ -2,14 +2,28 @@
 import SkillLink from '../SkillLink.astro';
 ---
 <p class="text-muted">
-  It first asks why you want to learn the topic and keeps your answer in a
-  <b class="sk">MISSION.md</b>, so every lesson serves your goal. Then it collects trusted
-  sources to teach from, so the lessons don't depend on what the model happens to remember.
+  Type <SkillLink name="generate-lessons" /> followed by what you want to learn, for example "reading
+  Postgres query plans". Each run writes one lesson, as a page you read in your browser.
+</p>
+<h2>How it works</h2>
+<ol class="steps text-muted">
+  <li>On the first run, the agent asks why you want to learn the topic and keeps your answer in a <b class="sk">MISSION.md</b>, so every lesson serves your goal.</li>
+  <li>Then it collects trusted sources to teach from, so the lessons don't depend on what the model happens to remember.</li>
+  <li>It writes the lesson, opens it for you if possible, and gives you the command to open it again.</li>
+  <li>For the next lesson, run the skill again. You can say what you want to learn, or let the agent choose based on how the last lesson went.</li>
+</ol>
+<h2>What you get</h2>
+<p class="text-muted">
+  The lessons are saved in a workspace folder, by default the one where you run the skill. The folder
+  also keeps your preferences and a record of what you learned, so the next lesson starts from what
+  you already know. For an unrelated topic, use a separate folder.
 </p>
 <p class="text-muted">
-  Each run writes one lesson and saves it in a workspace folder. The folder also keeps your
-  preferences and a record of what you learned, so the next lesson starts from what you already know.
+  When a lesson has something worth looking up again, the agent also writes a reference page for it,
+  such as a cheat sheet you can print.
 </p>
+<slot />
+<h2>Credits</h2>
 <p class="text-muted">
   This skill is adapted from the <b class="sk">teach</b> skill by
   <a class="more-link" target="_blank" rel="noopener" href="https://github.com/mattpocock">Matt Pocock</a>.

@@ -14,12 +14,12 @@ import SkillLink from './SkillLink.astro';
     </svg>
     <div class="stage border-orange absolute inset-y-0 left-0 w-[40%]">
       <b class="text-orange">Authoring session</b>
-      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
+      <span>The session that did the work (or has read the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
       <div class="mt-auto pt-1 text-muted text-[12px] leading-snug">Receives the findings from the reviewing session and judges them, recommending which ones to address.</div>
     </div>
     <div class="stage border-pink absolute right-0 top-1/2 w-[38%] -translate-y-1/2">
       <b class="text-pink">Reviewing session</b>
-      <span>A clean context: it sees the changes, has full access to the codebase, and gets a summary of the goal (or the TICKET). It never sees the authoring session's reasoning: no PLAN or similar docs.</span>
+      <span>A sub-agent with a clean context. It sees the changes, has full access to the codebase, and gets a summary of the goal (or the TICKET). It never sees the authoring session's reasoning: no PLAN or similar docs.</span>
     </div>
     <span class="absolute left-[51%] top-[23%] -translate-x-1/2 -translate-y-1/2 rotate-[7deg] text-[12px] text-muted">the changes and their goal</span>
     <span class="absolute left-[51%] top-[62%] -translate-x-1/2 -translate-y-1/2 -rotate-[7deg] text-[12px] text-muted">the findings</span>
@@ -27,12 +27,12 @@ import SkillLink from './SkillLink.astro';
   <div class="grid gap-1.5 md:hidden">
     <div class="stage border-orange">
       <b class="text-orange">Authoring session</b>
-      <span>The session that did the work (or has the reference: the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
+      <span>The session that did the work (or has read the TICKET, REQUIREMENTS, PLAN, etc.) and knows the goal. This is where you launch <SkillLink variant="file" name="fresh-eyes-review" />.</span>
     </div>
     <span class="text-center text-[12px] text-muted">&darr; the changes and their goal</span>
     <div class="stage border-pink">
       <b class="text-pink">Reviewing session</b>
-      <span>A clean context: it sees the changes, has full access to the codebase, and gets a summary of the goal (or the TICKET). It never sees the authoring session's reasoning: no PLAN or similar docs.</span>
+      <span>A sub-agent with a clean context. It sees the changes, has full access to the codebase, and gets a summary of the goal (or the TICKET). It never sees the authoring session's reasoning: no PLAN or similar docs.</span>
     </div>
     <span class="text-center text-[12px] text-muted">&darr; the findings</span>
     <div class="stage border-orange">

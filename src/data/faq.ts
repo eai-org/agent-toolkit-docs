@@ -15,11 +15,11 @@ export const FAQ: FaqEntry[] = [
   },
   {
     q: 'Which agents does it work with?',
-    a: `It works with ${AGENTS.join(', ')} and others. The skills and rules are plain Markdown files, so nothing ties them to one agent.`,
+    a: `It works with ${AGENTS.join(', ')} and others. The skills are plain Markdown files, so nothing ties them to one agent. The rules need an agent that loads a rules folder by itself, such as Claude Code.`,
   },
   {
     q: 'How do I install it?',
-    a: 'Clone the repository and run `./install.sh`. The rules are opt-in and install separately with `./install-opinionated-rules.sh`. You can also install with skills.sh or the Claude Code plugin marketplace.',
+    a: 'Clone the repository and run `./install.sh` to install the skills. The rules are opt-in and install separately with `./install-opinionated-rules.sh`. You can also install the skills with `npx skills add eai-org/agent-toolkit` or from the Claude Code plugin marketplace.',
     more: { label: 'See the install options', href: '/getting-started/', internal: true },
   },
   {
