@@ -90,8 +90,8 @@ export const PRINCIPLES: Principle[] = [
     line: 'Any project, any stack, team or solo.',
     skills: ['fetch-ticket', 'fetch-pr-review', 'agentify-project', 'use-conversational-language'],
     text: [
-      'The toolkit was built while working across projects and teams with different tech stacks, ticket trackers and levels of AI adoption. A tool that works in only one of them is useless in the others, so every skill has to work in any project and with any agent.',
-      'No skill is tied to one product. /fetch-ticket downloads a ticket from Jira, GitHub, Azure DevOps or a similar tracker, and /fetch-pr-review collects the comments on your pull request in the same way. /agentify-project sets up a project for whichever agents your team uses.',
+      'The toolkit was built while working across projects and teams with different tech stacks, ticket trackers and levels of AI adoption. A tool that works in only one of them is useless in the others, so the skills are built to work in any project and with any agent.',
+      'The same skill works with different products. /fetch-ticket downloads a ticket from Jira, GitHub, Azure DevOps or a similar tracker, and /fetch-pr-review collects the comments on your pull request in the same way. /agentify-project sets up a project for whichever agents your team uses.',
       'It works for a team as well as for one person. With /use-conversational-language, the PR comments and commit messages your agent drafts read as if you typed them, which matters in a team where not everyone works with AI.',
     ],
   },
