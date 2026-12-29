@@ -8,18 +8,19 @@ import { CATALOGUE_TITLE } from '../data/catalogue';
 import { DOCS } from '../data/docs';
 import { FAQ } from '../data/faq';
 import { GROUPS } from '../data/groups';
-import { INSTALL_COMMAND, INSTALL_DOCS } from '../data/site';
+import { INSTALL_COMMAND, INSTALL_DOCS, PUBLISHER } from '../data/site';
 import { GITHUB_BLOB } from '../lib/toolkit';
 
 const base = import.meta.env.BASE_URL.replace(/\/$/, '');
 const { title, description } = DOCS.gettingStarted;
 const what = FAQ.find((entry) => entry.q === 'What is agent-toolkit?')!;
+const [beforePublisher, afterPublisher] = what.a.split(PUBLISHER);
 const workflow = GROUPS.find((g) => g.slug === 'task-workflow')!;
 const chip = 'font-mono text-[12px] bg-panel2 border border-border rounded px-1.5 whitespace-nowrap';
 ---
 <Base title={`${title} · agent-toolkit`} description={description} back>
   <PageHeader title={title} heading={what.q}>
-    <p class="text-muted">{what.a}</p>
+    <p class="text-muted">{beforePublisher}<a class="text-blue no-underline hover:underline" href={`${base}/about/`}>{PUBLISHER}</a>{afterPublisher}</p>
     <ul class="bullets mt-4">
       <li>
         <b>A skill</b>

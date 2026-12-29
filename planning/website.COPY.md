@@ -1380,7 +1380,8 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
 - h1 `Getting started`, then seven sections, each heading an h2; texts muted, commands as code
   chips, skill names linked:
   1. What is agent-toolkit? The answer to the same question in §18, word for word (read from
-     `src/data/faq.ts`). Then two bullets, bold lead + muted detail:
+     `src/data/faq.ts`), with Engineering in the Age of AI linking `/about/`. Then
+     two bullets, bold lead + muted detail:
      - **A skill** is a set of instructions in a Markdown file. Your agent loads it when you type
        its command, for example /refine-ticket, or when your task calls for it.
      - **A rule** is an instruction file that loads into every session. That is why the rules are

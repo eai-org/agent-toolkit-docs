@@ -5,7 +5,7 @@ import { DOCS } from '../src/data/docs';
 import { FAQ } from '../src/data/faq';
 import { PRINCIPLES } from '../src/data/principles';
 import { GROUPS } from '../src/data/groups';
-import { INSTALL_COMMAND, INSTALL_DOCS } from '../src/data/site';
+import { INSTALL_COMMAND, INSTALL_DOCS, PUBLISHER } from '../src/data/site';
 import { GITHUB_BLOB, readToolkit } from '../src/lib/toolkit';
 import { agentWords, baseFrom, casts, escape, escapeAttr, metaDescription, read, sectionOf } from './helpers';
 
@@ -69,10 +69,12 @@ d('/getting-started/ page', () => {
   test('opens with the FAQ answer, then says what a skill and a rule are', () => {
     const section = sectionOf(doc(), 'What is agent-toolkit?')!;
     const answer = FAQ.find((x) => x.q === 'What is agent-toolkit?')!.a;
+    const link = new RegExp(`<a [^>]*href="${baseFrom()}/about/"[^>]*>${PUBLISHER}</a>`);
+    expect(section).toMatch(link);
     const ORDER = [escape(answer), '<b>A skill</b>', `href="${baseFrom()}/skills/refine-ticket/"`, '<b>A rule</b>'];
     let pos = -1;
     for (const s of ORDER) {
-      const next = section.indexOf(s);
+      const next = section.replace(link, PUBLISHER).indexOf(s);
       expect(next, s).toBeGreaterThan(pos);
       pos = next;
     }
