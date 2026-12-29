@@ -1390,7 +1390,7 @@ Skill lines. A skill page's meta description is "<name> is an agent-toolkit skil
      box of the skill pages (the §1 command, `copy` button). Then: The installer links every skill
      into your agent's skills folder, so the skills are available in all your projects.
   3. Check that it works. Start a new session and type `/`. The skills are now among the commands,
-     for example /fetch-ticket and /grill-me.
+     for example /fetch-ticket and /explain-in-simple-language.
   4. Stay up to date. On Claude Code, the installer also adds a hook, a command that runs when a
      session starts. Once a day, the hook pulls the repo and reruns your install, so your skills
      and rules stay up to date. Second paragraph: `./install.sh --no-auto-update` turns the hook
