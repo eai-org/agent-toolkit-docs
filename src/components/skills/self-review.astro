@@ -7,6 +7,12 @@ const steps = [
   { title: 'Your session', hue: 'orange', text: 'Back in your session, you decide what to do with each finding: fix, dismiss or defer. You can discuss it first.' },
   { title: 'SELF-REVIEW.md', hue: 'purple', text: 'A short report with every finding and what you decided. You paste it into the PR.' },
 ] as const;
+const rulesSteps = [
+  { title: 'Maintainer', hue: 'green', text: "Adds the project's review rules to the repository, once:", file: '.agents/docs/self-review-rules.md' },
+  { title: 'Contributor', hue: 'orange', text: "Runs /self-review before opening a PR. Their agent follows the maintainer's rules and writes the report:", file: 'SELF-REVIEW.md' },
+  { title: 'Pull request', hue: 'purple', text: 'The contributor opens the PR and pastes the report into it, as proof of the review: what it found, what was fixed, which commit was reviewed.' },
+  { title: 'Maintainer', hue: 'green', text: "Gets every PR already reviewed against the project's rules, and can check it in the report." },
+] as const;
 ---
 <p class="text-muted">
   The session that wrote a change can easily miss its own mistakes. The sub-agent sees your branch
@@ -34,6 +40,27 @@ const steps = [
   The <b class="sk">SELF-REVIEW.md</b> report shows your reviewers at a glance how many findings came
   up and what you did with them. The agent doesn't commit or push anything unless you ask. It
   doesn't run your build, lint or tests either, so run them before you push.
+</p>
+<h2>Add your project's own review rules</h2>
+<FlowStrip steps={[...rulesSteps]} />
+<p class="text-muted">
+  If you maintain a project, you can add a file called
+  <b class="sk">.agents/docs/self-review-rules.md</b> to its repository. When contributors run
+  <b class="sk">/self-review</b> on their branch, their agent finds the file and follows it, so they
+  have nothing to configure. This is especially useful in open source, where many PRs come from
+  people who don't know your project well yet.
+</p>
+<p class="text-muted">
+  The review already checks your contributing guide and code style, so use this file for what is
+  specific to the review. For example:
+</p>
+<ul class="bullets">
+  <li><b>What to look at closely.</b> <span class="text-muted">"Check that every database migration can run twice without breaking anything."</span></li>
+  <li><b>How the review runs.</b> <span class="text-muted">"Stop after two rounds" or "Review the whole branch in every round, not only the fixes."</span></li>
+  <li><b>What has to be committed.</b> <span class="text-muted">"Review only committed work", so the report names the exact commit that was reviewed.</span></li>
+</ul>
+<p class="text-muted">
+  The report says whether the file was found and applied, so you can check it when the PR arrives.
 </p>
 <slot />
 <h2>Related skills</h2>

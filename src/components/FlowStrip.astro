@@ -1,7 +1,7 @@
 ---
 import LinkedLine from './LinkedLine.astro';
 type Hue = 'muted' | 'green' | 'blue' | 'orange' | 'purple' | 'pink';
-interface Props { steps: { title: string; hue: Hue; text: string }[] }
+interface Props { steps: { title: string; hue: Hue; text: string; file?: string }[] }
 const { steps } = Astro.props;
 const border = {
   muted: 'border-border', green: 'border-green', blue: 'border-blue',
@@ -24,6 +24,9 @@ const color = {
         <div class:list={['stage @4xl:flex-1 @4xl:basis-0', border[step.hue]]}>
           <b class={color[step.hue]}>{step.title}</b>
           <span><LinkedLine text={step.text} /></span>
+          {step.file && (
+            <span><b class="file text-text">{step.file.split(/(?<=\/)/).map((part) => <><span class="whitespace-nowrap">{part}</span><wbr /></>)}</b></span>
+          )}
         </div>
       </>
     ))}
