@@ -30,7 +30,7 @@ Tokens and shared classes: `src/styles/global.css`. Reuse them and the component
 
 ## Diagrams
 
-Inside the skill's text, at the top of `How it works`, only where the point is who hands what to
-whom. HTML and CSS: `FlowStrip.astro` for a straight flow, `FreshEyesFlow.astro` for the
-fresh-eyes round trip. An inline SVG only as `aria-hidden` decoration; never a script, an image
-file or an embed.
+Inside the skill's text, at the top of its section (usually `How it works`), only where the
+point is who hands what to whom. HTML and CSS: `FlowStrip.astro` for a straight flow,
+`FreshEyesFlow.astro` for the fresh-eyes round trip. An inline SVG only as `aria-hidden`
+decoration; never a script, an image file or an embed.
