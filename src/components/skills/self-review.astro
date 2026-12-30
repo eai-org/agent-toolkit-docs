@@ -10,8 +10,8 @@ const steps = [
 const rulesSteps = [
   { title: 'Maintainer', hue: 'green', text: "Adds the project's review rules to the repository, once:", file: '.agents/docs/self-review-rules.md' },
   { title: 'Contributor', hue: 'orange', text: "Runs /self-review before opening a PR. Their agent follows the maintainer's rules and writes the report:", file: 'SELF-REVIEW.md' },
-  { title: 'Pull request', hue: 'purple', text: 'The contributor opens the PR and pastes the report into it, as proof of the review: what it found, what was fixed, which commit was reviewed.' },
-  { title: 'Maintainer', hue: 'green', text: "Gets every PR already reviewed against the project's rules, and can check it in the report." },
+  { title: 'Pull request', hue: 'purple', text: 'The contributor opens the PR and pastes the report into it, as proof of the review: what it found and what was fixed.' },
+  { title: 'Maintainer', hue: 'green', text: "Gets a PR that was already reviewed against the project's rules, and can check it in the report." },
 ] as const;
 ---
 <p class="text-muted">
@@ -45,10 +45,10 @@ const rulesSteps = [
 <FlowStrip steps={[...rulesSteps]} />
 <p class="text-muted">
   If you maintain a project, you can add a file called
-  <b class="sk">.agents/docs/self-review-rules.md</b> to its repository. When contributors run
-  <b class="sk">/self-review</b> on their branch, their agent finds the file and follows it, so they
-  have nothing to configure. This is especially useful in open source, where many PRs come from
-  people who don't know your project well yet.
+  <b class="sk">.agents/docs/self-review-rules.md</b> to its repository. When contributors who
+  have the skill installed run <b class="sk">/self-review</b> on their branch, their agent finds the
+  file and follows it, so they have nothing else to configure. This is especially useful in open
+  source, where many PRs come from people who don't know your project well yet.
 </p>
 <p class="text-muted">
   The review already checks your contributing guide and code style, so use this file for what is
